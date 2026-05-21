@@ -12,6 +12,9 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lmherrera0.github.io/cal/ia-padres/">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<link rel="alternate" hreflang="es" href="https://lmherrera0.github.io/cal/ia-padres/">
+<link rel="alternate" hreflang="en-GB" href="https://lmherrera0.github.io/cal/ai-for-parents/">
 <link rel="canonical" href="https://lmherrera0.github.io/cal/ia-padres/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -43,15 +46,17 @@
     background:var(--charcoal);color:var(--white);
     display:flex;align-items:center;justify-content:space-between;
     padding:12px 20px;border-bottom:3px solid var(--teal);
+    gap:10px;flex-wrap:wrap;
   }
   .topbar .brand{font-weight:600;font-size:14px;letter-spacing:-0.01em}
   .topbar .brand span{color:var(--amber)}
-  .toc-toggle{
+  .topbar .actions{display:flex;gap:8px;align-items:center}
+  .toc-toggle, .lang-toggle{
     background:transparent;border:1px solid var(--white);color:var(--white);
     padding:6px 12px;font-size:12px;font-family:inherit;cursor:pointer;
-    letter-spacing:0.02em;
+    letter-spacing:0.02em;text-decoration:none;display:inline-block;
   }
-  .toc-toggle:hover{background:var(--teal);border-color:var(--teal)}
+  .toc-toggle:hover, .lang-toggle:hover{background:var(--teal);border-color:var(--teal);text-decoration:none}
 
   /* TOC DRAWER */
   .toc{
@@ -235,7 +240,7 @@
 
   /* Print */
   @media print{
-    .topbar,.toc-toggle{display:none}
+    .topbar,.toc-toggle,.lang-toggle{display:none}
     section{padding:24px 0;page-break-inside:avoid}
     .hero{padding:24px 0}
   }
@@ -245,7 +250,10 @@
 
 <header class="topbar">
   <div class="brand">CLA Londres · <span>IA para padres</span></div>
-  <button class="toc-toggle" onclick="document.getElementById('toc').classList.toggle('open')">Contenido</button>
+  <div class="actions">
+    <a class="lang-toggle" href="/cal/ai-for-parents/" hreflang="en-GB" lang="en" title="English version">EN</a>
+    <button class="toc-toggle" onclick="document.getElementById('toc').classList.toggle('open')">Contenido</button>
+  </div>
 </header>
 
 <nav id="toc" class="toc" aria-label="Índice del taller">

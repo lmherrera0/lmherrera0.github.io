@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making the Most of AI · Latin American Catholic Chaplaincy of London</title>
+<meta name="description" content="An Artificial Intelligence workshop for parents at the Latin American Catholic Chaplaincy of London. Fundamentals, agents, structured language and practical exercises.">
+<meta name="author" content="Liz Magaly Herrera">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Making the Most of AI · Latin American Catholic Chaplaincy of London">
+<meta property="og:description" content="AI workshop for parents. Online material designed to be followed from your phone.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lmherrera0.github.io/cal/ai-for-parents/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<link rel="alternate" hreflang="es" href="https://lmherrera0.github.io/cal/ia-padres/">
+<link rel="alternate" hreflang="en-GB" href="https://lmherrera0.github.io/cal/ai-for-parents/">
+<link rel="canonical" href="https://lmherrera0.github.io/cal/ai-for-parents/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --charcoal:#2E2E2E;
+    --teal:#3F8FA8;
+    --amber:#E8A347;
+    --white:#FFFFFF;
+    --gray:#F5F5F5;
+    --gray-rule:#E0E0E0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Avenir Next','Segoe UI','Helvetica Neue',Arial,sans-serif;
+    color:var(--charcoal);
+    background:var(--white);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre,.mono{font-family:'SF Mono','Menlo','Consolas','Liberation Mono',monospace;font-size:.85em}
+
+  /* TOP BAR */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--charcoal);color:var(--white);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 20px;border-bottom:3px solid var(--teal);
+    gap:10px;flex-wrap:wrap;
+  }
+  .topbar .brand{font-weight:600;font-size:14px;letter-spacing:-0.01em}
+  .topbar .brand span{color:var(--amber)}
+  .topbar .actions{display:flex;gap:8px;align-items:center}
+  .toc-toggle, .lang-toggle{
+    background:transparent;border:1px solid var(--white);color:var(--white);
+    padding:6px 12px;font-size:12px;font-family:inherit;cursor:pointer;
+    letter-spacing:0.02em;text-decoration:none;display:inline-block;
+  }
+  .toc-toggle:hover, .lang-toggle:hover{background:var(--teal);border-color:var(--teal);text-decoration:none}
+
+  /* TOC DRAWER */
+  .toc{
+    display:none;
+    background:var(--charcoal);color:var(--white);
+    padding:0 20px 20px;
+  }
+  .toc.open{display:block}
+  .toc ol{list-style:none;counter-reset:m}
+  .toc li{counter-increment:m;border-bottom:1px solid #444;padding:10px 0}
+  .toc li::before{content:counter(m,decimal-leading-zero) "  ";color:var(--amber);font-weight:600}
+  .toc a{color:var(--white);font-size:14px}
+
+  /* HERO */
+  .hero{
+    background:var(--charcoal);color:var(--white);
+    padding:64px 24px 80px;text-align:left;
+  }
+  .hero-wrap{max-width:760px;margin:0 auto}
+  .hero .eyebrow{
+    color:var(--teal);font-size:13px;font-weight:500;
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(32px,7vw,54px);font-weight:600;line-height:1.15;
+    letter-spacing:-0.01em;margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--amber)}
+  .hero .meta{font-size:15px;color:#cfd6d8;margin-top:24px;line-height:1.7}
+  .hero .meta strong{color:var(--white);font-weight:500}
+
+  /* SECTIONS */
+  section{padding:64px 24px;border-bottom:1px solid var(--gray-rule)}
+  section.alt{background:var(--gray)}
+  .wrap{max-width:760px;margin:0 auto}
+
+  .module-tag{
+    display:inline-block;background:var(--teal);color:var(--white);
+    padding:6px 14px;font-size:12px;letter-spacing:0.1em;font-weight:600;
+    margin-bottom:18px;
+  }
+  h2{
+    font-size:clamp(26px,5vw,38px);font-weight:600;line-height:1.2;
+    letter-spacing:-0.01em;color:var(--charcoal);margin-bottom:14px;
+  }
+  h3{
+    font-size:clamp(20px,4vw,26px);font-weight:500;line-height:1.25;
+    margin:28px 0 10px;color:var(--charcoal);
+  }
+  h4{
+    font-size:18px;font-weight:600;margin:24px 0 8px;color:var(--charcoal);
+  }
+  .lede{font-size:18px;color:var(--charcoal);margin-bottom:18px;line-height:1.6}
+  p{margin-bottom:14px;font-size:16px}
+  p.small{font-size:14px;color:#555}
+  ul,ol{margin:10px 0 16px 22px}
+  li{margin-bottom:8px;font-size:16px}
+  strong{font-weight:600}
+  em{font-style:italic}
+  blockquote{
+    border-left:4px solid var(--amber);
+    padding:8px 0 8px 18px;margin:18px 0;
+    font-style:italic;color:#555;
+  }
+
+  /* CARDS (used for CRAFTS, AGENTS, technique pairs) */
+  .cards{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+  .card{
+    background:var(--white);border:1px solid var(--gray-rule);
+    padding:18px 20px;
+  }
+  section.alt .card{background:var(--white)}
+  .card .badge{
+    display:inline-block;background:var(--charcoal);color:var(--white);
+    width:32px;height:32px;line-height:32px;text-align:center;
+    font-weight:700;font-size:15px;margin-right:10px;
+  }
+  .card .badge.amber{background:var(--amber);color:var(--charcoal)}
+  .card h4{margin-top:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .role{font-size:14px;color:var(--teal);font-weight:500;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:6px}
+  .card .what{font-size:15px;margin-bottom:10px}
+  .card .how{font-size:14px;color:#444}
+  .card .how strong{color:var(--charcoal)}
+
+  .pair-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+  @media(min-width:720px){
+    .pair-grid{grid-template-columns:1fr 1fr}
+  }
+
+  /* TABLES (responsive) */
+  .table-wrap{overflow-x:auto;margin:18px -4px;-webkit-overflow-scrolling:touch}
+  table{
+    width:100%;border-collapse:collapse;font-size:14px;
+    min-width:520px;
+  }
+  th,td{
+    text-align:left;padding:10px 12px;border-bottom:1px solid var(--gray-rule);
+    vertical-align:top;
+  }
+  th{background:var(--gray);font-weight:600;color:var(--charcoal)}
+  section.alt th{background:var(--white)}
+  td.sym{font-family:'SF Mono','Menlo','Consolas',monospace;color:var(--teal);font-weight:600;white-space:nowrap}
+
+  /* CODE BLOCKS */
+  pre{
+    background:var(--charcoal);color:#e8e8e8;
+    padding:16px 18px;overflow-x:auto;
+    font-size:13px;line-height:1.55;margin:14px 0;
+    -webkit-overflow-scrolling:touch;
+  }
+  pre code{font-size:inherit;color:inherit}
+
+  /* PRAYER block */
+  .prayer{
+    background:var(--white);
+    border-top:3px solid var(--teal);border-bottom:3px solid var(--teal);
+    padding:32px 28px;margin:18px 0;
+  }
+  section.alt .prayer{background:var(--gray)}
+  .prayer p{font-size:17px;line-height:1.7;color:var(--charcoal)}
+  .prayer .amen{display:block;margin-top:14px;color:var(--amber);font-weight:600;letter-spacing:0.05em}
+
+  /* RULES highlight (slide 15) */
+  .rules{counter-reset:r;margin-top:14px}
+  .rules .rule{
+    counter-increment:r;background:var(--white);
+    border-left:4px solid var(--amber);padding:18px 20px;margin-bottom:14px;
+  }
+  section.alt .rules .rule{background:var(--white)}
+  .rules .rule::before{
+    content:counter(r);display:inline-block;background:var(--amber);color:var(--charcoal);
+    width:28px;height:28px;line-height:28px;text-align:center;font-weight:700;
+    margin-right:10px;font-size:14px;
+  }
+  .rules .rule strong{color:var(--charcoal)}
+
+  /* Exercise options */
+  .options{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+  @media(min-width:720px){.options{grid-template-columns:1fr 1fr 1fr}}
+  .option{background:var(--white);border:1px solid var(--gray-rule);padding:22px}
+  section.alt .option{background:var(--white)}
+  .option .letter{
+    display:inline-block;background:var(--teal);color:var(--white);
+    padding:4px 10px;font-weight:700;font-size:13px;letter-spacing:0.08em;
+    margin-bottom:12px;
+  }
+  .option h4{margin-top:0}
+  .option ol{margin-left:20px;font-size:14px}
+  .option li{margin-bottom:6px}
+
+  /* Three-column language reference (slide 19) */
+  .lang-grid{display:grid;grid-template-columns:1fr;gap:24px;margin:24px 0}
+  @media(min-width:900px){.lang-grid{grid-template-columns:1fr 1fr 1fr}}
+  .lang{background:var(--white);border:1px solid var(--gray-rule);padding:18px}
+  section.alt .lang{background:var(--white)}
+  .lang h4{margin-top:0;color:var(--teal)}
+  .lang .label{font-size:11px;letter-spacing:0.1em;color:var(--amber);font-weight:700;margin-bottom:8px;text-transform:uppercase}
+
+  /* Notes / sidebar */
+  .note{
+    background:var(--gray);border-left:3px solid var(--teal);
+    padding:14px 18px;font-size:14px;margin:14px 0;
+  }
+  section.alt .note{background:var(--white)}
+  .note strong{color:var(--charcoal)}
+
+  /* FOOTER */
+  footer{
+    background:var(--teal);color:var(--white);
+    padding:48px 24px;text-align:center;
+  }
+  footer h3{color:var(--white);margin-bottom:14px;font-size:22px;font-weight:600}
+  footer p{font-size:14px;margin-bottom:6px;line-height:1.7}
+  footer a{color:var(--white);text-decoration:underline}
+  footer .oar{
+    margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.3);
+    font-size:13px;color:#dde7eb;
+  }
+  footer .oar .accent{color:var(--amber);font-weight:600}
+  footer .author{margin-top:18px;font-size:12px;color:#dde7eb;font-style:italic}
+
+  /* Print */
+  @media print{
+    .topbar,.toc-toggle,.lang-toggle{display:none}
+    section{padding:24px 0;page-break-inside:avoid}
+    .hero{padding:24px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">CLA London · <span>AI for parents</span></div>
+  <div class="actions">
+    <a class="lang-toggle" href="/cal/ia-padres/" hreflang="es" lang="es" title="Versión en español">ES</a>
+    <button class="toc-toggle" onclick="document.getElementById('toc').classList.toggle('open')">Contents</button>
+  </div>
+</header>
+
+<nav id="toc" class="toc" aria-label="Workshop contents">
+  <ol>
+    <li><a href="#opening-prayer">Prayer to the Holy Spirit</a></li>
+    <li><a href="#m1">Prompting fundamentals</a></li>
+    <li><a href="#m2">Intermediate prompting</a></li>
+    <li><a href="#m3">AI agents</a></li>
+    <li><a href="#m4">Structured language</a></li>
+    <li><a href="#m5">Practical exercises</a></li>
+    <li><a href="#closing-prayer">Closing prayer</a></li>
+  </ol>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-wrap">
+    <div class="eyebrow">Workshop · Latin American Catholic Chaplaincy of London</div>
+    <h1>Making the Most of <span class="accent">Artificial Intelligence</span></h1>
+    <div class="meta">
+      <strong>Prepared by Liz Magaly Herrera</strong><br>
+      Exclusively for the Latin American Catholic Chaplaincy of London (Capellanía Latinoamericana de Londres).<br><br>
+      This is the web version of the workshop, designed so that you can follow the material from your phone.
+    </div>
+  </div>
+</div>
+
+<!-- OPENING PRAYER -->
+<section id="opening-prayer">
+  <div class="wrap">
+    <h2>Prayer to the Holy Spirit</h2>
+    <div class="prayer">
+      <p>O Holy Spirit, Love of the Father and the Son, inspire me always with what I should think, what I should say, how I should say it, what I should keep silent, how I should act, and what I should do, for the glory of God, the good of souls and my own sanctification.</p>
+      <p>Holy Spirit, give me sharpness to understand, capacity to retain, method and ability to learn, subtlety to interpret, and grace and effectiveness to speak.</p>
+      <p>Grant me clarity at the beginning, direction as I progress and completeness at the end.<span class="amen">Amen.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- TOC visible / Workshop contents -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Workshop contents</h2>
+    <ol>
+      <li>Prompting fundamentals</li>
+      <li>Intermediate prompting</li>
+      <li>AI agents</li>
+      <li>Structured language</li>
+      <li>Practical exercises</li>
+    </ol>
+  </div>
+</section>
+
+<!-- MODULE 1 -->
+<section id="m1">
+  <div class="wrap">
+    <span class="module-tag">01 · Module</span>
+    <h2>Prompting fundamentals</h2>
+    <p class="lede">Learning to speak to AI.</p>
+
+    <h3>Prompt Engineering = learning to speak to AI</h3>
+
+    <div class="pair-grid">
+      <div class="card">
+        <div class="role">A vague question</div>
+        <p class="what">"Write me something about how to bring up my child."</p>
+        <p class="how"><strong>What you get:</strong> a generic text, with no focus, that could apply to any family or age. You spend 20 minutes rewriting it. The AI had no idea what you actually needed.</p>
+      </div>
+      <div class="card">
+        <div class="role" style="color:var(--amber)">A better-structured question</div>
+        <p class="what">"I am the mother of a 10-year-old child preparing for his First Communion. Write me a 200-word explanation of what the Eucharist is, in simple language, with one everyday example and one question I can ask my child after reading it."</p>
+      </div>
+    </div>
+    <p class="small"><strong>The more specific your question, the fewer corrections you will make afterwards.</strong></p>
+
+    <h3>The C.R.A.F.T.S framework</h3>
+    <p>As with any good conversation, technique matters. Six building blocks for a strong prompt:</p>
+
+    <div class="cards">
+      <div class="card">
+        <h4><span class="badge">C</span> CONTEXT</h4>
+        <p class="what"><strong>Sets the scene.</strong> Gives the AI the background, the situation and the audience so it can tailor its response.</p>
+        <p class="how">Who is this for? What is the situation? What does the reader already know?</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">R</span> ROLE</h4>
+        <p class="what"><strong>Tell the AI who it should be.</strong> A specific persona shapes its expertise, vocabulary and perspective.</p>
+        <p class="how">Assign profession and personality. Define communication style and level of expertise.</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">A</span> ACTION</h4>
+        <p class="what"><strong>Define what to do and how.</strong> Give numbered steps so the AI follows a process rather than a vague instruction.</p>
+        <p class="how">List specific tasks in order. Include decisions and conditions.</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">F</span> FORMAT</h4>
+        <p class="what"><strong>Specify the shape of the result.</strong> Structure, length and visual layout so you get exactly what you need.</p>
+        <p class="how">State the document type, word count and sections. Use of bullet points, tables or headings.</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">T</span> TONE</h4>
+        <p class="what"><strong>Set the emotional register.</strong> The same content sounds different when the tone changes.</p>
+        <p class="how">Describe the feeling and the level of formality. Define words or phrases to use or to avoid.</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge amber">S</span> SELF-CHECK</h4>
+        <p class="what"><strong>Build in quality control.</strong> The AI reviews its own output against your criteria before delivering it.</p>
+        <p class="how">Give a checklist the AI must verify internally. If anything fails, it corrects itself before responding.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>5 golden rules:</strong>
+      <ol>
+        <li>Always verify — AI can hallucinate.</li>
+        <li>Be specific, not vague.</li>
+        <li>Iterate; do not accept the first answer.</li>
+        <li>Give examples of what you want.</li>
+        <li>Set limits and constraints.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2 -->
+<section id="m2" class="alt">
+  <div class="wrap">
+    <span class="module-tag">02 · Module</span>
+    <h2>Intermediate prompting</h2>
+    <p class="lede">How to get the AI to think better.</p>
+
+    <div class="pair-grid">
+      <div class="card">
+        <div class="role">Chain of Thought (CoT)</div>
+        <p class="what"><strong>What it does:</strong> ask the AI to reason <strong>step by step</strong> before giving you the final answer. Forces a logical breakdown.</p>
+        <p class="how"><strong>When:</strong> calculations, logic problems, multi-step analysis, verification against criteria.</p>
+        <p class="how"><strong>How:</strong></p>
+        <ol style="font-size:14px;color:#444">
+          <li>State the problem clearly</li>
+          <li>Add: "Think step by step"</li>
+          <li>Optional: give a worked example</li>
+          <li>Ask for the final answer after the reasoning</li>
+        </ol>
+        <blockquote>"Think this through step by step before giving me your answer."<br>"Walk me through your reasoning, then give me your conclusion."</blockquote>
+        <p class="how"><strong>Tip:</strong> works best with models that do not reason internally (classic ChatGPT, basic Copilot). On models that already reason on their own (o1, Claude with thinking) the gain is smaller. Start here.</p>
+      </div>
+      <div class="card">
+        <div class="role">Tree of Thought (ToT)</div>
+        <p class="what"><strong>What it does:</strong> explores <strong>several reasoning paths in parallel</strong>, evaluates each one and chooses the strongest.</p>
+        <p class="how"><strong>When:</strong> strategic decisions, comparing approaches, complex planning, choosing between alternatives.</p>
+        <p class="how"><strong>How:</strong></p>
+        <ol style="font-size:14px;color:#444">
+          <li>Define the decision or the problem</li>
+          <li>Ask for 3 or more distinct approaches</li>
+          <li>Ask for pros and cons for each path</li>
+          <li>Ask it to recommend the best option</li>
+        </ol>
+        <blockquote>"Consider 3 different approaches. Evaluate the pros and cons of each, and recommend the best."<br>"Explore 3 solutions. Rank them by feasibility and risk."</blockquote>
+        <p class="how"><strong>Tip:</strong> produces better analysis than a single path. Essential for recommendations you will need to defend.</p>
+      </div>
+    </div>
+
+    <h3>Or have it review its own work…</h3>
+    <div class="pair-grid">
+      <div class="card">
+        <div class="role">Chain of Verification (CoV)</div>
+        <p class="what"><strong>What it does:</strong> generates a response, then systematically <strong>verifies each claim</strong>. Two passes: create, then verify.</p>
+        <p class="how"><strong>When:</strong> research, leadership reports, regulatory content, anything where accuracy is critical.</p>
+        <ol style="font-size:14px;color:#444">
+          <li>Generate the initial answer</li>
+          <li>List every factual claim made</li>
+          <li>Verify each one against sources</li>
+          <li>Flag anything doubtful and correct if needed</li>
+        </ol>
+        <blockquote>"Now review every claim in your answer. Flag anything you are not sure about and verify the key facts."</blockquote>
+        <p class="how"><strong>Tip:</strong> essential for catching hallucinations. Use it on any document you intend to share or present.</p>
+      </div>
+      <div class="card">
+        <div class="role">Adversarial analysis</div>
+        <p class="what"><strong>What it does:</strong> ask the AI to <strong>argue AGAINST its own answer</strong> to find weaknesses and counter-arguments.</p>
+        <p class="how"><strong>When:</strong> risk assessment, proposals, important decisions, formal letters.</p>
+        <ol style="font-size:14px;color:#444">
+          <li>Generate the recommendation</li>
+          <li>Ask: "Play devil's advocate"</li>
+          <li>Ask for the 3 strongest counter-arguments</li>
+          <li>Decide whether to revise or defend it</li>
+        </ol>
+        <blockquote>"Now play devil's advocate. What are the 3 strongest arguments against this recommendation?"</blockquote>
+        <p class="how"><strong>Tip:</strong> avoids biased analysis. Excellent for preparing difficult conversations: anticipate objections before they come up.</p>
+      </div>
+    </div>
+
+    <h3>Or have it validate its results, or talk to itself</h3>
+    <div class="pair-grid">
+      <div class="card">
+        <div class="role">Self-consistency</div>
+        <p class="what"><strong>What it does:</strong> runs the same question several times and compares the answers. <strong>Reveals the AI's uncertainty.</strong></p>
+        <p class="how"><strong>When:</strong> high-impact decisions, regulatory topics, numerical estimates.</p>
+        <ol style="font-size:14px;color:#444">
+          <li>Ask the same question 3 times</li>
+          <li>Compare the answers side by side</li>
+          <li>Where they converge: high confidence</li>
+          <li>Flag divergences for human review</li>
+        </ol>
+        <blockquote>"Answer this question 3 times independently, then compare them and explain the differences."</blockquote>
+      </div>
+      <div class="card">
+        <div class="role">Meta-prompting</div>
+        <p class="what"><strong>What it does:</strong> ask the AI to <strong>write its own optimal prompt</strong>, then use that prompt for the final output.</p>
+        <p class="how"><strong>When:</strong> new or ambiguous tasks, when you do not know how to structure the request, prompt optimisation.</p>
+        <ol style="font-size:14px;color:#444">
+          <li>Describe what you want to achieve</li>
+          <li>Ask: "What would be the best prompt?"</li>
+          <li>Review the prompt the AI generates</li>
+          <li>Run the optimised prompt</li>
+        </ol>
+        <blockquote>"Create a master prompt for me to get the ideal result on this task. DO NOT INFER — ask me up to 3 critical questions so I can give you the right input."</blockquote>
+        <p class="how"><strong>Tip:</strong> surprisingly effective. The AI often instructs itself better than we do. Ideal for getting started.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 -->
+<section id="m3">
+  <div class="wrap">
+    <span class="module-tag">03 · Module</span>
+    <h2>AI agents</h2>
+    <p class="lede">When AI does not answer: it acts.</p>
+
+    <h3>The A.G.E.N.T.S framework</h3>
+    <p>Six building blocks for an agent that acts on your behalf.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h4><span class="badge">A</span> ASSIGN ROLE</h4>
+        <p class="what"><strong>Who is this agent, always?</strong> Defines expertise, perspective and tone for ALL conversations, not just one.</p>
+        <p class="how"><em>Example:</em> "You are a bilingual assistant who helps Latin American families in London with school letters, NHS correspondence and paperwork in English."</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">G</span> GOAL</h4>
+        <p class="what"><strong>Why does it exist?</strong> A clear purpose stops it drifting from the job you asked it to do.</p>
+        <p class="how"><em>Example:</em> "Your sole purpose is to translate letters from English to Spanish, summarise what matters, and suggest the next step to take."</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">E</span> EQUIP CONTEXT</h4>
+        <p class="what"><strong>Give it what it needs to know.</strong> Upload files, examples or data. The agent references them in every reply.</p>
+        <p class="how"><em>Upload:</em> previous school letters, an example of a good summary, a list of English terms you do not understand.</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">N</span> CONSTRAINTS</h4>
+        <p class="what"><strong>Hard rules: ALWAYS / NEVER.</strong> Prevents common errors. If you do not set them, it will invent them.</p>
+        <p class="how"><em>Example:</em> "Always reply in Spanish. Never make up medical facts. If you are not sure, say 'I do not know, please check with the person concerned'."</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge">T</span> TASK FLOW</h4>
+        <p class="what"><strong>Numbered steps it follows every time.</strong> Forces a logical and consistent output rather than an improvised one.</p>
+        <p class="how"><em>Example:</em> "When I give you a letter: 1. Identify the sender. 2. Summarise in 3 bullet points. 3. Flag dates or actions. 4. Suggest a reply if relevant."</p>
+      </div>
+      <div class="card">
+        <h4><span class="badge amber">S</span> SELF-CHECK</h4>
+        <p class="what"><strong>Quality control before delivery.</strong> The agent verifies its own output against your criteria.</p>
+        <p class="how"><em>Example:</em> "Before delivering, check: is it in Spanish? Are dates clear? Is there a next step? If anything fails, correct it and tell me."</p>
+      </div>
+    </div>
+
+    <h3>When agents go wrong</h3>
+    <div class="note">
+      <strong>Disproportionate response.</strong> An unconstrained agent can do far more than you intended.<br>
+      Demo: <a href="https://agentsofchaos.baulab.info/" target="_blank" rel="noopener">Agents of Chaos · agentsofchaos.baulab.info</a>
+    </div>
+    <div class="note">
+      <strong>Autonomous deletion and accountability failure across sessions.</strong> Without traceability, no one is answerable for what the agent did.
+    </div>
+
+    <h3>3 non-negotiable rules when using AI with your family</h3>
+    <div class="rules">
+      <div class="rule">
+        <strong>Your child's personal data: NEVER.</strong> Full name, school, address, photograph. AI is not a confessor; it is a letterbox.
+      </div>
+      <div class="rule">
+        <strong>Doctrine or sacraments: ALWAYS check with the friar.</strong> AI can invent theology with confidence.
+      </div>
+      <div class="rule">
+        <strong>For children under 13: AI is for you as the parent.</strong> You use it, you curate the answer, and you hand it on to the child.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4 -->
+<section id="m4" class="alt">
+  <div class="wrap">
+    <span class="module-tag">04 · Module</span>
+    <h2>Structured language</h2>
+    <p class="lede">Markdown, XML, JSON, Python.</p>
+
+    <h3>Why give structure to what you write?</h3>
+    <p>Talking to AI is like sending a long WhatsApp message: if it all runs together, the meaning is lost. If you separate the question, the context and the format you want, the AI does not get confused.</p>
+    <p>Markdown, XML and JSON are three ways of marking the parts — like opening quotation marks, making a list, or setting a title.</p>
+    <div class="note"><strong>When to use each one:</strong> Markdown for writing prompts. XML when working with Claude. JSON when you want the AI to return data you will use later.</div>
+
+    <h3>Markdown: symbol guide</h3>
+    <p class="small">As with any good conversation, you also need a bit of grammar.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Syntax</th><th>What it is for</th><th>How to use it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="sym">#</td><td><code># Title</code></td><td>Main heading</td><td><code># Risk assessment report</code></td></tr>
+          <tr><td class="sym">##</td><td><code>## Section</code></td><td>Section heading</td><td><code>## Executive summary</code></td></tr>
+          <tr><td class="sym">###</td><td><code>### Subsection</code></td><td>Sub-heading</td><td><code>### Key findings</code></td></tr>
+          <tr><td class="sym">**</td><td><code>**text**</code></td><td>Bold / emphasis</td><td>Highlights <strong>critical risks</strong></td></tr>
+          <tr><td class="sym">*</td><td><code>*text*</code></td><td>Italic / soft emphasis</td><td>Adds <em>context notes</em></td></tr>
+          <tr><td class="sym">-</td><td><code>- item</code></td><td>Bulleted list</td><td>- Risk 1<br>- Risk 2</td></tr>
+          <tr><td class="sym">1.</td><td><code>1. first</code></td><td>Numbered list</td><td>1. Identify<br>2. Assess<br>3. Mitigate</td></tr>
+          <tr><td class="sym">`</td><td><code>`code`</code></td><td>Inline code / term</td><td>Use the <code>CRAFTS</code> framework</td></tr>
+          <tr><td class="sym">&gt;</td><td><code>&gt; quote</code></td><td>Quotation or callout</td><td>&gt; Key insight: the quality of the data…</td></tr>
+          <tr><td class="sym">|</td><td><code>| col | col |</code></td><td>Table structure</td><td>| Risk | Impact | Likelihood |</td></tr>
+          <tr><td class="sym">---</td><td><code>---</code></td><td>Horizontal divider</td><td>Separate sections with <code>---</code></td></tr>
+          <tr><td class="sym">```</td><td><code>```language</code></td><td>Code / data block</td><td>```json {...} ```</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Variables in brackets: reusable templates</h3>
+    <p>Use <code>[BRACKETS]</code> as placeholders to build templates. Define variables once, swap values easily.</p>
+    <pre><code>[ROLE]        Mother supporting catechesis
+[AUDIENCE]    My 9-year-old daughter
+[TASK]        Explain in simple language
+[TOPIC]       What the Eucharist is
+[FORMAT]      200 words, 1 everyday example
+[TONE]        Warm, motherly
+[LENGTH]      200 words, 1 closing question
+[LIMITS]      Basic Catholic doctrine only</code></pre>
+
+    <h4>Sample template</h4>
+    <pre><code>You are a [ROLE] at [INSTITUTION].
+
+## Task
+[TASK] about [TOPIC] for [AUDIENCE].
+
+## Constraints
+- **Tone:** [TONE]
+- **Length:** [LENGTH]
+- **Scope:** [LIMITS]
+- **Format:** [FORMAT]</code></pre>
+
+    <h3>Natural language is how we talk to AI. These structures are how we instruct it.</h3>
+
+    <div class="lang-grid">
+      <div class="lang">
+        <div class="label">XML tags · Mandatory instructions</div>
+        <h4>XML</h4>
+        <ul style="font-size:13px;list-style:none;margin-left:0">
+          <li><code>&lt;role&gt;</code> · Defines who it should be</li>
+          <li><code>&lt;context&gt;</code> · Background information</li>
+          <li><code>&lt;task&gt;</code> · What it must do</li>
+          <li><code>&lt;constraints&gt;</code> · Limits</li>
+          <li><code>&lt;example&gt;</code> · What a good output looks like</li>
+          <li><code>&lt;input&gt;</code> · Data to process</li>
+          <li><code>&lt;output_format&gt;</code> · Desired structure</li>
+          <li><code>&lt;instructions&gt;</code> · Step-by-step guidance</li>
+        </ul>
+        <pre><code>&lt;role&gt;Bilingual catechesis tutor&lt;/role&gt;
+&lt;context&gt;
+  My 9-year-old daughter is going
+  to make her First Communion.
+&lt;/context&gt;
+&lt;task&gt;
+  Explain it to her in 200 words,
+  simple language
+&lt;/task&gt;
+&lt;constraints&gt;
+  &lt;tone&gt;warm, motherly&lt;/tone&gt;
+  &lt;include&gt;1 everyday example&lt;/include&gt;
+&lt;/constraints&gt;</code></pre>
+      </div>
+
+      <div class="lang">
+        <div class="label">JSON schemas · Structuring results</div>
+        <h4>JSON</h4>
+        <ul style="font-size:13px;list-style:none;margin-left:0">
+          <li><code>{ }</code> · Object: groups related data</li>
+          <li><code>[ ]</code> · Array: list of items</li>
+          <li><code>"key": "value"</code> · Text</li>
+          <li><code>"key": 42</code> · Number</li>
+          <li><code>"key": true</code> · Boolean</li>
+          <li><code>"key": null</code> · Empty</li>
+          <li><code>"key": [...]</code> · Array</li>
+          <li><code>"key": {...}</code> · Nested object</li>
+        </ul>
+        <pre><code>{
+  "task": "weekly_family_agenda",
+  "schema": {
+    "activity": "text",
+    "priority": "low|medium|high",
+    "estimated_time": "minutes",
+    "owner": "text",
+    "help_needed": "text"
+  },
+  "max_items": 10
+}</code></pre>
+      </div>
+
+      <div class="lang">
+        <div class="label">Python logic · Processing</div>
+        <h4>Python</h4>
+        <ul style="font-size:13px;list-style:none;margin-left:0">
+          <li><code>for x in list:</code> · Iterates items</li>
+          <li><code>if condition:</code> · Conditional logic</li>
+          <li><code>elif / else:</code> · Alternative branches</li>
+          <li><code>def func():</code> · Defines a step</li>
+          <li><code>return value</code> · Function output</li>
+          <li><code>variable = x</code> · Stores a value</li>
+          <li><code>list = [a, b]</code> · Collection</li>
+          <li><code>dict = {k: v}</code> · Key-value mapping</li>
+        </ul>
+        <pre><code>for task in family_agenda:
+  summary = explain(task,
+    max_words=100)
+  questions = extract_questions(summary)
+  for question in questions:
+    if question.difficulty == "high":
+      check_with_friar(question)
+      notify(partner)
+    elif question.difficulty == "medium":
+      explain_directly(question)</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 5 -->
+<section id="m5">
+  <div class="wrap">
+    <span class="module-tag">05 · Module</span>
+    <h2>Practical exercises</h2>
+    <p class="lede"><strong>20 minutes.</strong> Choose ONE option and work with your own real case.</p>
+
+    <div class="options">
+      <div class="option">
+        <span class="letter">OPTION A</span>
+        <h4>School or NHS letter</h4>
+        <p class="small"><strong>Use the CRAFTS framework</strong></p>
+        <ol>
+          <li>Take a real letter from school or the NHS (in English).</li>
+          <li>Ask the AI to translate it into Spanish, give you a 3-point summary, and tell you whether it requires action.</li>
+          <li>Apply the 6 building blocks of CRAFTS: Context, Role, Action, Format, Tone, Self-check.</li>
+        </ol>
+      </div>
+      <div class="option">
+        <span class="letter">OPTION B</span>
+        <h4>Family Assistant</h4>
+        <p class="small"><strong>Build an agent with A.G.E.N.T.S</strong></p>
+        <ol>
+          <li>Open ChatGPT (free) or Copilot. Create a new agent.</li>
+          <li>Fill in the 6 blocks: Assign role, Goal, Equip context, Constraints, Task flow, Self-check.</li>
+          <li>Test it with ONE real case (a letter, a CV, a Confirmation question).</li>
+        </ol>
+      </div>
+      <div class="option">
+        <span class="letter">OPTION C</span>
+        <h4>Homework with your child</h4>
+        <p class="small"><strong>Apply discernment + CRAFTS</strong></p>
+        <ol>
+          <li>Think of a question your child might ask you about Confirmation or school homework.</li>
+          <li>Ask the AI for a simple-language explanation + one example + one follow-up question.</li>
+          <li>Verify: is it theologically correct? Did the AI make anything up? Note doubts to ask the friar.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING PRAYER -->
+<section id="closing-prayer" class="alt">
+  <div class="wrap">
+    <h2>Closing prayer</h2>
+    <div class="prayer">
+      <p>We give you thanks, Holy Spirit, for what we have learnt today.</p>
+      <p>Grant us <strong>discernment</strong> to use these tools wisely, <strong>vocation</strong> to put them at the service of our families and our work, and <strong>mission</strong> to walk alongside our children in the world that is coming.<span class="amen">Amen.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3>Latin American Catholic Chaplaincy of London</h3>
+  <p><a href="mailto:clalondres@gmail.com">clalondres@gmail.com</a> · 020 7820 1697</p>
+  <p>St. Anne's Church, 363 Kennington Lane</p>
+  <p>Vauxhall, London SE11 5QY</p>
+  <p class="oar"><span class="accent">Affiliation:</span> Order of Augustinian Recollects (OAR)</p>
+  <p class="author">Material prepared by Liz Magaly Herrera, exclusively for the Latin American Catholic Chaplaincy of London.</p>
+</footer>
+
+</body>
+</html>
