@@ -12,21 +12,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,Verdana
 h1{font-family:'Baloo 2',sans-serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 6px}
 p{color:var(--soft);max-width:60ch;margin:0 0 24px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;max-width:1100px}
+a.c i::before{content:"Clase "}
 a.c{display:flex;flex-direction:column;gap:4px;background:var(--surface);border-radius:22px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:0 6px 22px rgba(34,50,59,.1)}
 a.c b{font-family:'Baloo 2',sans-serif;font-size:1.4rem;line-height:1.1}
 a.c span{color:var(--soft);font-weight:700;font-size:.95rem}
-a.c.new{background:var(--ama)}
+ol.list{list-style:none;padding:0;margin:0}
+a.c i{font-style:normal;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;color:var(--ama-d);background:var(--ama);border-radius:999px;padding:2px 12px;align-self:flex-start}
 </style>
 </head>
 <body>
 <h1>Catequesis · Clases</h1>
-<p>Clases bilingües (español / English) para niños de 8 a 10 años. Ábrelas en el iPad o en el ordenador; el botón ES / EN cambia el idioma.</p>
-<div class="list">
- <a class="c new" href="navidad/"><b>La Navidad: Dios se hace niño</b><span>Diciembre 2026 · María, José, Belén y la noche de Navidad</span></a>
- <a class="c" href="adviento/"><b>Adviento: preparamos el camino</b><span>La corona, los colores, las velas y los amigos del Adviento</span></a>
- <a class="c" href="mandamientos/"><b>Los 10 mandamientos en tres figuras</b><span>Triángulo, círculo y cuadrado · el mandamiento de Jesús</span></a>
- <a class="c" href="sacramentos/"><b>Los sacramentos: 7 puntos de encuentro con Dios</b><span>Iniciación, curación y servicio · 2 horas</span></a>
- <a class="c" href="iglesia/"><b>La Iglesia: la gran familia de Jesús</b><span>San Pedro, el Papa, las cuatro notas y dentro de una iglesia</span></a>
-</div>
+<p>Clases bilingües (español / English) para niños de 8 a 10 años. Ábrelas en el iPad o en el ordenador; el botón ES / EN cambia el idioma. Van en orden: empieza por la clase 1.</p>
+<ol class="list">
+ <li><a class="c" href="iglesia/"><i>1</i><b>La Iglesia: la gran familia de Jesús</b><span>San Pedro, el Papa, las cuatro notas y dentro de una iglesia</span></a></li>
+ <li><a class="c" href="sacramentos/"><i>2</i><b>Los sacramentos: 7 puntos de encuentro con Dios</b><span>Iniciación, curación y servicio</span></a></li>
+ <li><a class="c" href="mandamientos/"><i>3</i><b>Los 10 mandamientos en tres figuras</b><span>Triángulo, círculo y cuadrado · el mandamiento de Jesús</span></a></li>
+ <li><a class="c" href="adviento/"><i>4</i><b>Adviento: preparamos el camino</b><span>La corona, los colores, las velas y los amigos del Adviento</span></a></li>
+ <li><a class="c" href="navidad/"><i>5</i><b>La Navidad: Dios se hace niño</b><span>María, José, Belén y la noche de Navidad</span></a></li>
+</ol>
 </body>
 </html>
