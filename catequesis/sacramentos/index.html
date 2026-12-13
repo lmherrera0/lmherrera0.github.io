@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Los sacramentos: 7 puntos de encuentro con Dios</title>
+<meta name="claude:search" content="Clase bilingüe de catequesis (español e inglés) de 2 horas sobre los siete sacramentos para niños de 8 a 10 años, para proyectar desde un iPad. Cada sacramento tiene primero pantallas de contenido y después preguntas con puntos y un juego por turnos; colores por familias (azul iniciación, verde curación, amarillo servicio), mapa de cuaderno, gran concurso con marcador y nombres editables, tarea y oración final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Mismo sistema que «La Navidad» y «Adviento».
+   azul = iniciación (Bautismo, Confirmación, Eucaristía) · verde = curación (Reconciliación, Unción) · amarillo = servicio (Orden, Matrimonio) · violeta = concurso · melocotón = inicio y cierre */
+:root{
+  --bg:#EDF1EC; --surface:#FCFCF8; --ink:#22323B; --soft:#56656D; --line:#D4DCD2;
+  --ama:#F4E1A1; --ama-d:#7A5C0C; --azu:#CBDEEB; --azu-d:#2F5F80; --ver:#CDE2C3; --ver-d:#33693D;
+  --vio:#DCD5EC; --vio-d:#5B3F8C; --peach:#F4D4C3; --peach-d:#9A4A2E; --gold:#F2C94C;
+  --rule:#C9D7E3; --margin:#E8A7A0;
+  --accent:#2F5F80; --accent-ink:#FFFFFF; --good:#2D7A4C; --shadow:rgba(34,50,59,.10);
+  --f-disp:'Baloo 2','Trebuchet MS',Verdana,sans-serif; --f-body:'Nunito',Verdana,'Segoe UI',sans-serif; --f-hand:'Caveat','Comic Sans MS',cursive;
+  --t-h2:clamp(1.9rem,4vw,3.3rem); --t-h3:clamp(1.2rem,2vw,1.7rem);
+  --t-body:clamp(1.05rem,1.55vw,1.38rem); --t-small:clamp(.92rem,1.12vw,1.06rem); --t-hand:clamp(1.5rem,2.6vw,2.2rem); --r:24px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --rule:#34465A; --margin:#7A4A47;
+  --accent:#9CC3DE; --accent-ink:#10202A; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --rule:#34465A; --margin:#7A4A47;
+  --accent:#9CC3DE; --accent-ink:#10202A; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+html[data-lang="es"] .en,html[data-lang="en"] .es{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}[hidden]{display:none!important}
+svg.ic{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(18px,3.4vw,52px) clamp(16px,5vw,84px) clamp(22px,3vw,40px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.stage::before{content:"";position:absolute;width:min(46vw,620px);aspect-ratio:1;right:-12vw;top:-16vw;border-radius:58% 42% 52% 48%/46% 54% 46% 54%;background:var(--tint,var(--peach));opacity:.55;pointer-events:none;transition:background .6s}
+.stage::after{content:"";position:absolute;width:min(30vw,380px);aspect-ratio:1.2;left:-10vw;bottom:-14vw;border-radius:42% 58% 46% 54%/56% 44% 56% 44%;background:var(--tint,var(--peach));opacity:.35;pointer-events:none;transition:background .6s}
+[data-fam="i"]{--tint:var(--azu);--famd:var(--azu-d)}
+[data-fam="c"]{--tint:var(--ver);--famd:var(--ver-d)}
+[data-fam="s"]{--tint:var(--ama);--famd:var(--ama-d)}
+[data-fam="g"]{--tint:var(--vio);--famd:var(--vio-d)}
+[data-fam="x"]{--tint:var(--peach);--famd:var(--peach-d)}
+.inner{position:relative;z-index:1;width:100%;max-width:1360px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(12px,2vw,24px);flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--surface);box-shadow:0 2px 8px var(--shadow)}
+.pill.fam{background:var(--tint);color:var(--famd);box-shadow:none}
+.pill.time{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+.h2{font-size:var(--t-h2)}
+.lead{color:var(--soft);max-width:62ch}
+.hint{font-size:var(--t-small);color:var(--soft);font-weight:700}
+.card{background:var(--surface);border-radius:var(--r);padding:clamp(16px,2.2vw,26px);box-shadow:0 6px 22px var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card.t{background:var(--tint)}.card.li{background:var(--vio)}.card.pe{background:var(--peach)}
+.card h3{font-size:var(--t-h3);color:var(--famd)}
+.card.li h3{color:var(--vio-d)}.card.pe h3{color:var(--peach-d)}
+.quote{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15;color:var(--famd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.6em 1.25em;font-weight:800;background:var(--accent);color:var(--accent-ink);min-height:50px}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px var(--shadow)}
+.btn.sm{min-height:44px;padding:.3em 1em;font-size:var(--t-small)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.split.sw{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media (max-width:820px){.split,.split.sw{grid-template-columns:minmax(0,1fr)}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+/* tarjetas que se abren */
+.flip{border:0;border-radius:20px;padding:clamp(12px,1.6vw,18px);min-height:clamp(110px,12vw,150px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--surface);box-shadow:0 6px 22px var(--shadow);transition:background .3s,transform .2s}
+.flip:active{transform:scale(.97)}
+.flip svg.ic{width:clamp(36px,4vw,48px);height:auto;color:var(--famd)}
+.flip h3{font-size:clamp(1.05rem,1.7vw,1.4rem);color:var(--famd)}
+.flip .k{font-weight:800;font-size:var(--t-small);color:var(--soft)}
+.flip .b{display:none;font-weight:700;font-size:var(--t-small);line-height:1.3}
+.flip.open{background:var(--tint)}.flip.open .b{display:block}.flip.open .k{display:none}
+/* turno */
+.turnb{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.3em 1em;font-weight:800;font-size:var(--t-small);background:var(--accent);color:var(--accent-ink)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mode{border:0;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px;background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.mode.on{background:var(--accent);color:var(--accent-ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+p.say.long{font-size:clamp(1rem,1.6vw,1.25rem)}
+.say{font-family:var(--f-disp);font-weight:600;font-size:clamp(1.15rem,2.1vw,1.6rem);line-height:1.25;background:var(--surface);border-radius:28px 28px 28px 8px;padding:.6em 1em;box-shadow:0 6px 22px var(--shadow);border:2px solid var(--ink)}
+</style>
+
+<div class="app">
+<main class="stage" id="stage">
+
+<!-- 0 PORTADA -->
+<style>
+.hero{font-size:clamp(2.3rem,5vw,4.6rem);max-width:16ch}
+.hero em{font-style:normal;color:var(--accent);display:block}
+.seg{display:inline-flex;background:var(--surface);box-shadow:0 3px 12px var(--shadow);border-radius:999px;padding:3px;gap:2px}
+.segb{border:0;background:transparent;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px}
+.segb.on{background:var(--accent);color:var(--accent-ink)}
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stone{border:0;border-radius:52% 48% 46% 54%/56% 46% 54% 44%;aspect-ratio:1.6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;box-shadow:0 6px 18px var(--shadow);text-align:center;transition:transform .25s;background:var(--tint);color:var(--famd)}
+.stone:hover{transform:translateY(-4px) rotate(-2deg)}
+.stone b{font-family:var(--f-disp);font-size:clamp(.8rem,1.2vw,1.05rem);line-height:1.05}
+.stone small{font-weight:800;font-size:clamp(.7rem,.92vw,.86rem);opacity:.85}
+.players{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:10px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid input{width:100%;border:2px solid var(--line);border-radius:14px;padding:.45em .7em;font-size:16px;font-weight:700;background:var(--bg);min-height:46px}
+.cnt{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
+.cnt button{border:0;border-radius:999px;background:var(--surface);min-width:46px;min-height:42px;font-weight:800;font-size:1.2rem}
+.cnt b{font-family:var(--f-disp);font-size:1.3rem;min-width:2ch;text-align:center}
+.seven{width:clamp(180px,24vw,320px);height:auto;filter:drop-shadow(0 10px 18px var(--shadow))}
+</style>
+<section class="slide" data-fam="x" data-t-es="Inicio" data-t-en="Start" data-note-es="Clase de 2 horas sobre los 7 sacramentos (libro de la carpeta «Catequismo», partes 2 y 3; las notas de cada pantalla dicen el número de pregunta). Antes de empezar: escribe los nombres de los niños aquí abajo (cambia el número con − y +). Que cada niño tenga lápices azul, verde y amarillo. Cada sacramento tiene primero pantallas de «Contenido», donde tú explicas, y después una de «Preguntas» con puntos y su juego en otra pestaña. Al final, el Gran concurso y el mapa del cuaderno. El botón «Puntos» de la barra de abajo te deja sumar o quitar puntos a mano." data-note-en="A 2-hour lesson on the 7 sacraments (book in the 'Catequismo' folder, parts 2 and 3; each screen's notes give the question number). Before you start: type the children's names below (change the number with − and +). Each child needs blue, green and yellow pencils. Each sacrament first has 'Lesson' screens where you explain, then a 'Questions' screen with points and its game in another tab. At the end, the Big quiz and the notebook map. The 'Points' button in the bottom bar lets you add or remove points by hand.">
+ <div class="inner" style="justify-content:center">
+  <div class="row" style="justify-content:space-between">
+   <span class="pill"><span class="es">Catequesis · Camino a la Primera Comunión</span><span class="en">Catechesis · On the way to First Communion</span></span>
+   <div class="seg" role="group" aria-label="Idioma / Language"><button class="segb" data-setlang="es">Español</button><button class="segb" data-setlang="en">English</button></div>
+  </div>
+  <div class="split" style="align-items:center">
+   <h1 class="hero"><span class="es">Los sacramentos <em>7 puntos de encuentro con Dios</em></span><span class="en">The sacraments <em>7 meeting points with God</em></span></h1>
+   <div style="display:flex;justify-content:center"><svg class="seven" viewBox="0 0 320 200" aria-hidden="true">
+    <g stroke="var(--ink)" stroke-width="4">
+     <circle cx="50" cy="60" r="30" fill="var(--azu)"/><circle cx="120" cy="40" r="30" fill="var(--azu)"/><circle cx="85" cy="120" r="30" fill="var(--azu)"/>
+     <circle cx="190" cy="80" r="30" fill="var(--ver)"/><circle cx="170" cy="160" r="30" fill="var(--ver)"/>
+     <circle cx="260" cy="50" r="30" fill="var(--ama)"/><circle cx="265" cy="135" r="30" fill="var(--ama)"/></g>
+    <g font-family="Baloo 2,Verdana,sans-serif" font-weight="800" font-size="26" fill="var(--ink)" text-anchor="middle"><text x="50" y="69">1</text><text x="120" y="49">2</text><text x="85" y="129">3</text><text x="190" y="89">4</text><text x="170" y="169">5</text><text x="260" y="59">6</text><text x="265" y="144">7</text></g></svg></div>
+  </div>
+  <div class="players">
+   <div class="row" style="justify-content:space-between"><b class="es">¿Quiénes juegan hoy?</b><b class="en">Who is playing today?</b>
+    <span class="cnt"><button id="pM" aria-label="−">−</button><b id="pN">8</b><button id="pP" aria-label="+">+</button></span></div>
+   <div class="pgrid" id="pgrid"></div>
+  </div>
+  <div class="stones" id="stones"></div>
+  <p class="hint"><span class="es">Total: 2 horas · primero el contenido, después las preguntas</span><span class="en">Total: 2 hours · first the lesson, then the questions</span></p>
+ </div>
+</section>
+
+<!-- CONTENIDO Y PREGUNTAS: estilos compartidos -->
+<style>
+.kind{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--ink);color:var(--surface)}
+.kind.q{background:var(--vio-d);color:#fff}
+.story{display:flex;flex-direction:column;gap:10px}
+.stp{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border-radius:20px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:clamp(1.05rem,1.65vw,1.38rem);font-weight:600;line-height:1.35;animation:pop .35s both}
+.stp i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--famd);font-size:.9em}
+.stp b{color:var(--famd)}
+.stp.key{background:var(--tint)}
+.stp.key i{background:var(--surface)}
+.stp[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ref{font-size:.7em;font-weight:800;color:var(--soft);white-space:nowrap}
+.fact{background:var(--surface);border-radius:18px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:var(--t-small);font-weight:700}
+.fact b{color:var(--famd)}
+.side{display:flex;flex-direction:column;gap:12px}
+.pic{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);overflow:hidden}
+.pic svg{width:100%;height:auto;display:block;max-height:30vh}
+/* preguntas orales */
+.oral{display:flex;flex-direction:column;gap:14px}
+.qcard{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:8px}
+.qcard .num{font-family:var(--f-disp);font-weight:800;color:var(--soft);font-size:var(--t-small)}
+.qcard .txt{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.4rem,2.8vw,2.3rem);line-height:1.15}
+.qcard .ans{font-weight:800;font-size:clamp(1.1rem,1.9vw,1.55rem);background:var(--ver);border-radius:16px;padding:10px 16px;animation:pop .35s both}
+.fb{font-weight:700;font-size:var(--t-small);border-radius:14px;padding:10px 14px;background:var(--surface)}
+.fb.ok{background:var(--ver)}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--good)}.qbar i.no{background:var(--peach-d);opacity:.6}.qbar i.half{background:var(--ama-d)}.qbar i.now{outline:2px solid var(--accent);outline-offset:1px}
+.btn.yes{background:var(--good);color:#fff}.btn.no{background:var(--peach);color:var(--peach-d)}
+/* juego de elegir (por turnos) */
+.gopts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.gopts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op,.gop{border:0;border-radius:18px;padding:14px 18px;min-height:60px;font-weight:800;text-align:left;background:var(--surface);box-shadow:0 4px 14px var(--shadow);font-size:var(--t-body)}
+.gopts.two .gop{text-align:center;font-family:var(--f-disp);font-size:var(--t-h3)}
+.op.ok,.gop.ok{background:var(--ver)}.op.bad,.gop.bad{background:var(--peach);animation:shake .4s}
+.op:disabled,.gop:disabled{cursor:default;color:inherit}
+/* hoja de cuaderno */
+.paper{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 37px,var(--rule) 37px 39px),var(--surface);border-radius:10px 26px 26px 10px;box-shadow:0 10px 30px var(--shadow);padding:22px clamp(18px,3vw,36px) 26px clamp(56px,6vw,84px);display:flex;flex-direction:column;gap:14px}
+.paper::before{content:"";position:absolute;left:clamp(38px,4.2vw,58px);top:0;bottom:0;width:3px;background:var(--margin)}
+.paper::after{content:"";position:absolute;left:14px;top:30px;bottom:30px;width:14px;background:radial-gradient(circle at 7px 7px,var(--bg) 6px,transparent 7px) 0 0/14px 64px repeat-y}
+.paper .hand{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15}
+.paper .ptag{font-family:var(--f-disp);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:var(--t-small);color:var(--famd)}
+.task{display:flex;gap:12px;align-items:flex-start}
+.task .n{font-family:var(--f-disp);font-weight:800;font-size:1.5em;color:var(--famd);line-height:1;min-width:1.1em}
+.blank{display:inline-block;min-width:6ch;border-bottom:2px dashed var(--soft);margin:0 .2em}
+.answers{background:var(--ver);border-radius:16px;padding:12px 16px;font-weight:700}
+.answers b{font-family:var(--f-disp)}
+.gamehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timer{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 3px 12px var(--shadow)}
+.timer button{border:0;border-radius:999px;background:var(--bg);font-weight:800;min-height:44px;padding:0 .9em;font-size:var(--t-small)}
+.timer .tt{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums;padding:0 .4em}
+.timer.run .tt{color:var(--accent)}
+.timer.done{animation:ring 1s 3}
+@keyframes ring{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:780px){.fams{grid-template-columns:minmax(0,1fr)}}
+.fam{border-radius:var(--r);padding:14px 18px;display:flex;flex-direction:column;gap:4px;font-weight:600}
+.fam h3{font-size:var(--t-h3)}
+.fam .who{font-weight:800}
+.paper .fams{grid-template-columns:minmax(0,1fr)}
+.fam.i{background:var(--azu);color:var(--azu-d)}.fam.c{background:var(--ver);color:var(--ver-d)}.fam.s{background:var(--ama);color:var(--ama-d)}
+</style>
+
+<!-- 1 CONTENIDO · ¿QUÉ ES UN SACRAMENTO? -->
+<section class="slide" data-fam="x" data-t-es="Contenido · ¿Qué es un sacramento?" data-t-en="Lesson · What is a sacrament?" data-note-es="Unos 8 minutos. El libro llama a los sacramentos «los 7 puntos de encuentro con Dios». Cuenta los pasos con «Seguir contando» y toca las dos tarjetas: lo que vemos (el signo) y lo que no vemos (la gracia). Presenta las 3 familias y sus colores: son los colores de toda la clase. Cuaderno: que preparen ya la página de 3 columnas (azul, verde, amarillo) que irán llenando." data-note-en="About 8 minutes. The book calls the sacraments 'the 7 meeting points with God'. Tell the steps with 'Keep telling' and tap the two cards: what we see (the sign) and what we cannot see (grace). Introduce the 3 families and their colours: they are the colours for the whole lesson. Notebook: they set up the 3-column page now (blue, green, yellow) and fill it in during the lesson.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">Inicio · los 7 sacramentos</span><span class="en">Start · the 7 sacraments</span></span><span class="pill time">8 min</span></div>
+  <h2 class="h2"><span class="es">Un sacramento es un punto de encuentro con Dios</span><span class="en">A sacrament is a meeting point with God</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="que"></div>
+    <div class="row"><button class="btn" data-more="que"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="que"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="que"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <button class="flip"><h3><span class="es">Lo que vemos</span><span class="en">What we see</span></h3><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to find out</span></span><span class="b"><span class="es">Un <b>signo</b>: agua, aceite, pan y vino, unas manos, unas palabras.</span><span class="en">A <b>sign</b>: water, oil, bread and wine, hands, words.</span></span></button>
+    <button class="flip"><h3><span class="es">Lo que no vemos</span><span class="en">What we cannot see</span></h3><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to find out</span></span><span class="b"><span class="es">La <b>gracia</b>: Dios nos da de verdad su amor y su vida.</span><span class="en"><b>Grace</b>: God truly gives us his love and his life.</span></span></button>
+   </div>
+  </div>
+  <div class="fams">
+   <div class="fam i"><h3><span class="es">Iniciación · azul</span><span class="en">Initiation · blue</span></h3><span class="who"><span class="es">Bautismo · Confirmación · Eucaristía</span><span class="en">Baptism · Confirmation · Eucharist</span></span><span><span class="es">Nos hacen cristianos.</span><span class="en">They make us Christians.</span></span></div>
+   <div class="fam c"><h3><span class="es">Curación · verde</span><span class="en">Healing · green</span></h3><span class="who"><span class="es">Reconciliación · Unción de los enfermos</span><span class="en">Reconciliation · Anointing of the Sick</span></span><span><span class="es">Nos sanan el alma y el cuerpo.</span><span class="en">They heal soul and body.</span></span></div>
+   <div class="fam s"><h3><span class="es">Servicio · amarillo</span><span class="en">Service · yellow</span></h3><span class="who"><span class="es">Orden sagrado · Matrimonio</span><span class="en">Holy Orders · Marriage</span></span><span><span class="es">Nos ayudan a servir a los demás.</span><span class="en">They help us serve others.</span></span></div>
+  </div>
+  <div class="paper"><span class="ptag"><span class="es">En tu cuaderno · prepara tu mapa</span><span class="en">In your notebook · set up your map</span></span><p class="hand"><span class="es">Divide una página en 3 columnas: azul, verde y amarillo. Al final de cada sacramento escribirás su nombre en su columna.</span><span class="en">Divide a page into 3 columns: blue, green and yellow. After each sacrament, write its name in its column.</span></p></div>
+ </div>
+</section>
+
+<!-- 2 CONTENIDO · BAUTISMO -->
+<section class="slide" data-fam="i" data-t-es="Contenido · Bautismo" data-t-en="Lesson · Baptism" data-note-es="Unos 6 minutos. Cuenta los pasos y luego toca cada signo. Si trajeron la foto de su Bautismo (la tarea), la usarán en la pantalla de preguntas, pestaña «Mi Bautismo». Puente con el resto de la clase: en una emergencia cualquier persona puede bautizar a alguien no bautizado en peligro de muerte; la Unción, en cambio, solo la da el sacerdote. Del libro: el óleo de los catecúmenos se usa en el Bautismo (recuadro «Tres óleos sagrados», p. 115)." data-note-en="About 6 minutes. Tell the steps, then tap each sign. If they brought their Baptism photo (the homework), they will use it on the questions screen, 'My Baptism' tab. Link with the rest of the lesson: in an emergency anyone can baptise an unbaptised person in danger of death; the Anointing, however, is given only by a priest. From the book: the oil of catechumens is used at Baptism ('Three holy oils' box, p. 115).">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">1 / 7 · Iniciación · azul</span><span class="en">1 / 7 · Initiation · blue</span></span><span class="pill time">6 min</span></div>
+  <h2 class="h2"><span class="es">Bautismo: la puerta de entrada</span><span class="en">Baptism: the way in</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="bau"></div>
+    <div class="row"><button class="btn" data-more="bau"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="bau"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="bau"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <p class="hint"><span class="es">Los signos del Bautismo: toca cada uno.</span><span class="en">The signs of Baptism: tap each one.</span></p>
+    <div class="grid2">
+     <button class="flip"><svg class="ic" data-ic="bau"></svg><h3><span class="es">El agua</span><span class="en">Water</span></h3><span class="b"><span class="es">Limpia del pecado y da vida nueva.</span><span class="en">Washes away sin and gives new life.</span></span></button>
+     <button class="flip"><svg class="ic" data-ic="cross"></svg><h3><span class="es">La señal de la cruz</span><span class="en">The sign of the cross</span></h3><span class="b"><span class="es">La Iglesia te recibe con alegría y te marca para Cristo.</span><span class="en">The Church welcomes you with joy and claims you for Christ.</span></span></button>
+     <button class="flip"><svg class="ic" data-ic="oil"></svg><h3><span class="es">Los óleos</span><span class="en">The oils</span></h3><span class="b"><span class="es">El óleo de los catecúmenos y el santo crisma: ahora eres de Cristo.</span><span class="en">The oil of catechumens and sacred chrism: now you belong to Christ.</span></span></button>
+     <button class="flip"><svg class="ic" data-ic="robe"></svg><h3><span class="es">El vestido blanco</span><span class="en">The white garment</span></h3><span class="b"><span class="es">Estás revestido de Cristo.</span><span class="en">You are clothed in Christ.</span></span></button>
+     <button class="flip"><svg class="ic" data-ic="candle"></svg><h3><span class="es">La vela encendida</span><span class="en">The lit candle</span></h3><span class="b"><span class="es">La luz de Cristo, encendida del cirio pascual.</span><span class="en">The light of Christ, lit from the Easter candle.</span></span></button>
+     <button class="flip"><svg class="ic" data-ic="god"></svg><h3><span class="es">Los padrinos</span><span class="en">Godparents</span></h3><span class="b"><span class="es">Te ayudan a crecer en la fe.</span><span class="en">They help you grow in faith.</span></span></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 PREGUNTAS · BAUTISMO -->
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px clamp(14px,3vw,34px)}
+.pair .col{display:flex;flex-direction:column;gap:8px}
+.pb{border:0;border-radius:14px;padding:8px 14px;min-height:52px;font-weight:700;text-align:left;background:var(--bg);display:flex;gap:.5em;align-items:center}
+.pb b{font-family:var(--f-disp);color:var(--famd);font-size:1.15em;min-width:1.2em}
+.pb.sel{outline:3px solid var(--accent);background:var(--surface)}
+.pb.ok{background:var(--ver)}.pb.bad{background:var(--peach);animation:shake .4s}
+.pb:disabled{cursor:default;color:inherit}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.phc{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:14px;display:flex;flex-direction:column;gap:8px}
+.phc h3{font-size:var(--t-h3);color:var(--famd)}
+.ph-frame{aspect-ratio:4/3;border-radius:16px;background:var(--bg);border:2px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-weight:700;text-align:center;padding:8px;cursor:pointer;font-size:var(--t-small)}
+.ph-frame img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ph-frame svg{width:52px;height:52px;display:block;margin:0 auto 6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fld{display:flex;flex-direction:column;gap:2px;font-size:var(--t-small);font-weight:800;color:var(--soft)}
+.fld input{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;font-weight:600}
+</style>
+<section class="slide" data-fam="i" data-t-es="Preguntas · Bautismo" data-t-en="Questions · Baptism" data-note-es="Unos 6 minutos. Tres pestañas. «Preguntas»: responde el niño que tiene el turno; toca «Ver respuesta» y marca si acertó (+1). Incluye dos preguntas de la pantalla de inicio. «Une con flechas»: es el juego del cuaderno; quien tiene el turno toca un número y después la letra de su significado (acierto = +1). Que lo copien en el cuaderno. «Mi Bautismo»: cada niño elige o toma con el iPad la foto de su Bautismo (no se guarda en ningún sitio) y cuenta cuándo, dónde y quiénes son sus padrinos. En la columna azul: «Bautismo» y una gota." data-note-en="About 6 minutes. Three tabs. 'Questions': the child whose turn it is answers; tap 'See answer' and mark whether they got it right (+1). It includes two questions from the opening screen. 'Draw arrows to match': this is the notebook game; the child whose turn it is taps a number, then the letter of its meaning (right = +1). They copy it into their notebooks. 'My Baptism': each child chooses or takes with the iPad a photo of their Baptism (it is not saved anywhere) and says when, where and who their godparents are. In the blue column: 'Baptism' and a drop.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">1 / 7 · Los sacramentos y el Bautismo</span><span class="en">1 / 7 · The sacraments and Baptism</span></span><span class="pill time">6 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralA"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="flechas"><span class="es">Une con flechas</span><span class="en">Draw arrows to match</span></button><button class="mode" data-tab="foto"><span class="es">Mi Bautismo</span><span class="en">My Baptism</span></button></div></div>
+  <div class="panel" id="p-oralA"><div class="oral" data-oral="A"></div></div>
+  <div class="panel" id="p-flechas" hidden>
+   <div class="paper">
+    <div class="gamehead"><span class="ptag"><span class="es">Une con flechas · por turnos</span><span class="en">Draw arrows to match · taking turns</span></span><div class="timer" data-sec="300"><button data-tm="-60">−1</button><span class="tt">5:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+    <p class="hand"><span class="es">Toca un número y después la letra de su significado. En tu cuaderno, escribe el número de cada signo junto a su letra.</span><span class="en">Tap a number, then the letter of its meaning. In your notebook, write each sign’s number next to its letter.</span></p>
+    <div class="pair" id="pair"></div>
+    <p id="pairFb" aria-live="polite"></p>
+    <div class="row"><button class="btn soft sm" id="pairReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button><button class="btn soft sm" data-show2="a-bau"><span class="es">Mostrar respuestas</span><span class="en">Show answers</span></button></div>
+    <div class="answers" id="a-bau" hidden><b>1 → B · 2 → D · 3 → E · 4 → A · 5 → C</b></div>
+   </div>
+  </div>
+  <div class="panel" id="p-foto" hidden>
+   <p class="hint"><span class="es">Toca el marco para elegir o tomar la foto de tu Bautismo. Las fotos no se guardan: desaparecen al cerrar la página.</span><span class="en">Tap the frame to choose or take your Baptism photo. Photos are not saved: they disappear when the page is closed.</span></p>
+   <div class="photos" id="photos"></div>
+   <div class="paper"><span class="ptag"><span class="es">En tu cuaderno · Mi Bautismo</span><span class="en">In your notebook · My Baptism</span></span><p class="hand"><span class="es">Pega o dibuja tu foto y escribe cuándo, dónde y quiénes son tus padrinos. En la columna azul escribe «Bautismo» y dibuja una gota.</span><span class="en">Stick in or draw your photo and write when, where and who your godparents are. In the blue column write “Baptism” and draw a drop.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 CONTENIDO · CONFIRMACIÓN: CÓMO -->
+<section class="slide" data-fam="i" data-t-es="Contenido · Confirmación: cómo se celebra" data-t-en="Lesson · Confirmation: how it is celebrated" data-note-es="Libro, pregunta 70 (p. 115) y recuadro «Tres óleos sagrados». Cuenta el rito paso a paso: el obispo extiende las manos e invoca al Espíritu Santo; unge la frente con el crisma haciendo la señal de la cruz; dice el nombre y la fórmula. El padrino se queda detrás con la mano en el hombro. Puedes representarlo con un niño de voluntario. Pentecostés: Hechos 2." data-note-en="Book, question 70 (p. 115) and the 'Three holy oils' box. Tell the rite step by step: the bishop stretches out his hands and calls on the Holy Spirit; he anoints the forehead with chrism, making the sign of the cross; he says the name and the words. The sponsor stands behind with a hand on the shoulder. You can act it out with a child volunteer. Pentecost: Acts 2.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">2 / 7 · Iniciación · azul</span><span class="en">2 / 7 · Initiation · blue</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Confirmación: ¿cómo se celebra?</span><span class="en">Confirmation: how is it celebrated?</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="con1"></div>
+    <div class="row"><button class="btn" data-more="con1"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="con1"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="con1"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="pic" data-pic="con"></div>
+    <p class="say"><span class="es">«N., recibe por esta señal el don del Espíritu Santo». — «Amén».</span><span class="en">“N., be sealed with the Gift of the Holy Spirit.” — “Amen.”</span></p>
+    <p class="fact"><b><span class="es">Los 3 óleos sagrados</span><span class="en">The 3 holy oils</span></b> <span class="es">El <b>santo crisma</b> es aceite con bálsamo perfumado, consagrado por el obispo: se usa en el Bautismo, la Confirmación y el Orden. Los otros dos son el <b>óleo de los catecúmenos</b> (Bautismo) y el <b>óleo de los enfermos</b> (Unción).</span><span class="en"><b>Sacred chrism</b> is oil mixed with perfumed balsam, consecrated by the bishop: it is used in Baptism, Confirmation and Holy Orders. The other two are the <b>oil of catechumens</b> (Baptism) and the <b>oil of the sick</b> (Anointing).</span></p>
+    <p class="fact"><b><span class="es">Pentecostés</span><span class="en">Pentecost</span></b> <span class="es">El Espíritu Santo bajó sobre los apóstoles como lenguas de fuego.</span><span class="en">The Holy Spirit came down on the apostles like tongues of fire.</span> <span class="ref"><span class="es">(Hch 2)</span><span class="en">(Acts 2)</span></span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 CONTENIDO · CONFIRMACIÓN: QUÉ HACE -->
+<style>
+.gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gifts{grid-template-columns:minmax(0,1fr)}}
+.gift{background:var(--surface);border-radius:18px;padding:10px 14px;box-shadow:0 4px 14px var(--shadow);display:flex;flex-direction:column;gap:4px}
+.gift .gn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:start}
+.gift .gn span{font-family:var(--f-disp);font-weight:700;line-height:1.1;font-size:clamp(1rem,1.4vw,1.2rem);color:var(--famd)}
+.gift .gn span+span{color:var(--ink);border-left:2px solid var(--line);padding-left:6px}
+.gift .gn small{display:block;font-family:var(--f-body);font-size:.62em;font-weight:800;color:var(--soft);letter-spacing:.06em}
+.gift p{font-size:var(--t-small);font-weight:600;line-height:1.25}
+.gift.n7{background:var(--tint)}
+</style>
+<section class="slide" data-fam="i" data-t-es="Contenido · Confirmación: qué hace" data-t-en="Lesson · Confirmation: what it does" data-note-es="Preguntas 71, 72 y 73 del libro. Idea clave: «confirmación» viene del latín firmare, fortalecer. El Espíritu Santo continúa lo que empezó en el Bautismo y es como un GPS interior. Un mártir es un testigo (san Óscar Romero lo decía en una confirmación). Quién la da: el obispo, sucesor de los apóstoles, o un sacerdote encargado por él. El padrino: católico practicante y confirmado que te ayuda a ser un cristiano convencido y convincente. Abajo, los 7 dones en los dos idiomas a la vez: en inglés en Inglaterra y Gales se dicen a menudo «right judgement», «courage», «reverence» y «wonder and awe»." data-note-en="Book questions 71, 72 and 73. Key idea: 'confirmation' comes from the Latin firmare, to strengthen. The Holy Spirit continues what began at Baptism and is like an inner GPS. A martyr is a witness (Saint Óscar Romero said so at a confirmation). Who gives it: the bishop, successor of the apostles, or a priest he appoints. The sponsor: a practising, confirmed Catholic who helps you be a convinced and convincing Christian. Below, the 7 gifts in both languages at once: in England and Wales they are often called 'right judgement', 'courage', 'reverence' and 'wonder and awe'.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">2 / 7 · Iniciación · azul</span><span class="en">2 / 7 · Initiation · blue</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">¿Qué hace la Confirmación en ti?</span><span class="en">What does Confirmation do in you?</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="con2"></div>
+    <div class="row"><button class="btn" data-more="con2"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="con2"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="con2"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="card t"><span class="quote">firmare = <span class="es">fortalecer</span><span class="en">to strengthen</span></span><p><span class="es">¡El Espíritu Santo es como un <b>GPS interior</b> que te muestra el camino toda la vida!</span><span class="en">The Holy Spirit is like an <b>inner GPS</b> that shows you the way all your life!</span></p></div>
+    <div class="card li"><h3><span class="es">El padrino: un cristiano convencido y convincente</span><span class="en">The sponsor: a convinced and convincing Christian</span></h3><p><span class="es">Te ayuda a <b>1)</b> conocer la fe, <b>2)</b> decirla ante los demás y <b>3)</b> vivirla.</span><span class="en">Helps you <b>1)</b> know the faith, <b>2)</b> speak about it to others and <b>3)</b> live it.</span></p></div>
+   </div>
+  </div>
+  <p class="hint"><span class="es">Los 7 dones del Espíritu Santo, en español y en inglés:</span><span class="en">The 7 gifts of the Holy Spirit, in Spanish and in English:</span></p>
+  <div class="gifts" id="dones"></div>
+ </div>
+</section>
+
+<!-- 6 PREGUNTAS · CONFIRMACIÓN -->
+<style>
+.cipher{display:flex;flex-wrap:wrap;gap:6px}
+.cipher .c{min-width:44px;text-align:center;font-family:var(--f-disp);font-weight:800;font-size:1.35rem;border-bottom:3px solid var(--famd);padding:2px 6px}
+.keygrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;font-size:var(--t-small)}
+.keygrid span{background:var(--bg);border-radius:8px;text-align:center;padding:4px 0;font-weight:800}
+.keygrid i{display:block;font-style:normal;font-family:var(--f-disp);color:var(--famd)}
+@media (max-width:700px){.keygrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+</style>
+<section class="slide" data-fam="i" data-t-es="Preguntas · Confirmación" data-t-en="Questions · Confirmation" data-note-es="Unos 6 minutos. «Preguntas»: por turnos, como siempre (+1 si acierta). «Mensaje secreto»: es el juego del cuaderno; cada número es una letra (la clave está en pantalla). Todos descifran en el cuaderno; responde quien tiene el turno y marcas si acertó. Después dibujan la paloma con 7 plumas y un don en cada pluma. En la columna azul: «Confirmación»." data-note-en="About 6 minutes. 'Questions': taking turns as always (+1 if right). 'Secret message': this is the notebook game; each number is a letter (the key is on screen). Everyone decodes in their notebook; the child whose turn it is answers and you mark whether they got it right. Then they draw the dove with 7 feathers and a gift on each feather. In the blue column: 'Confirmation'.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">2 / 7 · Confirmación</span><span class="en">2 / 7 · Confirmation</span></span><span class="pill time">6 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralB"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="cifra"><span class="es">Mensaje secreto</span><span class="en">Secret message</span></button></div></div>
+  <div class="panel" id="p-oralB"><div class="oral" data-oral="B"></div></div>
+  <div class="panel" id="p-cifra" hidden>
+   <div class="paper">
+    <div class="gamehead"><span class="ptag"><span class="es">Mensaje secreto</span><span class="en">Secret message</span></span><div class="timer" data-sec="300"><button data-tm="-60">−1</button><span class="tt">5:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+    <p class="hand"><span class="es">Usa la clave: cada número es una letra. ¿Qué te da la Confirmación? ¿Qué serás?</span><span class="en">Use the key: each number is a letter. What does Confirmation give you? What will you be?</span></p>
+    <div class="keygrid" id="key"></div>
+    <div class="oral" data-oral="CIF"></div>
+    <div class="task"><span class="n">+</span><p class="hand"><span class="es">Dibuja una paloma con 7 plumas y escribe un don en cada pluma. En la columna azul: «Confirmación».</span><span class="en">Draw a dove with 7 feathers and write one gift on each feather. In the blue column: “Confirmation”.</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 CONTENIDO · EUCARISTÍA: PREPARARME -->
+<section class="slide" data-fam="i" data-t-es="Contenido · Eucaristía: cómo recibo al Señor" data-t-en="Lesson · Eucharist: how I receive the Lord" data-note-es="Pregunta 79 del libro. Cómo prepararse por dentro y por fuera: ropa de fiesta, confesarse si es necesario, comportarse con respeto (ayuno de una hora; el agua y las medicinas sí se pueden), corazón orante. Recuadro: hacer la genuflexión al entrar y decir «Hola, Jesús, ¡dame tu bendición!». El juego de «¿Sí o no en la iglesia?» está en la pantalla de preguntas, después del domingo." data-note-en="Book question 79. How to prepare inside and out: best clothes, go to confession if needed, behave with respect (one-hour fast; water and medicine are allowed), a praying heart. Box: genuflect on entering and say 'Hello, Jesus, give me your blessing!'. The 'Yes or no in church?' game is on the questions screen, after Sunday.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">3 / 7 · Iniciación · azul</span><span class="en">3 / 7 · Initiation · blue</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Eucaristía: ¿cómo recibo al Señor?</span><span class="en">Eucharist: how do I receive the Lord?</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="euc1"></div>
+    <div class="row"><button class="btn" data-more="euc1"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="euc1"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="euc1"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="pic" data-pic="euc"></div>
+    <p class="say"><span class="es">«El Cuerpo de Cristo». — «Amén».</span><span class="en">“The Body of Christ.” — “Amen.”</span></p>
+    <p class="fact"><b>Amén</b> <span class="es">quiere decir: ¡sí, creo!</span><span class="en">means: yes, I believe!</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 CONTENIDO · EUCARISTÍA: EL DOMINGO -->
+<style>
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.idea{border:0;border-radius:999px;padding:.45em 1em;font-weight:800;background:var(--surface);box-shadow:0 3px 12px var(--shadow);min-height:44px;min-width:56px}
+.idea.on{background:var(--tint);color:var(--famd)}
+</style>
+<section class="slide" data-fam="i" data-t-es="Contenido · Eucaristía: el domingo" data-t-en="Lesson · Eucharist: Sunday" data-note-es="Preguntas 80 y 121, y la lista «Cosas que se pueden hacer en domingo» (p. 177). El domingo es el día en que resucitó Jesús. Ir a misa nos hace crecer como cristianos aunque no lo notemos, igual que los zapatos se nos quedan pequeños. Historia: en el año 304, en el norte de África (Abitina), 49 cristianos fueron detenidos por celebrar la Eucaristía y dijeron: «Sin el domingo no podemos vivir». Pregunta qué harían en domingo y luego toca las ideas de la lista: la misa primero." data-note-en="Questions 80 and 121, and the list 'Things you can do on Sunday' (p. 177). Sunday is the day Jesus rose. Going to Mass makes us grow as Christians even if we don't notice, just as our shoes become too small. Story: in the year 304, in North Africa (Abitina), 49 Christians were arrested for celebrating the Eucharist and said: 'Without Sunday we cannot live'. Ask what they would do on Sunday, then tap the ideas on the list: Mass first.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">3 / 7 · Iniciación · azul</span><span class="en">3 / 7 · Initiation · blue</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">¿Por qué vamos a misa el domingo?</span><span class="en">Why do we go to Mass on Sunday?</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="euc2"></div>
+    <div class="row"><button class="btn" data-more="euc2"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="euc2"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="euc2"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="card t"><span class="quote"><span class="es">¡Jesús resucitó en domingo!</span><span class="en">Jesus rose on a Sunday!</span></span></div>
+    <h3 style="font-size:var(--t-h3)"><span class="es">El domingo es una fiesta con Dios y en familia. ¿Qué podemos hacer? Dilo primero y luego toca.</span><span class="en">Sunday is a celebration with God and with family. What can we do? Say it first, then tap.</span></h3>
+    <div class="ideas" id="ideas"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 PREGUNTAS · EUCARISTÍA -->
+<section class="slide" data-fam="i" data-t-es="Preguntas · Eucaristía" data-t-en="Questions · Eucharist" data-note-es="Unos 5 minutos. «Preguntas» por turnos. «¿Sí o no en la iglesia?»: sale una cosa y quien tiene el turno elige Sí o No (acierto = +1). El libro dibuja gatos, cigarrillos, drones, chicle, cómics, golosinas y gritar como en el fútbol. «Cuaderno»: completan las 5 frases y dibujan su «domingo perfecto» como la hoja de calendario del libro (la misa primero y dos cosas de la lista). Al final toca «Mostrar respuestas». En la columna azul: «Eucaristía»." data-note-en="About 5 minutes. 'Questions' taking turns. 'Yes or no in church?': an item appears and the child whose turn it is chooses Yes or No (right = +1). The book draws cats, cigarettes, drones, chewing gum, comics, sweets and shouting like at football. 'Notebook': they complete the 5 sentences and draw their 'perfect Sunday' like the book's calendar page (Mass first and two things from the list). At the end tap 'Show answers'. In the blue column: 'Eucharist'.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">3 / 7 · Eucaristía</span><span class="en">3 / 7 · Eucharist</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralC"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="igl"><span class="es">¿Sí o no en la iglesia?</span><span class="en">Yes or no in church?</span></button><button class="mode" data-tab="cuaC"><span class="es">Cuaderno</span><span class="en">Notebook</span></button></div></div>
+  <div class="panel" id="p-oralC"><div class="oral" data-oral="C"></div></div>
+  <div class="panel" id="p-igl" hidden><div class="row" style="justify-content:flex-end"><button class="btn soft sm" data-greset="igl"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div><div class="oral" id="g-igl" aria-live="polite"></div></div>
+  <div class="panel" id="p-cuaC" hidden>
+   <div class="paper">
+    <div class="gamehead"><span class="ptag"><span class="es">Completa las frases</span><span class="en">Complete the sentences</span></span><div class="timer" data-sec="300"><button data-tm="-60">−1</button><span class="tt">5:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+    <div class="task"><span class="n">1</span><p class="hand"><span class="es">Jesús resucitó en <span class="blank"></span>.</span><span class="en">Jesus rose on a <span class="blank"></span>.</span></p></div>
+    <div class="task"><span class="n">2</span><p class="hand"><span class="es">Antes de comulgar ayuno <span class="blank"></span> hora.</span><span class="en">Before Communion I fast for <span class="blank"></span> hour.</span></p></div>
+    <div class="task"><span class="n">3</span><p class="hand"><span class="es">Si es necesario, antes me <span class="blank"></span>.</span><span class="en">If I need to, first I go to <span class="blank"></span>.</span></p></div>
+    <div class="task"><span class="n">4</span><p class="hand"><span class="es">«El Cuerpo de Cristo». Yo respondo: «<span class="blank"></span>».</span><span class="en">“The Body of Christ.” I answer: “<span class="blank"></span>.”</span></p></div>
+    <div class="task"><span class="n">5</span><p class="hand"><span class="es">Al entrar en la iglesia digo: «Hola, Jesús, ¡dame tu <span class="blank"></span>!»</span><span class="en">When I enter the church I say: “Hello, Jesus, give me your <span class="blank"></span>!”</span></p></div>
+    <div class="task"><span class="n">+</span><p class="hand"><span class="es">Dibuja una hoja de calendario: «Mi domingo perfecto», con la misa y dos cosas más. En la columna azul: «Eucaristía».</span><span class="en">Draw a calendar page: “My perfect Sunday”, with Mass and two more things. In the blue column: “Eucharist”.</span></p></div>
+    <div class="row"><button class="btn soft sm" data-show2="a-euc"><span class="es">Mostrar respuestas</span><span class="en">Show answers</span></button></div>
+    <div class="answers" id="a-euc" hidden><b><span class="es">1 domingo · 2 una · 3 confieso · 4 Amén · 5 bendición</span><span class="en">1 Sunday · 2 one · 3 confession · 4 Amen · 5 blessing</span></b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 CONTENIDO · RECONCILIACIÓN: EL PECADO -->
+<section class="slide" data-fam="c" data-t-es="Contenido · Reconciliación: qué es un pecado" data-t-en="Lesson · Reconciliation: what is a sin" data-note-es="Preguntas 81 y 82 del libro. Un pecado me separa de Dios y de las personas. Venial: algo pequeño (pereza, cobardía, ira, envidia, celos, malas costumbres); pedimos perdón y también ayuda confesarlo. Grave: «Lo sabes. Lo quieres. Lo haces». Se debe confesar. Recuadro: un fallo (olvidar un cumpleaños, un error de cálculo) no es un pecado. Mt 25,40. Usa solo ejemplos inventados, nunca los pecados de los niños." data-note-en="Book questions 81 and 82. A sin separates me from God and from people. Venial: something small (laziness, cowardice, anger, envy, jealousy, bad habits); we say sorry and it also helps to confess it. Serious: 'You know it. You want it. You do it.' It must be confessed. Box: a mistake (forgetting a birthday, a wrong sum) is not a sin. Mt 25:40. Use only made-up examples, never the children's own sins.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">4 / 7 · Curación · verde</span><span class="en">4 / 7 · Healing · green</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Reconciliación: ¿qué es un pecado?</span><span class="en">Reconciliation: what is a sin?</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="rec1"></div>
+    <div class="row"><button class="btn" data-more="rec1"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="rec1"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="rec1"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="pic" data-pic="rec"></div>
+    <div class="card pe"><h3><span class="es">Pecado grave</span><span class="en">Serious sin</span></h3><p class="quote" style="color:var(--peach-d)"><span class="es">Lo sabes. Lo quieres. Lo haces.</span><span class="en">You know it. You want it. You do it.</span></p></div>
+    <div class="card li"><h3><span class="es">Fallo no es pecado</span><span class="en">A mistake is not a sin</span></h3><p><span class="es">¡Nadie es perfecto!</span><span class="en">Nobody is perfect!</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 CONTENIDO · RECONCILIACIÓN: LA CONCIENCIA -->
+<style>
+.cmd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0;padding:0;list-style:none}
+@media (max-width:780px){.cmd{grid-template-columns:minmax(0,1fr)}}
+.cmd li{display:grid;grid-template-columns:1.3em 1.4em minmax(0,1fr);gap:6px;align-items:baseline;font-weight:700;font-size:var(--t-small)}
+.cmd li svg{width:1.1em;height:1.1em;align-self:center}
+.cmd li b{font-family:var(--f-disp);color:var(--famd);text-align:right}
+</style>
+<section class="slide" data-fam="c" data-t-es="Contenido · Reconciliación: la conciencia" data-t-en="Lesson · Reconciliation: conscience" data-note-es="Preguntas 112, 113, 117 y 132 (parte 3, los mandamientos). La conciencia es una voz interior, el eco de la voz de Dios. Los 10 mandamientos son las «10 reglas de juego» de Dios y nos ayudan a hacer el examen de conciencia antes de confesarnos. Las figuras son las de clase: triángulo amarillo = amar a Dios (1, 2, 3); círculo azul = me protegen a mí (4, 6, 9); cuadrado verde = protegen a los demás (5, 7, 8, 10). El libro propone decirlos con palabras de hoy (ejemplos de los mandamientos 1 y 2). Las «mentiras piadosas» también son mentiras." data-note-en="Questions 112, 113, 117 and 132 (part 3, the commandments). Conscience is an inner voice, the echo of God's voice. The 10 Commandments are God's '10 rules of the game' and help us examine our conscience before confession. The shapes are the ones we use in class: yellow triangle = love God (1, 2, 3); blue circle = they protect me (4, 6, 9); green square = they protect others (5, 7, 8, 10). The book suggests saying them in today's words (examples for commandments 1 and 2). 'White lies' are lies too.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">4 / 7 · Curación · verde</span><span class="en">4 / 7 · Healing · green</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">Mi conciencia y las 10 reglas de juego de Dios</span><span class="en">My conscience and God’s 10 rules of the game</span></h2>
+  <div class="split">
+   <div class="side">
+    <div class="story" data-story="rec2"></div>
+    <div class="row"><button class="btn" data-more="rec2"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="rec2"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="rec2"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="card"><h3><span class="es">Los 10 mandamientos</span><span class="en">The 10 Commandments</span></h3>
+    <ol class="cmd" id="cmd"></ol>
+    <p class="hint"><span class="es">Con palabras de hoy (del libro): 1) «Dios sabe lo que hace. Nadie es más importante que él». 2) «No digas tonterías sobre Dios y no maldigas a nadie». El 2.º mandamiento nos protege de faltar al respeto a Dios.</span><span class="en">In today’s words (from the book): 1) “God knows what he’s doing. Nobody is more important than him.” 2) “Don’t say silly things about God and don’t curse anyone.” The 2nd commandment protects us from disrespecting God.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 CONTENIDO · RECONCILIACIÓN: LA FÓRMULA -->
+<style>
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.tok{border:0;border-radius:20px;background:var(--surface);box-shadow:0 4px 14px var(--shadow);padding:12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px;min-height:96px;justify-content:center;flex:1 1 96px}
+.tok .sym{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1;color:var(--famd)}
+.tok .w{display:none;font-weight:800;font-size:var(--t-small);text-align:center;max-width:16ch}
+.tok.open{background:var(--tint)}.tok.open .w{display:block}
+@media (max-width:560px){.tok{min-width:64px;min-height:72px;flex:1 1 64px}.plus{font-size:1.4rem}}
+.plus{font-family:var(--f-disp);font-weight:800;font-size:2rem;color:var(--soft);align-self:center}
+</style>
+<section class="slide" data-fam="c" data-t-es="Contenido · Reconciliación: la fórmula" data-t-en="Lesson · Reconciliation: the formula" data-note-es="El libro (p. 133-135) propone la fórmula 2×P + 1×C + 1×A + 2×P. Pregunta primero: ¿alguien la adivina? Luego toca cada pieza: Pensar (examen de conciencia) y Pesar (arrepentirse), Confesión, Absolución, Penitencia y Propósito. Después cuenta los pasos. Preguntas 85 y 86: la confesión me reconcilia con Dios y con la Iglesia y me regala un nuevo comienzo; me confieso con un sacerdote porque Jesús lo encargó a los apóstoles (Jn 20,23); el sacerdote es instrumento de Dios y nunca puede contar lo que oye (secreto de confesión). Recuerda: antes de la Primera Comunión se recibe la Primera Reconciliación." data-note-en="The book (pp. 133-135) suggests the formula 2×P + 1×C + 1×A + 2×P (Spanish initials). Ask first: can anyone guess it? Then tap each piece: Think (examination of conscience) and be Sorry, Confession, Absolution, Penance and Resolution. Then tell the steps. Questions 85 and 86: confession reconciles me with God and with the Church and gives me a new start; I confess to a priest because Jesus entrusted it to the apostles (Jn 20:23); the priest is God's instrument and can never tell what he hears (the seal of confession). Remember: First Reconciliation comes before First Communion.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">4 / 7 · Curación · verde</span><span class="en">4 / 7 · Healing · green</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">¿Te has portado mal? ¡Esta es la solución!</span><span class="en">Have you misbehaved? Here is the solution!</span></h2>
+  <p class="hint"><span class="es">Toca cada pieza de la fórmula del libro: 2×P + 1×C + 1×A + 2×P</span><span class="en">Tap each piece of the book’s formula: 2×P + 1×C + 1×A + 2×P (Spanish initials)</span></p>
+  <div class="formula">
+   <button class="tok"><span class="sym">P</span><span class="w"><span class="es">Pensar: examino mi conciencia</span><span class="en">Think: I examine my conscience</span></span></button>
+   <button class="tok"><span class="sym">P</span><span class="w"><span class="es">Pesar: me arrepiento de verdad</span><span class="en">Be sorry: I truly regret it</span></span></button>
+   <span class="plus">+</span>
+   <button class="tok"><span class="sym">C</span><span class="w"><span class="es">Confesión: digo mis pecados al sacerdote</span><span class="en">Confession: I tell my sins to the priest</span></span></button>
+   <span class="plus">+</span>
+   <button class="tok"><span class="sym">A</span><span class="w"><span class="es">Absolución: Dios me perdona</span><span class="en">Absolution: God forgives me</span></span></button>
+   <span class="plus">+</span>
+   <button class="tok"><span class="sym">P</span><span class="w"><span class="es">Penitencia: una oración o una buena obra</span><span class="en">Penance: a prayer or a good deed</span></span></button>
+   <button class="tok"><span class="sym">P</span><span class="w"><span class="es">Propósito: quiero ser mejor</span><span class="en">Resolution: I want to be better</span></span></button>
+  </div>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="rec3"></div>
+    <div class="row"><button class="btn" data-more="rec3"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="rec3"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="rec3"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <p class="say"><span class="es">«… Yo te absuelvo de tus pecados en el nombre del Padre, y del Hijo, y del Espíritu Santo».</span><span class="en">“… I absolve you from your sins in the name of the Father, and of the Son, and of the Holy Spirit.”</span></p>
+    <p class="quote"><span class="es">¡Ya eres libre! Puedes empezar de nuevo.</span><span class="en">Now you are free! You can start again.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 PREGUNTAS · RECONCILIACIÓN -->
+<section class="slide" data-fam="c" data-t-es="Preguntas · Reconciliación" data-t-en="Questions · Reconciliation" data-note-es="Unos 5 minutos. «Preguntas» por turnos. «¿Fallo o pecado?»: quien tiene el turno decide (acierto = +1). «Cuaderno»: tres retos: descifrar la fórmula, fallo o pecado (F o P) y escribir 3 mandamientos con sus palabras. En la columna verde: «Reconciliación». Al terminar, recuerda que antes de la Primera Comunión se recibe la Primera Reconciliación." data-note-en="About 5 minutes. 'Questions' taking turns. 'Mistake or sin?': the child whose turn it is decides (right = +1). 'Notebook': three challenges: decode the formula, mistake or sin (M or S) and write 3 commandments in their own words. In the green column: 'Reconciliation'. At the end, remind them that First Reconciliation comes before First Communion.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">4 / 7 · Reconciliación</span><span class="en">4 / 7 · Reconciliation</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralD"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="fal"><span class="es">¿Fallo o pecado?</span><span class="en">Mistake or sin?</span></button><button class="mode" data-tab="cuaD"><span class="es">Cuaderno</span><span class="en">Notebook</span></button></div></div>
+  <div class="panel" id="p-oralD"><div class="oral" data-oral="D"></div></div>
+  <div class="panel" id="p-fal" hidden><div class="row" style="justify-content:flex-end"><button class="btn soft sm" data-greset="fal"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div><div class="oral" id="g-fal" aria-live="polite"></div></div>
+  <div class="panel" id="p-cuaD" hidden>
+   <div class="paper">
+    <div class="gamehead"><span class="ptag"><span class="es">Tres retos</span><span class="en">Three challenges</span></span><div class="timer" data-sec="300"><button data-tm="-60">−1</button><span class="tt">5:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+    <div class="task"><span class="n">1</span><p class="hand"><span class="es">Copia la fórmula y escribe qué significa cada letra: <b style="font-family:var(--f-disp)">2×P + 1×C + 1×A + 2×P</b></span><span class="en">Copy the formula and write what each letter means: <b style="font-family:var(--f-disp)">2×P + 1×C + 1×A + 2×P</b></span></p></div>
+    <div class="task"><span class="n">2</span><div style="display:flex;flex-direction:column;gap:4px"><p class="hand"><span class="es">¿Fallo o pecado? Escribe F o P:</span><span class="en">Mistake or sin? Write M or S:</span></p>
+     <p class="hand">a) <span class="es">Rompí un vaso sin querer.</span><span class="en">I broke a glass by accident.</span></p>
+     <p class="hand">b) <span class="es">Me burlé de un compañero a propósito.</span><span class="en">I made fun of a classmate on purpose.</span></p>
+     <p class="hand">c) <span class="es">Olvidé el cumpleaños de mi amiga.</span><span class="en">I forgot my friend’s birthday.</span></p>
+     <p class="hand">d) <span class="es">Mentí para que no me castigaran.</span><span class="en">I lied so I wouldn’t be punished.</span></p></div></div>
+    <div class="task"><span class="n">3</span><p class="hand"><span class="es">Escribe 3 mandamientos con tus propias palabras. En la columna verde: «Reconciliación».</span><span class="en">Write 3 commandments in your own words. In the green column: “Reconciliation”.</span></p></div>
+    <div class="row"><button class="btn soft sm" data-show2="a-rec"><span class="es">Mostrar respuestas</span><span class="en">Show answers</span></button></div>
+    <div class="answers" id="a-rec" hidden><b><span class="es">1 · Pensar, Pesar, Confesión, Absolución, Penitencia, Propósito · 2 · a) F b) P c) F d) P</span><span class="en">1 · Think, be Sorry, Confession, Absolution, Penance, Resolution · 2 · a) M b) S c) M d) S</span></b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 CONTENIDO · UNCIÓN -->
+<section class="slide" data-fam="c" data-t-es="Contenido · Unción de los enfermos" data-t-en="Lesson · Anointing of the Sick" data-note-es="Pregunta 89 del libro. El sacerdote unge con el óleo de los enfermos la frente y las manos y dice la fórmula completa. Jesús cuidaba especialmente a los enfermos (Mt 9,35-36); en el sacerdote es el mismo Cristo quien está junto a la cama del enfermo. Santiago 5,14: «¿Hay alguno enfermo? Llame a los presbíteros de la Iglesia». Importante: SOLO el sacerdote o el obispo da la Unción, también en una emergencia (Catecismo 1516; canon 1003). Lo que cualquier persona puede hacer en una emergencia es bautizar." data-note-en="Book question 89. The priest anoints the forehead and hands with the oil of the sick and says the full words. Jesus took special care of the sick (Mt 9:35-36); in the priest it is Christ himself who is at the sick person's bedside. James 5:14: 'Is anyone among you sick? Let them call the elders of the Church.' Important: ONLY a priest or a bishop gives the Anointing, even in an emergency (Catechism 1516; canon 1003). What anyone can do in an emergency is baptise.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">5 / 7 · Curación · verde</span><span class="en">5 / 7 · Healing · green</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Unción de los enfermos: Cristo junto a la cama</span><span class="en">Anointing of the Sick: Christ at the bedside</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="unc"></div>
+    <div class="row"><button class="btn" data-more="unc"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="unc"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="unc"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="pic" data-pic="oil"></div>
+    <p class="say long"><span class="es">«Por esta santa unción y por su bondadosa misericordia, te ayude el Señor con la gracia del Espíritu Santo. Para que, libre de tus pecados, te conceda la salvación y te conforte en tu enfermedad».</span><span class="en">“Through this holy anointing may the Lord in his love and mercy help you with the grace of the Holy Spirit. May the Lord who frees you from sin save you and raise you up.”</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 PREGUNTAS · UNCIÓN -->
+<section class="slide" data-fam="c" data-t-es="Preguntas · Unción" data-t-en="Questions · Anointing" data-note-es="Unos 5 minutos. «Preguntas» por turnos. «¿Quién puede?»: sale una acción y quien tiene el turno elige: solo el sacerdote, cualquier persona en una emergencia, o todos (acierto = +1). «Cuaderno»: dibujan los 3 frascos de óleo del libro (recuadro p. 115) y escriben en qué sacramento se usa cada uno; luego verdadero o falso. En la columna verde: «Unción» y el nombre de alguien enfermo por quien van a rezar." data-note-en="About 5 minutes. 'Questions' taking turns. 'Who can do it?': an action appears and the child whose turn it is chooses: only a priest, anyone in an emergency, or everyone (right = +1). 'Notebook': they draw the book's 3 jars of oil (box p. 115) and write which sacrament each is used in; then true or false. In the green column: 'Anointing' and the name of someone sick they will pray for.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">5 / 7 · Unción de los enfermos</span><span class="en">5 / 7 · Anointing of the Sick</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralE"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="qui"><span class="es">¿Quién puede?</span><span class="en">Who can do it?</span></button><button class="mode" data-tab="cuaE"><span class="es">Cuaderno</span><span class="en">Notebook</span></button></div></div>
+  <div class="panel" id="p-oralE"><div class="oral" data-oral="E"></div></div>
+  <div class="panel" id="p-qui" hidden><div class="row" style="justify-content:flex-end"><button class="btn soft sm" data-greset="qui"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div><div class="oral" id="g-qui" aria-live="polite"></div></div>
+  <div class="panel" id="p-cuaE" hidden>
+   <div class="paper">
+    <div class="gamehead"><span class="ptag"><span class="es">Los 3 óleos y verdadero o falso</span><span class="en">The 3 oils and true or false</span></span><div class="timer" data-sec="240"><button data-tm="-60">−1</button><span class="tt">4:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+    <div class="task"><span class="n">1</span><p class="hand"><span class="es">Dibuja 3 frascos: <b>óleo de los enfermos</b>, <b>óleo de los catecúmenos</b> y <b>santo crisma</b>. Escribe debajo en qué sacramentos se usa cada uno.</span><span class="en">Draw 3 jars: <b>oil of the sick</b>, <b>oil of catechumens</b> and <b>sacred chrism</b>. Underneath, write which sacraments each is used in.</span></p></div>
+    <div class="task"><span class="n">2</span><div style="display:flex;flex-direction:column;gap:4px"><p class="hand"><span class="es">Escribe V o F:</span><span class="en">Write T or F:</span></p>
+     <p class="hand">a) <span class="es">Solo el sacerdote puede dar la Unción.</span><span class="en">Only a priest can give the Anointing.</span></p>
+     <p class="hand">b) <span class="es">Es solo para quien se va a morir.</span><span class="en">It is only for people who are dying.</span></p>
+     <p class="hand">c) <span class="es">Se ungen la frente y las manos.</span><span class="en">The forehead and hands are anointed.</span></p>
+     <p class="hand">d) <span class="es">En una emergencia, cualquier persona puede bautizar.</span><span class="en">In an emergency, anyone can baptise.</span></p></div></div>
+    <div class="task"><span class="n">+</span><p class="hand"><span class="es">En la columna verde: «Unción». Escribe el nombre de alguien enfermo por quien vas a rezar.</span><span class="en">In the green column: “Anointing”. Write the name of someone sick you will pray for.</span></p></div>
+    <div class="row"><button class="btn soft sm" data-show2="a-unc"><span class="es">Mostrar respuestas</span><span class="en">Show answers</span></button></div>
+    <div class="answers" id="a-unc" hidden><b><span class="es">1 · Enfermos → Unción · Catecúmenos → Bautismo · Crisma → Bautismo, Confirmación y Orden · 2 · a) V (el sacerdote o el obispo) b) F c) V d) V</span><span class="en">1 · Sick → Anointing · Catechumens → Baptism · Chrism → Baptism, Confirmation and Holy Orders · 2 · a) T (a priest or a bishop) b) F c) T d) T</span></b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 CONTENIDO · ORDEN -->
+<section class="slide" data-fam="s" data-t-es="Contenido · Orden sagrado" data-t-en="Lesson · Holy Orders" data-note-es="El libro de la carpeta no incluye páginas del Orden; este contenido sigue el Catecismo. 3 grados: diácono, sacerdote (presbítero) y obispo. Solo el obispo ordena, con la imposición de manos y la oración de consagración. Cada grado se recibe una sola vez. Enlace con Reconciliación: la tarea de los apóstoles (Jn 20,23) la hacen hoy los sacerdotes. El Papa es el obispo de Roma. Toca los tres peldaños de la escalera." data-note-en="The book in the folder has no pages on Holy Orders; this content follows the Catechism. 3 degrees: deacon, priest (presbyter) and bishop. Only a bishop ordains, with the laying on of hands and the prayer of consecration. Each degree is received only once. Link with Reconciliation: the apostles' task (Jn 20:23) is carried out today by priests. The Pope is the Bishop of Rome. Tap the three steps of the ladder.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">6 / 7 · Servicio · amarillo</span><span class="en">6 / 7 · Service · yellow</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Orden sagrado: pastores al servicio de todos</span><span class="en">Holy Orders: shepherds who serve everyone</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="ord"></div>
+    <div class="row"><button class="btn" data-more="ord"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="ord"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="ord"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <p class="hint"><span class="es">La escalera del Orden: toca cada peldaño.</span><span class="en">The Holy Orders ladder: tap each step.</span></p>
+    <button class="flip"><h3><span class="es">3 · Obispo</span><span class="en">3 · Bishop</span></h3><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to find out</span></span><span class="b"><span class="es">Sucesor de los apóstoles: guía una diócesis, confirma y ordena. El Papa es el obispo de Roma.</span><span class="en">Successor of the apostles: leads a diocese, confirms and ordains. The Pope is the Bishop of Rome.</span></span></button>
+    <button class="flip"><h3><span class="es">2 · Sacerdote</span><span class="en">2 · Priest</span></h3><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to find out</span></span><span class="b"><span class="es">Ayuda al obispo: celebra la misa, perdona los pecados y cuida una parroquia.</span><span class="en">Helps the bishop: celebrates Mass, forgives sins and looks after a parish.</span></span></button>
+    <button class="flip"><h3><span class="es">1 · Diácono</span><span class="en">1 · Deacon</span></h3><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to find out</span></span><span class="b"><span class="es">Sirve a los pobres, proclama el Evangelio, bautiza y es testigo en las bodas.</span><span class="en">Serves the poor, proclaims the Gospel, baptises and witnesses weddings.</span></span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 17 PREGUNTAS · ORDEN -->
+<section class="slide" data-fam="s" data-t-es="Preguntas · Orden sagrado" data-t-en="Questions · Holy Orders" data-note-es="Unos 5 minutos. «Preguntas» por turnos. «La escalera»: es el juego del cuaderno; dibujan una escalera de 3 peldaños (A diácono, B sacerdote, C obispo) y, por turnos, quien tiene el turno elige de quién habla cada frase (acierto = +1). En la columna amarilla: «Orden sagrado»." data-note-en="About 5 minutes. 'Questions' taking turns. 'The ladder': this is the notebook game; they draw a ladder with 3 steps (A deacon, B priest, C bishop) and, taking turns, the child whose turn it is chooses who each sentence is about (right = +1). In the yellow column: 'Holy Orders'.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">6 / 7 · Orden sagrado</span><span class="en">6 / 7 · Holy Orders</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralF"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="esc"><span class="es">La escalera</span><span class="en">The ladder</span></button></div></div>
+  <div class="panel" id="p-oralF"><div class="oral" data-oral="F"></div></div>
+  <div class="panel" id="p-esc" hidden>
+   <div class="paper"><div class="gamehead"><span class="ptag"><span class="es">En tu cuaderno · la escalera del Orden</span><span class="en">In your notebook · the Holy Orders ladder</span></span><button class="btn soft sm" data-greset="esc"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div><p class="hand"><span class="es">Dibuja una escalera de 3 peldaños: A diácono, B sacerdote, C obispo. Escribe la letra de cada frase. En la columna amarilla: «Orden sagrado».</span><span class="en">Draw a ladder with 3 steps: A deacon, B priest, C bishop. Write the letter for each sentence. In the yellow column: “Holy Orders”.</span></p></div>
+   <div class="oral" id="g-esc" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 18 CONTENIDO · MATRIMONIO -->
+<section class="slide" data-fam="s" data-t-es="Contenido · Matrimonio" data-t-en="Lesson · Marriage" data-note-es="Preguntas 103, 104 y 105 del libro. Casarse: un hombre y una mujer deciden vivir juntos toda la vida, en lo bueno y en lo malo, y lo prometen en la iglesia ante la familia, los amigos y la comunidad. Los novios se administran el sacramento (son los ministros); el sacerdote o el diácono es el testigo de la Iglesia (Catecismo 1623 y 1630); además hay dos testigos. Se intercambian los anillos, signo de amor y fidelidad. Alianza entre tres: la mujer, el hombre y Dios, en el mismo «barco del amor». Mt 19,6. Jesús hizo su primer milagro en una boda, en Caná (Jn 2)." data-note-en="Book questions 103, 104 and 105. Getting married: a man and a woman decide to live together all their lives, in good times and bad, and promise it in church before family, friends and the community. The bride and groom give each other the sacrament (they are the ministers); the priest or deacon is the Church's witness (Catechism 1623 and 1630); there are also two witnesses. They exchange rings, a sign of love and faithfulness. A covenant of three: the woman, the man and God, in the same 'boat of love'. Mt 19:6. Jesus worked his first miracle at a wedding, in Cana (Jn 2).">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">7 / 7 · Servicio · amarillo</span><span class="en">7 / 7 · Service · yellow</span></span><span class="pill time">6 min</span></div>
+  <h2 class="h2"><span class="es">Matrimonio: el barco del amor</span><span class="en">Marriage: the boat of love</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="mat"></div>
+    <div class="row"><button class="btn" data-more="mat"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="mat"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="mat"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="pic" data-pic="boat"></div>
+    <p class="say long"><span class="es">«Yo te recibo a ti como esposa y prometo serte fiel en la prosperidad y en la adversidad, en la salud y en la enfermedad, y así amarte y respetarte todos los días de mi vida».</span><span class="en">“I take you to be my wife. I promise to be faithful to you, in good times and in bad, in sickness and in health, to love you and to honour you all the days of my life.”</span></p>
+    <p class="fact"><b><span class="es">Caná</span><span class="en">Cana</span></b> <span class="es">Jesús hizo su primer milagro en una boda, en Caná de Galilea.</span><span class="en">Jesus worked his first miracle at a wedding, in Cana in Galilee.</span> <span class="ref"><span class="es">(Jn 2)</span><span class="en">(Jn 2)</span></span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 19 PREGUNTAS · MATRIMONIO -->
+<section class="slide" data-fam="s" data-t-es="Preguntas · Matrimonio" data-t-en="Questions · Marriage" data-note-es="Unos 6 minutos. «Preguntas» por turnos. «El barco del amor»: es el juego del cuaderno; quien tiene el turno elige la palabra que falta (acierto = +1) y todos la escriben. Después dibujan el barco del amor del libro con 3 personas (la mujer, el hombre y Jesús remando). En la columna amarilla: «Matrimonio»." data-note-en="About 6 minutes. 'Questions' taking turns. 'The boat of love': this is the notebook game; the child whose turn it is chooses the missing word (right = +1) and everyone writes it down. Then they draw the book's boat of love with 3 people (the woman, the man and Jesus rowing). In the yellow column: 'Marriage'.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">7 / 7 · Matrimonio</span><span class="en">7 / 7 · Marriage</span></span><span class="pill time">6 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralG"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="bar"><span class="es">El barco del amor</span><span class="en">The boat of love</span></button></div></div>
+  <div class="panel" id="p-oralG"><div class="oral" data-oral="G"></div></div>
+  <div class="panel" id="p-bar" hidden>
+   <div class="paper"><div class="gamehead"><span class="ptag"><span class="es">En tu cuaderno · el barco del amor</span><span class="en">In your notebook · the boat of love</span></span><button class="btn soft sm" data-greset="bar"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div><p class="hand"><span class="es">Completa las frases. Dibuja el barco con 3 personas: la mujer, el hombre y Jesús. En la columna amarilla: «Matrimonio».</span><span class="en">Complete the sentences. Draw the boat with 3 people: the woman, the man and Jesus. In the yellow column: “Marriage”.</span></p></div>
+   <div class="oral" id="g-bar" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 20 CONTENIDO · SACRAMENTALES -->
+<section class="slide" data-fam="x" data-t-es="Contenido · Sacramentales" data-t-en="Lesson · Sacramentals" data-note-es="Pregunta 109 del libro. Los sacramentales son «pequeños puntos de encuentro con Dios»: cosas y gestos que nos recuerdan su amor y nos dan su bendición (agua bendita, velas, cruces, iconos, imágenes de santos, medallas, rosarios, la ceniza, el lavatorio de pies, las procesiones). El juego «¿Sacramento o sacramental?» está en la pantalla siguiente." data-note-en="Book question 109. Sacramentals are 'small meeting points with God': things and gestures that remind us of his love and bring his blessing (holy water, candles, crosses, icons, pictures of saints, medals, rosaries, ashes, the washing of feet, processions). The 'Sacrament or sacramental?' game is on the next screen.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">Cierre</span><span class="en">Wrap-up</span></span><span class="pill time">2 min</span></div>
+  <h2 class="h2"><span class="es">Puntos grandes y pequeños de encuentro con Dios</span><span class="en">Big and small meeting points with God</span></h2>
+  <div class="split sw">
+   <div class="side">
+    <div class="story" data-story="sac"></div>
+    <div class="row"><button class="btn" data-more="sac"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="sac"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="sac"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="card t"><h3><span class="es">7 sacramentos</span><span class="en">7 sacraments</span></h3><p><span class="es">Los grandes puntos de encuentro que Jesús nos dejó.</span><span class="en">The big meeting points Jesus gave us.</span></p></div>
+    <div class="card li"><h3><span class="es">Sacramentales</span><span class="en">Sacramentals</span></h3><p><span class="es">Pequeños puntos de encuentro: nos recuerdan el amor de Dios y nos dan su bendición.</span><span class="en">Small meeting points: they remind us of God’s love and bring his blessing.</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 21 PREGUNTAS · CIERRE -->
+<section class="slide" data-fam="x" data-t-es="Preguntas · Sacramentales y familias" data-t-en="Questions · Sacramentals and families" data-note-es="Unos 3 minutos. «Preguntas»: por turnos, sobre los sacramentales y las 3 familias de colores. «¿Sacramento o sacramental?»: quien tiene el turno elige (acierto = +1)." data-note-en="About 3 minutes. 'Questions': taking turns, on sacramentals and the 3 colour families. 'Sacrament or sacramental?': the child whose turn it is chooses (right = +1).">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">Cierre</span><span class="en">Wrap-up</span></span><span class="pill time">3 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralH"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="sac"><span class="es">¿Sacramento o sacramental?</span><span class="en">Sacrament or sacramental?</span></button></div></div>
+  <div class="panel" id="p-oralH"><div class="oral" data-oral="H"></div></div>
+  <div class="panel" id="p-sac" hidden><div class="row" style="justify-content:flex-end"><button class="btn soft sm" data-greset="sac"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div><div class="oral" id="g-sac" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<!-- 22 GRAN CONCURSO -->
+<style>
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;padding:.4em 1em;font-weight:800;background:var(--vio);color:var(--vio-d);min-height:44px}
+.chip.none{background:var(--surface);color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+.rank{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border-radius:16px;padding:8px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:800}
+.rk .pos{font-family:var(--f-disp);font-size:1.4rem;color:var(--soft);text-align:center}
+.rk.w{background:var(--gold);color:#3B2A00}.rk.w .pos{color:#3B2A00}
+.rk .pts{font-family:var(--f-disp);font-size:1.4rem}
+.win{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;color:var(--famd)}
+</style>
+<section class="slide" data-fam="g" data-t-es="Gran concurso" data-t-en="Big quiz" data-note-es="12 preguntas por turnos, solo sobre lo que vimos hoy. Responde el niño que tiene el turno: si acierta, 1 punto. Si falla, toca el nombre de otro niño que lo sepa (se lleva el punto de rebote) o «Nadie». Verde en la barra = a la primera; amarillo = de rebote. Al final se anuncia quién gana; el marcador incluye los puntos de los otros juegos. Las opciones cambian de orden cada vez." data-note-en="12 turn-based questions, only on what we saw today. The child whose turn it is answers: right = 1 point. If wrong, tap the name of another child who knows it (they get the rebound point) or 'Nobody'. Green in the bar = first try; yellow = rebound. At the end the winner is announced; the scoreboard includes points from the other games. The options change order each time.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Gran concurso</span><span class="en">Big quiz</span></span><span class="pill time">10 min</span><span class="turnb" data-turn></span><button class="btn soft sm" id="qReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+  <div class="split sw">
+   <div id="quiz" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+   <div class="rank" id="rankSide"></div>
+  </div>
+  <div class="qbar" id="qbar"></div>
+ </div>
+</section>
+
+<!-- 23 MI MAPA, TAREA Y ORACIÓN -->
+<style>
+.check{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ck{border:0;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border-radius:16px;padding:10px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:700;min-height:52px}
+.ck .bx{width:28px;height:28px;border-radius:8px;border:3px solid var(--ink);flex:none;display:grid;place-items:center;font-weight:800}
+.ck.on{background:var(--peach)}.ck.on .bx::after{content:"✓"}
+.prayer{border-radius:var(--r);padding:clamp(14px,2vw,22px);background:var(--vio);font-weight:700;display:flex;flex-direction:column;gap:6px}
+.prayer h3{font-size:var(--t-h3);color:var(--vio-d)}
+.prayer p{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15}
+</style>
+<section class="slide" data-fam="x" data-t-es="Mi mapa, tarea y oración" data-t-en="My map, homework and prayer" data-note-es="Último juego de cuaderno: revisan su mapa de 3 columnas con los 7 sacramentos y escriben su sacramento favorito. Pon el temporizador. Toca «Mostrar el mapa» al final para que corrijan. Lee la tarea para la semana (pueden marcarla) y terminen rezando juntos la oración. Si quieres, usa el botón «Puntos» para dar puntos extra por el mapa." data-note-en="Last notebook game: they check their 3-column map with the 7 sacraments and write their favourite sacrament. Set the timer. Tap 'Show the map' at the end so they can check. Read the homework for the week (they can tick it) and finish by praying the prayer together. If you like, use the 'Points' button to give extra points for the map.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Actividad final</span><span class="en">Final activity</span></span><span class="pill fam"><span class="es">Cierre</span><span class="en">Wrap-up</span></span><span class="pill time">3 min</span>
+   <div class="timer" data-sec="180"><button data-tm="-60">−1</button><span class="tt">3:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+  <div class="split">
+   <div class="paper">
+    <span class="ptag"><span class="es">Mi mapa de los 7 sacramentos</span><span class="en">My map of the 7 sacraments</span></span>
+    <div class="task"><span class="n">1</span><p class="hand"><span class="es">Revisa tus 3 columnas: ¿están los 7, cada uno en su color?</span><span class="en">Check your 3 columns: are all 7 there, each in its colour?</span></p></div>
+    <div class="task"><span class="n">2</span><p class="hand"><span class="es">Escribe: «Mi sacramento favorito es… porque…»</span><span class="en">Write: “My favourite sacrament is… because…”</span></p></div>
+    <div class="row"><button class="btn soft sm" data-show2="a-map"><span class="es">Mostrar el mapa</span><span class="en">Show the map</span></button></div>
+    <div id="a-map" hidden><div class="fams">
+     <div class="fam i"><h3><span class="es">Iniciación</span><span class="en">Initiation</span></h3><span class="who"><span class="es">Bautismo · Confirmación · Eucaristía</span><span class="en">Baptism · Confirmation · Eucharist</span></span></div>
+     <div class="fam c"><h3><span class="es">Curación</span><span class="en">Healing</span></h3><span class="who"><span class="es">Reconciliación · Unción de los enfermos</span><span class="en">Reconciliation · Anointing of the Sick</span></span></div>
+     <div class="fam s"><h3><span class="es">Servicio</span><span class="en">Service</span></h3><span class="who"><span class="es">Orden sagrado · Matrimonio</span><span class="en">Holy Orders · Marriage</span></span></div>
+    </div></div>
+   </div>
+   <div class="side">
+    <p class="hint"><span class="es">En familia esta semana (toca lo que ya hiciste):</span><span class="en">With your family this week (tap what you have done):</span></p>
+    <div class="check" id="check"></div>
+    <div class="prayer"><h3><span class="es">Oración final</span><span class="en">Closing prayer</span></h3><p><span class="es">Jesús, gracias por tus siete puntos de encuentro. Gracias por mi Bautismo y por tu perdón. Prepárame para recibirte en mi Primera Comunión. Que tu Espíritu Santo me dé fuerza; cuida a los enfermos y bendice a los sacerdotes y a las familias. Amén.</span><span class="en">Jesus, thank you for your seven meeting points. Thank you for my Baptism and for your forgiveness. Prepare me to receive you at my First Communion. May your Holy Spirit give me strength; take care of the sick and bless priests and families. Amen.</span></p></div>
+    <div class="row"><button class="btn soft" data-go="0"><span class="es">Volver al inicio</span><span class="en">Back to the start</span></button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="notes" id="notes" hidden></div>
+<div class="notes" id="score" hidden></div>
+</main>
+
+<style>
+.nav{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2.4vw,28px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);position:relative;z-index:6}
+.navbtn{width:58px;height:58px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none;font-size:1.6rem;font-weight:800}
+.navbtn.next{background:var(--accent);color:var(--accent-ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.track{flex:1;display:flex;flex-direction:column;gap:4px}
+.where{font-family:var(--f-disp);font-weight:700;font-size:var(--t-small);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;gap:3px}
+.bar{flex:1;height:10px;border-radius:5px;border:0;padding:0;background:var(--tint);opacity:.65}
+.bar.past{opacity:1}.bar.on{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.tool{border:0;background:var(--bg);border-radius:999px;padding:.45em .9em;font-weight:700;font-size:var(--t-small);min-height:44px}
+.tool.on{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:620px){.hide-sm{display:none!important}.navbtn{width:48px;height:48px}.nav{gap:6px}}
+.notes{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;width:min(460px,calc(100% - 24px));max-height:78%;overflow:auto;background:var(--surface);border-radius:var(--r);box-shadow:0 12px 40px var(--shadow);padding:20px 22px;font-size:var(--t-small);z-index:5;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.notes h3{font-size:1.2rem}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;font-weight:800}
+.sc button{border:0;border-radius:999px;background:var(--bg);min-width:44px;min-height:40px;font-weight:800}
+.sc b{font-family:var(--f-disp);font-size:1.2rem;min-width:2ch;text-align:center}
+.slide.on .inner>*{animation:rise .55s both}
+.slide.on .inner>*:nth-child(2){animation-delay:.06s}.slide.on .inner>*:nth-child(3){animation-delay:.12s}.slide.on .inner>*:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide.on .inner>.panel{animation:none}
+</style>
+<nav class="nav">
+ <button class="navbtn" id="prev" aria-label="Anterior / Previous">‹</button>
+ <div class="track"><div class="where" id="where"></div><div class="bars" id="bars"></div></div>
+ <button class="tool hide-sm" id="langBtn">ES / EN</button>
+ <button class="tool" id="scoreBtn"><span class="es">Puntos</span><span class="en">Points</span></button>
+ <button class="tool" id="noteBtn"><span class="es">Notas</span><span class="en">Notes</span></button>
+ <button class="navbtn next" id="next" aria-label="Siguiente / Next">›</button>
+</nav>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('sac26-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sac26-'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','es');if(lang!=='en')lang='es';
+const L=(es,en)=>lang==='en'?en:es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== Iconos y dibujos ===== */
+const ICON={
+ bau:'<path d="M32 8c-8 12-12 19-12 25a12 12 0 0024 0c0-6-4-13-12-25z"/><path d="M8 54c6-4 10-4 16 0s10 4 16 0 10-4 16 0"/>',
+ con:'<path d="M8 36c10 2 18-2 22-10 2 8 10 12 20 10l6-6-2 10c-4 10-14 14-26 12-8-2-14-8-20-16z"/><path d="M30 26c-2-8 2-14 8-16"/><circle cx="48" cy="30" r="1.5"/>',
+ euc:'<circle cx="32" cy="13" r="8"/><path d="M28 13h8M32 9v8"/><path d="M18 27h28c0 11-6 17-14 17s-14-6-14-17z"/><path d="M32 44v8M22 56h20"/>',
+ rec:'<path d="M32 52S11 40 11 25a10.5 10.5 0 0121-4 10.5 10.5 0 0121 4c0 15-21 27-21 27z"/><path d="M24 29l6 6 11-12"/>',
+ oil:'<path d="M25 8h14v9l7 7v32H18V24l7-7z"/><path d="M25 17h14"/><path d="M32 29c-5 7-7 10-7 13a7 7 0 0014 0c0-3-2-6-7-13z"/>',
+ ord:'<path d="M22 8c1 18 1 34-4 48h9l5-20 5 20h9c-5-14-5-30-4-48z"/><path d="M32 14v12M27 19h10"/>',
+ mat:'<circle cx="24" cy="38" r="13"/><circle cx="40" cy="38" r="13"/><path d="M28 18l4-8 4 8z"/>',
+ dove:'<path d="M8 36c10 2 18-2 22-10 2 8 10 12 20 10l6-6-2 10c-4 10-14 14-26 12-8-2-14-8-20-16z"/><path d="M30 26c-2-8 2-14 8-16"/><circle cx="48" cy="30" r="1.5"/>',
+ candle:'<path d="M24 22h16v34H24z"/><path d="M32 6c-4 5-4 9 0 12 4-3 4-7 0-12z"/>',
+ robe:'<path d="M24 10h16l10 46H14z"/><path d="M28 10c0 6 8 6 8 0"/>',
+ cross:'<path d="M32 6v52M18 20h28"/>',
+ god:'<circle cx="22" cy="18" r="6"/><circle cx="42" cy="18" r="6"/><path d="M12 54c0-12 4-20 10-20s10 8 10 20M32 54c0-12 4-20 10-20s10 8 10 20"/>',
+ cam:'<rect x="8" y="16" width="48" height="36" rx="6"/><circle cx="32" cy="34" r="9"/><path d="M22 16l4-6h12l4 6"/>'
+};
+$$('svg[data-ic]').forEach(s=>{s.setAttribute('viewBox','0 0 64 64');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[s.dataset.ic]});
+const PIC={
+ con:`<rect width="400" height="220" fill="var(--tint)"/><rect y="180" width="400" height="40" fill="var(--surface)" opacity=".6"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+   <circle cx="250" cy="70" r="20" fill="var(--surface)"/><path d="M236 52 l14 -22 l14 22" fill="var(--gold)"/><path d="M222 180 L234 92 L266 92 L278 180 Z" fill="var(--surface)"/>
+   <path d="M236 104 C 210 110 190 112 176 112"/><circle cx="160" cy="112" r="18" fill="var(--surface)"/><path d="M140 180 L148 130 L172 130 L180 180 Z" fill="var(--azu)"/>
+   <circle cx="110" cy="104" r="16" fill="var(--surface)"/><path d="M92 180 L98 122 L122 122 L128 180 Z" fill="var(--ver)"/><path d="M122 130 L146 132"/></g>
+  <g transform="translate(300 20) scale(1.1)" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON.dove}</g>`,
+ euc:`<rect width="400" height="220" fill="var(--tint)"/><g transform="translate(130 20) scale(2.6)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON.euc}</g>`,
+ rec:`<rect width="400" height="220" fill="var(--tint)"/><g transform="translate(130 18) scale(2.6)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON.rec}</g>`,
+ oil:`<rect width="400" height="220" fill="var(--tint)"/><rect y="170" width="400" height="50" fill="var(--surface)" opacity=".6"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M60 150 h200 v20 h-200 z" fill="var(--surface)"/><path d="M70 170 v30 M250 170 v30"/><circle cx="90" cy="132" r="18" fill="var(--surface)"/><path d="M110 150 q60 -24 140 0" fill="var(--azu)"/>
+   <circle cx="300" cy="70" r="20" fill="var(--surface)"/><path d="M272 170 L284 92 L316 92 L328 170 Z" fill="var(--surface)"/><path d="M286 106 C 250 112 200 118 120 128"/></g>
+  <g transform="translate(320 120) scale(.9)" fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON.oil}</g>`,
+ boat:`<rect width="400" height="220" fill="var(--azu)"/><path d="M0 170 Q50 155 100 170 T200 170 T300 170 T400 170 V220 H0 Z" fill="var(--azu-d)" opacity=".5"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M70 150 H330 L300 185 H100 Z" fill="var(--ama)"/>
+   <circle cx="140" cy="100" r="16" fill="var(--surface)"/><path d="M124 150 L130 118 L150 118 L156 150 Z" fill="var(--peach)"/>
+   <circle cx="200" cy="96" r="16" fill="var(--surface)"/><circle cx="200" cy="96" r="24" stroke="var(--ama-d)" stroke-width="2.5" stroke-dasharray="2 5"/><path d="M184 150 L190 114 L210 114 L216 150 Z" fill="var(--surface)"/><path d="M212 130 L250 180"/>
+   <circle cx="262" cy="100" r="16" fill="var(--surface)"/><path d="M246 150 L252 118 L272 118 L278 150 Z" fill="var(--ver)"/>
+   <path d="M200 40 v20 M190 50 h20" stroke="var(--ama-d)"/></g>`
+};
+$$('[data-pic]').forEach(p=>{p.innerHTML=`<svg viewBox="0 0 400 220" aria-hidden="true">${PIC[p.dataset.pic]}</svg>`});
+
+/* ===== Jugadores y puntos ===== */
+let P=store.get('players',null);
+if(!Array.isArray(P)||!P.length)P=Array.from({length:8},()=>({n:'',p:0}));
+P=P.slice(0,20).map(p=>({n:String(p&&p.n||''),p:Math.max(0,+(p&&p.p)||0)}));
+let T=0;
+const nm=i=>P[i]&&P[i].n.trim()?P[i].n.trim():L('Jugador '+(i+1),'Player '+(i+1));
+const saveP=()=>store.set('players',P);
+function renderPlayers(){$('#pN').textContent=P.length;
+ $('#pgrid').innerHTML=P.map((p,i)=>`<input data-pi="${i}" value="${esc(p.n)}" placeholder="${esc(L('Jugador '+(i+1),'Player '+(i+1)))}" aria-label="${i+1}" maxlength="20" autocomplete="off">`).join('')}
+function addPts(i,n){if(!P[i])return;P[i].p=Math.max(0,P[i].p+n);saveP();renderScore();renderRankSide()}
+function nextTurn(){T=(T+1)%P.length;renderTurns();renderOrals();renderPicks()}
+function renderTurns(){T%=P.length;$$('[data-turn]').forEach(e=>e.textContent=L('Turno: ','Turn: ')+nm(T))}
+function ranking(){return P.map((p,i)=>({i,p:p.p})).sort((a,b)=>b.p-a.p||a.i-b.i)}
+function rankHTML(){const r=ranking(),top=r.length?r[0].p:0;let pos=0,last=null;
+ return r.map((x,k)=>{if(x.p!==last){pos=k+1;last=x.p}return `<div class="rk${x.p===top&&top>0?' w':''}"><span class="pos">${pos}</span><span>${esc(nm(x.i))}</span><span class="pts">${x.p}</span></div>`}).join('')}
+function renderRankSide(){const e=$('#rankSide');if(e)e.innerHTML=`<p class="hint">${L('Marcador de la clase','Class scoreboard')}</p>`+rankHTML()}
+let scoreOn=false;
+function renderScore(){const s=$('#score');s.hidden=!scoreOn;$('#scoreBtn').classList.toggle('on',scoreOn);if(!scoreOn)return;
+ s.innerHTML=`<h3>${L('Puntos','Points')}</h3>`+P.map((p,i)=>`<div class="sc"><span>${esc(nm(i))}</span><button data-sp="${i}" data-d="-1" aria-label="−1">−</button><b>${p.p}</b><button data-sp="${i}" data-d="1" aria-label="+1">+</button></div>`).join('')+`<div class="row" style="margin-top:8px"><button class="btn soft sm" id="zero">${L('Poner todo a cero','Reset all to zero')}</button><button class="btn sm" id="scClose">${L('Cerrar','Close')}</button></div>`}
+
+/* ===== Portada: piedras ===== */
+const STONES=[[1,'x','¿Qué es un sacramento?','What is a sacrament?',0,8],[2,'i','Bautismo','Baptism',0,6],[3,'i','Preguntas · Bautismo','Questions · Baptism',1,6],
+ [4,'i','Confirmación: cómo','Confirmation: how',0,5],[5,'i','Confirmación: qué hace','Confirmation: what it does',0,5],[6,'i','Preguntas · Confirmación','Questions · Confirmation',1,6],
+ [7,'i','Eucaristía: prepararme','Eucharist: getting ready',0,5],[8,'i','Eucaristía: el domingo','Eucharist: Sunday',0,5],[9,'i','Preguntas · Eucaristía','Questions · Eucharist',1,5],
+ [10,'c','Reconciliación: el pecado','Reconciliation: sin',0,5],[11,'c','Reconciliación: la conciencia','Reconciliation: conscience',0,4],[12,'c','Reconciliación: la fórmula','Reconciliation: the formula',0,5],[13,'c','Preguntas · Reconciliación','Questions · Reconciliation',1,5],
+ [14,'c','Unción de los enfermos','Anointing of the Sick',0,5],[15,'c','Preguntas · Unción','Questions · Anointing',1,5],
+ [16,'s','Orden sagrado','Holy Orders',0,5],[17,'s','Preguntas · Orden','Questions · Holy Orders',1,5],
+ [18,'s','Matrimonio','Marriage',0,6],[19,'s','Preguntas · Matrimonio','Questions · Marriage',1,6],
+ [20,'x','Sacramentales','Sacramentals',0,2],[21,'x','Preguntas · Cierre','Questions · Wrap-up',1,3],[22,'g','Gran concurso','Big quiz',1,10],[23,'x','Mi mapa y oración','My map and prayer',2,3]];
+function renderStones(){$('#stones').innerHTML=STONES.map(s=>`<button class="stone" data-fam="${s[1]}" data-go="${s[0]}"><b>${esc(L(s[2],s[3]))}</b><small>${[L('Contenido','Lesson'),L('Puntos','Points'),L('Actividad','Activity')][s[4]]} · ${s[5]} min</small></button>`).join('')}
+
+/* ===== Historias (contenido) ===== */
+const ST={
+ que:[
+  ['Jesús quiere encontrarse con nosotros. Nos dejó <b>7 puntos de encuentro</b> con Dios: los <b>sacramentos</b>.','Jesus wants to meet us. He gave us <b>7 meeting points</b> with God: the <b>sacraments</b>.'],
+  ['Cada sacramento tiene algo que <b>vemos</b>: un <b>signo</b> (agua, aceite, pan y vino, unas manos, unas palabras).','Each sacrament has something we <b>see</b>: a <b>sign</b> (water, oil, bread and wine, hands, words).'],
+  ['Y algo que <b>no vemos</b>: la <b>gracia</b>. Dios nos da de verdad su amor y su vida.','And something we <b>cannot see</b>: <b>grace</b>. God truly gives us his love and his life.'],
+  ['Jesús nos dejó los sacramentos y se los <b>confió a la Iglesia</b>.','Jesus gave us the sacraments and <b>entrusted them to the Church</b>.'],
+  ['Los 7 viven en <b>3 familias</b>, cada una con su color: <b>azul</b> = iniciación, <b>verde</b> = curación, <b>amarillo</b> = servicio.','The 7 live in <b>3 families</b>, each with its colour: <b>blue</b> = initiation, <b>green</b> = healing, <b>yellow</b> = service.',1]],
+ bau:[
+  ['El Bautismo es la <b>puerta de entrada</b>: el primer sacramento.','Baptism is the <b>way in</b>: the first sacrament.'],
+  ['Nos hace <b>hijos de Dios</b> y nos hace <b>parte de la Iglesia</b>.','It makes us <b>children of God</b> and makes us <b>part of the Church</b>.'],
+  ['Borra el <b>pecado original</b> y todos los pecados.','It washes away <b>original sin</b> and all sins.'],
+  ['El que bautiza dice: «Yo te bautizo en el nombre del Padre, y del Hijo, y del Espíritu Santo».','The person baptising says: “I baptise you in the name of the Father, and of the Son, and of the Holy Spirit.”'],
+  ['Se recibe <b>una sola vez</b>.','It is received <b>only once</b>.'],
+  ['¿Quién bautiza? Normalmente el <b>sacerdote o el diácono</b>. Pero si alguien no bautizado está en <b>peligro de muerte</b>, <b>cualquier persona</b> puede bautizarlo.','Who baptises? Usually a <b>priest or a deacon</b>. But if someone who is not baptised is in <b>danger of death</b>, <b>anyone</b> can baptise them.',1]],
+ con1:[
+  ['<b>Las manos:</b> el obispo extiende las manos sobre los que se van a confirmar e invoca al <b>Espíritu Santo</b>.','<b>Hands:</b> the bishop stretches out his hands over those being confirmed and calls on the <b>Holy Spirit</b>.'],
+  ['<b>El crisma:</b> unge la <b>frente</b> con el santo crisma, haciendo la <b>señal de la cruz</b>.','<b>Chrism:</b> he anoints the <b>forehead</b> with sacred chrism, making the <b>sign of the cross</b>.'],
+  ['<b>Las palabras:</b> dice tu nombre y la fórmula. Tú respondes: «<b>Amén</b>».','<b>The words:</b> he says your name and the words. You answer: “<b>Amen</b>.”'],
+  ['<b>Tu padrino o madrina</b> se queda detrás de ti con su mano en tu hombro.','<b>Your sponsor</b> stands behind you with a hand on your shoulder.'],
+  ['El <b>santo crisma</b> es aceite con bálsamo perfumado, consagrado por el obispo. Se usa en el <b>Bautismo</b>, la <b>Confirmación</b> y el <b>Orden</b>.','<b>Sacred chrism</b> is oil mixed with perfumed balsam, consecrated by the bishop. It is used in <b>Baptism</b>, <b>Confirmation</b> and <b>Holy Orders</b>.',1]],
+ con2:[
+  ['«Confirmación» viene del latín <b>firmare</b>: <b>fortalecer</b>.','“Confirmation” comes from the Latin <b>firmare</b>: <b>to strengthen</b>.'],
+  ['El Espíritu Santo <b>continúa lo que empezó en tu Bautismo</b>. Te fortalece en la fe, te ayuda a conocer a Dios, a actuar bien y a dar testimonio. <span class="ref">(libro, preg. 71)</span>','The Holy Spirit <b>continues what began at your Baptism</b>. He strengthens your faith, helps you know God, do what is right and witness to others. <span class="ref">(Book, q. 71)</span>'],
+  ['¿Quién la da? El <b>obispo</b>, sucesor de los apóstoles. También puede encargarla a un sacerdote. <span class="ref">(preg. 72)</span>','Who gives it? The <b>bishop</b>, successor of the apostles. He can also ask a priest to do it. <span class="ref">(q. 72)</span>'],
+  ['«Mártir» quiere decir <b>testigo</b>. El confirmado es testigo de Jesús, con valentía.','“Martyr” means <b>witness</b>. A confirmed Christian is a brave witness to Jesus.'],
+  ['El <b>padrino</b> es un católico practicante y confirmado: un cristiano <b>convencido y convincente</b>. Puede ser tu padrino de Bautismo, o uno nuevo. <span class="ref">(preg. 73)</span>','The <b>sponsor</b> is a practising, confirmed Catholic: a <b>convinced and convincing</b> Christian. It can be your baptism godparent, or someone new. <span class="ref">(q. 73)</span>'],
+  ['El Espíritu Santo te regala sus <b>7 dones</b>.','The Holy Spirit gives you his <b>7 gifts</b>.',1]],
+ euc1:[
+  ['<b>Ropa de fiesta:</b> le muestro a Jesús que me alegro de recibirlo.','<b>Our best clothes:</b> I show Jesus I am happy to receive him.'],
+  ['<b>Me confieso</b> antes de comulgar, si es necesario.','<b>I go to confession</b> before Communion, if needed.'],
+  ['<b>Con respeto:</b> ayuno <b>una hora</b> antes de comulgar (el agua sí se puede) y me porto bien en la iglesia.','<b>With respect:</b> I fast for <b>one hour</b> before Communion (water is allowed) and behave well in church.'],
+  ['<b>Corazón que reza:</b> «El Cuerpo de Cristo». «<b>Amén</b>» = ¡sí, creo!','<b>A praying heart:</b> “The Body of Christ.” “<b>Amen</b>” = yes, I believe!'],
+  ['<b>Al entrar en la iglesia</b> hago la <b>genuflexión</b> (doblo la rodilla), que es señal de respeto, y digo: «Hola, Jesús, ¡dame tu bendición!».','<b>When I enter the church</b> I <b>genuflect</b> (bend my knee), as a sign of respect, and say: “Hello, Jesus, give me your blessing!”',1]],
+ euc2:[
+  ['¡Jesús <b>resucitó en domingo</b>!','Jesus <b>rose on a Sunday</b>!'],
+  ['Desde los apóstoles, los cristianos se reúnen ese día para encontrarse con Jesús en su <b>Palabra</b> y en la <b>comunión</b>.','Since the time of the apostles, Christians gather on that day to meet Jesus in his <b>Word</b> and in <b>Communion</b>.'],
+  ['<b>Como los zapatos:</b> no te das cuenta de que creces… ¡y de repente te quedan pequeños! Si vas cada domingo a misa, poco a poco te haces un <b>cristiano fuerte</b>.','<b>Like your shoes:</b> you don’t notice you are growing… and suddenly they are too small! If you go to Mass every Sunday, little by little you become a <b>strong Christian</b>.'],
+  ['En el año <b>304</b>, en el norte de África, 49 cristianos fueron detenidos por celebrar la misa. Le dijeron al juez: <b>«Sin el domingo no podemos vivir»</b>.','In the year <b>304</b>, in North Africa, 49 Christians were arrested for celebrating Mass. They told the judge: <b>“Without Sunday we cannot live.”</b>',1]],
+ rec1:[
+  ['Un pecado es todo aquello que me <b>separa de Dios y de las personas</b>. Me aleja del amor y del bien, y rompe la amistad.','A sin is anything that <b>separates me from God and from other people</b>. It takes me away from love and goodness, and breaks friendship.'],
+  ['<b>Pecado venial:</b> algo pequeño, por pereza, cobardía, ira, envidia, celos o malas costumbres. Pedimos perdón, y también nos ayuda confesarlo.','<b>Venial sin:</b> something small, out of laziness, cowardice, anger, envy, jealousy or bad habits. We say sorry, and it also helps to confess it.'],
+  ['<b>Pecado grave:</b> «Lo sabes. Lo quieres. Lo haces». Es algo muy malo y <b>hay que confesarlo</b>.','<b>Serious sin:</b> “You know it. You want it. You do it.” It is something very wrong and <b>must be confessed</b>.'],
+  ['Olvidar un cumpleaños o equivocarte en una cuenta es un <b>fallo</b>, no un pecado. ¡Nadie es perfecto!','Forgetting a birthday or getting a sum wrong is a <b>mistake</b>, not a sin. Nobody is perfect!'],
+  ['Lo que hago a los demás se lo hago a Jesús: «Cada vez que lo hicieron con el más pequeño de mis hermanos, lo hicieron conmigo» <span class="ref">(Mt 25,40)</span>.','What I do to others I do to Jesus: “Whatever you did for one of the least of my brothers, you did for me” <span class="ref">(Mt 25:40)</span>.',1]],
+ rec2:[
+  ['Una voz dentro de ti te ayuda a distinguir el bien del mal: es la <b>conciencia</b>, el <b>eco de la voz de Dios</b>. <span class="ref">(preg. 113)</span>','A voice inside you helps you tell right from wrong: it is your <b>conscience</b>, the <b>echo of God’s voice</b>. <span class="ref">(q. 113)</span>'],
+  ['Si robo, la conciencia me grita: «¡Eso está mal!».','If I steal, my conscience shouts: “That’s wrong!”'],
+  ['Los <b>10 mandamientos</b> son las «10 reglas de juego» de Dios. Me ayudan a hacer el <b>examen de conciencia</b> antes de confesarme.','The <b>10 Commandments</b> are God’s “10 rules of the game”. They help me <b>examine my conscience</b> before confession.'],
+  ['¿Y las «mentiras piadosas»? <b>También son mentiras</b>. Muchas veces son excusas porque no me atrevo a decir la verdad. <span class="ref">(preg. 132)</span>','What about “white lies”? <b>They are lies too</b>. Often they are excuses because I don’t dare tell the truth. <span class="ref">(q. 132)</span>',1]],
+ rec3:[
+  ['La confesión me <b>reconcilia con Dios y con la Iglesia</b> y me regala un <b>nuevo comienzo</b>.','Confession <b>reconciles me with God and with the Church</b> and gives me a <b>new start</b>.'],
+  ['¿Por qué con un sacerdote? Jesús dijo a los apóstoles: «A quienes ustedes perdonen los pecados, les quedan perdonados» <span class="ref">(Jn 20,23)</span>.','Why with a priest? Jesus told the apostles: “Whose sins you forgive are forgiven them” <span class="ref">(Jn 20:23)</span>.'],
+  ['En realidad nos confesamos <b>ante Dios</b>: el sacerdote le presta su oído y su voz.','Really we confess <b>to God</b>: the priest lends him his ears and his voice.'],
+  ['El sacerdote <b>nunca</b> puede contar lo que oye. También representa a la Iglesia, a la que debilitamos con nuestros pecados.','The priest can <b>never</b> tell what he hears. He also represents the Church, which our sins weaken.'],
+  ['Al final, el sacerdote dice la <b>absolución</b>: ¡Dios te perdona y puedes empezar de nuevo!','At the end, the priest says the <b>absolution</b>: God forgives you and you can start again!',1]],
+ unc:[
+  ['Jesús cuidaba especialmente a los <b>enfermos</b>: curó a muchos en su cuerpo y en su alma <span class="ref">(Mt 9,35-36)</span>.','Jesus took special care of the <b>sick</b>: he healed many in body and soul <span class="ref">(Mt 9:35-36)</span>.'],
+  ['¿Para quién? Para un bautizado <b>gravemente enfermo</b>, <b>muy mayor</b> o antes de una <b>operación grave</b>. Se puede recibir <b>más de una vez</b>.','For whom? For a baptised person who is <b>seriously ill</b>, <b>very old</b> or before a <b>serious operation</b>. It can be received <b>more than once</b>.'],
+  ['¿Cómo? El sacerdote unge con óleo la <b>frente</b> y las <b>manos</b> del enfermo y reza.','How? The priest anoints the sick person’s <b>forehead</b> and <b>hands</b> with oil and prays.'],
+  ['Hoy, en el sacerdote, es <b>Cristo</b> quien está junto a la cama del enfermo. «¿Hay alguno enfermo? Llame a los presbíteros de la Iglesia» <span class="ref">(St 5,14)</span>.','Today, in the priest, it is <b>Christ</b> who is at the sick person’s bedside. “Is anyone among you sick? Let them call the elders of the Church” <span class="ref">(Jas 5:14)</span>.'],
+  ['<b>Solo el sacerdote o el obispo</b> da la Unción, <b>también en una emergencia</b>. Lo que <b>cualquier persona</b> puede hacer en una emergencia es <b>bautizar</b>. Y todos podemos llamar al sacerdote, rezar y acompañar.','<b>Only a priest or a bishop</b> gives the Anointing, <b>even in an emergency</b>. What <b>anyone</b> can do in an emergency is <b>baptise</b>. And we can all call the priest, pray and keep the sick person company.',1]],
+ ord:[
+  ['Jesús eligió a los <b>apóstoles</b> y les dijo: «Hagan esto en memoria mía». Hoy su tarea la hacen los <b>obispos, sacerdotes y diáconos</b>.','Jesus chose the <b>apostles</b> and told them: “Do this in memory of me.” Today <b>bishops, priests and deacons</b> carry on their work.'],
+  ['El Orden tiene <b>3 grados</b>, como una escalera: <b>diácono</b>, <b>sacerdote</b> y <b>obispo</b>.','Holy Orders has <b>3 degrees</b>, like a ladder: <b>deacon</b>, <b>priest</b> and <b>bishop</b>.'],
+  ['<b>El signo:</b> el obispo <b>impone las manos</b> en silencio y reza la <b>oración de consagración</b>.','<b>The sign:</b> the bishop silently <b>lays on hands</b> and prays the <b>prayer of consecration</b>.'],
+  ['¿Quién lo da? <b>Solo el obispo</b>.','Who gives it? <b>Only a bishop</b>.'],
+  ['¿Cuántas veces? Cada grado, <b>una sola vez</b>: deja una marca para siempre.','How many times? Each degree <b>only once</b>: it leaves a permanent mark.',1]],
+ mat:[
+  ['Casarse significa que una mujer y un hombre deciden <b>vivir juntos toda la vida</b>, en tiempos buenos y en tiempos difíciles.','Getting married means a woman and a man decide to <b>live together all their lives</b>, in good times and hard times.'],
+  ['Lo prometen en la iglesia, ante la familia, los amigos y toda la comunidad.','They promise it in church, before family, friends and the whole community.'],
+  ['¿Quién da el sacramento? ¡Los <b>mismos novios</b>! Se lo dan el uno al otro: ellos son los <b>ministros</b>.','Who gives the sacrament? The <b>bride and groom themselves</b>! They give it to each other: they are the <b>ministers</b>.'],
+  ['¿Y el sacerdote? Es el <b>testigo de la Iglesia</b>: recibe su «sí» y los bendice. Puede ser un sacerdote o un diácono, y hay <b>dos testigos</b> más.','And the priest? He is the <b>Church’s witness</b>: he receives their “I do” and blesses them. It can be a priest or a deacon, and there are <b>two more witnesses</b>.'],
+  ['Los <b>anillos</b> son signo de amor y <b>fidelidad</b>. Los esposos también prometen recibir los hijos que Dios les dé.','The <b>rings</b> are a sign of love and <b>faithfulness</b>. The couple also promise to welcome the children God gives them.'],
+  ['Una <b>alianza entre tres</b>: la mujer, el hombre <b>y Dios</b> van en el mismo barco del amor. «Lo que Dios ha unido, que no lo separe el hombre» <span class="ref">(Mt 19,6)</span>.','A <b>covenant of three</b>: the woman, the man <b>and God</b> are in the same boat of love. “What God has joined together, let no one separate” <span class="ref">(Mt 19:6)</span>.',1]],
+ sac:[
+  ['Los <b>7 sacramentos</b> son los grandes puntos de encuentro que Jesús nos dejó.','The <b>7 sacraments</b> are the big meeting points Jesus gave us.'],
+  ['Los <b>sacramentales</b> son pequeños puntos de encuentro: cosas y gestos que nos recuerdan el amor de Dios y nos dan su <b>bendición</b>. <span class="ref">(preg. 109)</span>','<b>Sacramentals</b> are small meeting points: things and gestures that remind us of God’s love and bring his <b>blessing</b>. <span class="ref">(q. 109)</span>'],
+  ['Por ejemplo: el <b>agua bendita</b>, las velas, las cruces, los iconos, las imágenes de santos, las medallas, el <b>rosario</b>, la ceniza, el lavatorio de pies y las procesiones.','For example: <b>holy water</b>, candles, crosses, icons, pictures of saints, medals, the <b>rosary</b>, ashes, the washing of feet and processions.',1]]};
+const stN={};Object.keys(ST).forEach(k=>stN[k]=1);
+function renderStory(k){const box=$(`[data-story="${k}"]`);if(!box)return;
+ box.innerHTML=ST[k].map((x,i)=>`<p class="stp${x[2]?' key':''}"${i<stN[k]?'':' hidden'}><i>${i+1}</i><span>${L(x[0],x[1])}</span></p>`).join('');
+ const m=$(`[data-more="${k}"]`);if(m){m.disabled=stN[k]>=ST[k].length;m.style.opacity=m.disabled?.4:1}}
+function renderStories(){Object.keys(ST).forEach(renderStory)}
+
+/* ===== 7 dones (los dos idiomas a la vez) ===== */
+const DON=[[['Sabiduría','Wisdom'],['Ver las cosas como las ve Dios.','Seeing things as God sees them.']],[['Entendimiento','Understanding'],['Entender lo que Jesús enseña.','Understanding what Jesus teaches.']],[['Consejo','Counsel (right judgement)'],['Saber qué está bien y aconsejar a otros.','Knowing what is right and advising others.']],[['Fortaleza','Fortitude (courage)'],['Valor para hacer el bien aunque cueste.','Courage to do good even when it is hard.']],[['Ciencia','Knowledge'],['Ver lo creado como regalo de Dios.','Seeing creation as God’s gift.']],[['Piedad','Piety (reverence)'],['Amar a Dios como Padre y rezarle.','Loving God as Father and praying to him.']],[['Temor de Dios','Fear of the Lord (wonder and awe)'],['Asombro y respeto ante Dios.','Wonder and awe before God.']]];
+function renderDones(){$('#dones').innerHTML=DON.map((d,i)=>`<div class="gift${i===6?' n7':''}"><div class="gn"><span><small>ES</small>${esc(d[0][0])}</span><span><small>EN</small>${esc(d[0][1])}</span></div><p>${esc(L(d[1][0],d[1][1]))}</p></div>`).join('')}
+
+/* ===== 10 mandamientos con las figuras de clase ===== */
+const SH={t:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L18.5 17 H1.5 Z" fill="var(--ama)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/></svg>',c:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="var(--azu)" stroke="var(--ink)" stroke-width="1.6"/></svg>',s:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2" fill="var(--ver)" stroke="var(--ink)" stroke-width="1.6"/></svg>'};
+const CMD=[['t','Amarás a Dios sobre todas las cosas.','Love God above all things.'],['t','No tomarás el nombre de Dios en vano.','Do not take the name of God in vain.'],['t','Santificarás las fiestas.','Keep holy the Lord’s Day.'],['c','Honrarás a tu padre y a tu madre.','Honour your father and your mother.'],['s','No matarás.','Do not kill.'],['c','No cometerás actos impuros.','Do not commit impure acts.'],['s','No robarás.','Do not steal.'],['s','No dirás falso testimonio ni mentirás.','Do not bear false witness or lie.'],['c','No consentirás pensamientos ni deseos impuros.','Do not consent to impure thoughts or desires.'],['s','No codiciarás los bienes ajenos.','Do not covet other people’s things.']];
+function renderCmd(){$('#cmd').innerHTML=CMD.map((c,i)=>`<li>${SH[c[0]]}<b>${i+1}</b><span>${esc(L(c[1],c[2]))}</span></li>`).join('')}
+
+/* ===== Domingo: ideas ===== */
+const IDEAS=[['Celebrar la santa misa (¡lo primero!)','Celebrating Mass (first of all!)'],['Visitar a los abuelos','Visiting grandparents'],['Cocinar juntos','Cooking together'],['Jugar al balón','Playing football'],['Visitar a los enfermos','Visiting the sick'],['Leer una historia','Reading a story'],['Observar las estrellas','Looking at the stars'],['Encender una vela y guardar silencio','Lighting a candle and keeping silence']];
+const ideaOn=new Set();
+function renderIdeas(){$('#ideas').innerHTML=IDEAS.map((x,i)=>`<button class="idea${ideaOn.has(i)?' on':''}" data-idea="${i}">${ideaOn.has(i)?esc(L(x[0],x[1])):(i+1)+' ?'}</button>`).join('')}
+
+/* ===== Mensaje secreto ===== */
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const nums=w=>[...w].map(c=>AB.indexOf(c)+1).join(' · ');
+function renderKey(){$('#key').innerHTML=[...AB].map((c,i)=>`<span><i>${i+1}</i>${c}</span>`).join('')}
+
+/* ===== Preguntas orales ===== */
+const OR={
+ A:[['¿Qué es un sacramento?','What is a sacrament?','Un punto de encuentro con Dios: un signo que vemos y la gracia que no vemos.','A meeting point with God: a sign we see and grace we cannot see.'],
+  ['¿Cuáles son las 3 familias de sacramentos y sus colores?','What are the 3 families of sacraments and their colours?','Iniciación (azul), curación (verde) y servicio (amarillo).','Initiation (blue), healing (green) and service (yellow).'],
+  ['¿Qué hace el Bautismo en nosotros?','What does Baptism do in us?','Nos hace hijos de Dios y parte de la Iglesia, y borra el pecado original y todos los pecados.','It makes us children of God and part of the Church, and washes away original sin and all sins.'],
+  ['¿Cuántas veces se recibe el Bautismo?','How many times is Baptism received?','Una sola vez.','Only once.'],
+  ['¿Qué palabras dice el que bautiza?','What words does the person baptising say?','«Yo te bautizo en el nombre del Padre, y del Hijo, y del Espíritu Santo».','“I baptise you in the name of the Father, and of the Son, and of the Holy Spirit.”'],
+  ['¿Qué significa la vela encendida?','What does the lit candle mean?','La luz de Cristo, encendida del cirio pascual.','The light of Christ, lit from the Easter candle.'],
+  ['¿Qué significa el vestido blanco?','What does the white garment mean?','Que estoy revestido de Cristo.','That I am clothed in Christ.'],
+  ['¿Quién puede bautizar en una emergencia?','Who can baptise in an emergency?','Cualquier persona, si alguien no bautizado está en peligro de muerte.','Anyone, if someone who is not baptised is in danger of death.']],
+ B:[['¿Qué hace el obispo con las manos?','What does the bishop do with his hands?','Las extiende sobre los que se van a confirmar e invoca al Espíritu Santo.','He stretches them out over those being confirmed and calls on the Holy Spirit.'],
+  ['¿Con qué unge la frente?','What does he anoint the forehead with?','Con el santo crisma, haciendo la señal de la cruz.','With sacred chrism, making the sign of the cross.'],
+  ['¿Qué dice el obispo y qué respondo yo?','What does the bishop say and what do I answer?','«N., recibe por esta señal el don del Espíritu Santo». Yo respondo: «Amén».','“N., be sealed with the Gift of the Holy Spirit.” I answer: “Amen.”'],
+  ['¿Dónde se pone el padrino?','Where does the sponsor stand?','Detrás de mí, con su mano en mi hombro.','Behind me, with a hand on my shoulder.'],
+  ['¿Qué quiere decir «firmare»?','What does “firmare” mean?','Fortalecer.','To strengthen.'],
+  ['¿A qué se parece el Espíritu Santo, según el libro?','What is the Holy Spirit like, according to the book?','A un GPS interior que me muestra el camino toda la vida.','An inner GPS that shows me the way all my life.'],
+  ['¿Quién da la Confirmación?','Who gives Confirmation?','El obispo, sucesor de los apóstoles (o un sacerdote encargado por él).','The bishop, successor of the apostles (or a priest he appoints).'],
+  ['¿Qué quiere decir «mártir»?','What does “martyr” mean?','Testigo.','Witness.'],
+  ['¿Cuántos dones tiene el Espíritu Santo? Di uno en español y en inglés.','How many gifts does the Holy Spirit have? Say one in Spanish and in English.','Siete. Por ejemplo: sabiduría = wisdom, fortaleza = fortitude (courage).','Seven. For example: wisdom = sabiduría, fortitude (courage) = fortaleza.']],
+ CIF:[[nums('FUERZA'),nums('STRENGTH'),'FUERZA','STRENGTH'],[nums('TESTIGO'),nums('WITNESS'),'TESTIGO','WITNESS']],
+ C:[['¿Por qué me pongo ropa de fiesta para comulgar?','Why do I wear my best clothes for Communion?','Para mostrarle a Jesús que me alegro de recibirlo.','To show Jesus I am happy to receive him.'],
+  ['¿Qué hago antes de comulgar, si es necesario?','What do I do before Communion, if needed?','Me confieso.','I go to confession.'],
+  ['¿Cuánto tiempo ayuno antes de comulgar?','How long do I fast before Communion?','Una hora; el agua sí se puede.','One hour; water is allowed.'],
+  ['¿Qué respondo cuando me dicen «El Cuerpo de Cristo»?','What do I answer when I hear “The Body of Christ”?','«Amén»: ¡sí, creo!','“Amen”: yes, I believe!'],
+  ['¿Qué hago al entrar en la iglesia?','What do I do when I enter the church?','La genuflexión, y digo: «Hola, Jesús, ¡dame tu bendición!».','I genuflect and say: “Hello, Jesus, give me your blessing!”'],
+  ['¿Por qué vamos a misa el domingo?','Why do we go to Mass on Sunday?','Porque Jesús resucitó en domingo.','Because Jesus rose on a Sunday.'],
+  ['¿Qué tienen que ver los zapatos con la misa?','What do shoes have to do with Mass?','Creces sin notarlo: si vas a misa cada domingo, poco a poco te haces un cristiano fuerte.','You grow without noticing: if you go to Mass every Sunday, little by little you become a strong Christian.'],
+  ['¿Qué dijeron los 49 cristianos del año 304?','What did the 49 Christians say in the year 304?','«Sin el domingo no podemos vivir».','“Without Sunday we cannot live.”']],
+ D:[['¿Qué es un pecado?','What is a sin?','Todo lo que me separa de Dios y de las personas.','Anything that separates me from God and from other people.'],
+  ['¿Qué es un pecado venial?','What is a venial sin?','Algo pequeño (por pereza, ira, envidia…). Pedimos perdón, y también nos ayuda confesarlo.','Something small (out of laziness, anger, envy…). We say sorry, and it also helps to confess it.'],
+  ['¿Cuáles son las 3 frases del pecado grave?','What are the 3 phrases of a serious sin?','Lo sabes. Lo quieres. Lo haces.','You know it. You want it. You do it.'],
+  ['Olvidar un cumpleaños, ¿es pecado?','Is forgetting a birthday a sin?','No: es un fallo.','No: it is a mistake.'],
+  ['¿Qué es la conciencia?','What is conscience?','Una voz interior, el eco de la voz de Dios, que me ayuda a distinguir el bien del mal.','An inner voice, the echo of God’s voice, that helps me tell right from wrong.'],
+  ['¿Qué me ayudan a hacer los 10 mandamientos antes de confesarme?','What do the 10 Commandments help me do before confession?','El examen de conciencia.','Examine my conscience.'],
+  ['¿Las «mentiras piadosas» son mentiras?','Are “white lies” lies?','Sí, también son mentiras.','Yes, they are lies too.'],
+  ['¿Qué quiere decir la fórmula 2×P + 1×C + 1×A + 2×P?','What does the formula 2×P + 1×C + 1×A + 2×P mean?','Pensar, Pesar, Confesión, Absolución, Penitencia, Propósito.','Think, be Sorry, Confession, Absolution, Penance, Resolution.'],
+  ['¿Puede el sacerdote contar lo que oye en la confesión?','Can the priest tell what he hears in confession?','Nunca.','Never.']],
+ E:[['¿A quién cuidaba especialmente Jesús?','Who did Jesus take special care of?','A los enfermos.','The sick.'],
+  ['¿Para quién es la Unción de los enfermos?','Who is the Anointing of the Sick for?','Para un bautizado gravemente enfermo, muy mayor o antes de una operación grave.','For a baptised person who is seriously ill, very old or before a serious operation.'],
+  ['¿Qué unge el sacerdote?','What does the priest anoint?','La frente y las manos, con óleo.','The forehead and the hands, with oil.'],
+  ['¿Se puede recibir más de una vez?','Can it be received more than once?','Sí.','Yes.'],
+  ['¿Quién da la Unción?','Who gives the Anointing?','Solo el sacerdote o el obispo, también en una emergencia.','Only a priest or a bishop, even in an emergency.'],
+  ['¿Qué puede hacer cualquier persona en una emergencia?','What can anyone do in an emergency?','Bautizar a alguien no bautizado en peligro de muerte.','Baptise someone unbaptised who is in danger of death.'],
+  ['¿Qué podemos hacer todos por un enfermo?','What can we all do for someone who is sick?','Rezar, visitarlo, acompañarlo y llamar al sacerdote.','Pray, visit them, keep them company and call the priest.'],
+  ['En el sacerdote, ¿quién está junto a la cama del enfermo?','In the priest, who is at the sick person’s bedside?','Cristo mismo.','Christ himself.']],
+ F:[['¿Qué les dijo Jesús a los apóstoles?','What did Jesus tell the apostles?','«Hagan esto en memoria mía».','“Do this in memory of me.”'],
+  ['¿Cuáles son los 3 grados del Orden?','What are the 3 degrees of Holy Orders?','Diácono, sacerdote y obispo.','Deacon, priest and bishop.'],
+  ['¿Qué hace un diácono?','What does a deacon do?','Sirve a los pobres, proclama el Evangelio, bautiza y es testigo en las bodas.','Serves the poor, proclaims the Gospel, baptises and witnesses weddings.'],
+  ['¿Qué hace un sacerdote?','What does a priest do?','Ayuda al obispo: celebra la misa, perdona los pecados y cuida una parroquia.','Helps the bishop: celebrates Mass, forgives sins and looks after a parish.'],
+  ['¿Quién es el Papa?','Who is the Pope?','El obispo de Roma.','The Bishop of Rome.'],
+  ['¿Quién puede dar el sacramento del Orden?','Who can give Holy Orders?','Solo el obispo.','Only a bishop.'],
+  ['¿Cuál es el signo del Orden?','What is the sign of Holy Orders?','El obispo impone las manos en silencio y reza la oración de consagración.','The bishop silently lays on hands and prays the prayer of consecration.'],
+  ['¿Cuántas veces se recibe cada grado?','How many times is each degree received?','Una sola vez: deja una marca para siempre.','Only once: it leaves a permanent mark.']],
+ G:[['¿Qué deciden los que se casan?','What do people who get married decide?','Vivir juntos toda la vida, en tiempos buenos y difíciles.','To live together all their lives, in good times and hard times.'],
+  ['¿Ante quién lo prometen?','Who do they promise it before?','En la iglesia, ante la familia, los amigos y toda la comunidad.','In church, before family, friends and the whole community.'],
+  ['¿Quiénes son los ministros del Matrimonio?','Who are the ministers of Marriage?','Los mismos novios: se dan el sacramento el uno al otro.','The bride and groom themselves: they give the sacrament to each other.'],
+  ['¿Qué hace el sacerdote en la boda?','What does the priest do at the wedding?','Es el testigo de la Iglesia: recibe su «sí» y los bendice.','He is the Church’s witness: he receives their “I do” and blesses them.'],
+  ['¿Puede ser un diácono el testigo de la Iglesia?','Can a deacon be the Church’s witness?','Sí. Y además hay dos testigos.','Yes. And there are also two witnesses.'],
+  ['¿Qué significan los anillos?','What do the rings mean?','Amor y fidelidad.','Love and faithfulness.'],
+  ['¿Quiénes van en el barco del amor?','Who is in the boat of love?','La mujer, el hombre y Dios.','The woman, the man and God.'],
+  ['¿Dónde hizo Jesús su primer milagro?','Where did Jesus work his first miracle?','En una boda, en Caná de Galilea.','At a wedding, in Cana in Galilee.']],
+ H:[['¿Qué son los sacramentales?','What are sacramentals?','Pequeños puntos de encuentro: cosas y gestos que nos recuerdan el amor de Dios y nos dan su bendición.','Small meeting points: things and gestures that remind us of God’s love and bring his blessing.'],
+  ['Di 3 sacramentales.','Name 3 sacramentals.','Por ejemplo: agua bendita, velas, cruces, rosario, medallas, ceniza.','For example: holy water, candles, crosses, the rosary, medals, ashes.'],
+  ['¿Cuáles son los sacramentos de iniciación (azul)?','Which are the sacraments of initiation (blue)?','Bautismo, Confirmación y Eucaristía.','Baptism, Confirmation and Eucharist.'],
+  ['¿Cuáles son los de curación (verde)?','Which are the sacraments of healing (green)?','Reconciliación y Unción de los enfermos.','Reconciliation and Anointing of the Sick.'],
+  ['¿Cuáles son los de servicio (amarillo)?','Which are the sacraments of service (yellow)?','Orden sagrado y Matrimonio.','Holy Orders and Marriage.']]};
+const OS2={};Object.keys(OR).forEach(k=>OS2[k]={i:0,show:false,res:[]});
+function renderOral(k){const box=$(`[data-oral="${k}"]`);if(!box)return;const o=OS2[k],Q=OR[k];
+ const bar=`<div class="qbar">${Q.map((q,i)=>`<i class="${o.res[i]===1?'ok':o.res[i]===0?'no':''}${i===o.i?' now':''}"></i>`).join('')}</div>`;
+ if(o.i>=Q.length){const ok=o.res.filter(x=>x===1).length;box.innerHTML=`<div class="qcard"><p class="txt">${L(`¡Ronda terminada! ${ok} de ${Q.length} aciertos.`,`Round finished! ${ok} out of ${Q.length} right.`)}</p><div class="row"><button class="btn" data-oagain="${k}">${L('Repetir la ronda','Play the round again')}</button></div></div>${bar}`;return}
+ const q=Q[o.i];
+ const lbl=k==='CIF'?L('Palabra','Word'):L('Pregunta','Question');
+ box.innerHTML=`<div class="qcard"><span class="num">${lbl} ${o.i+1} / ${Q.length} · ${esc(nm(T))}</span><p class="txt">${esc(L(q[0],q[1]))}</p>${o.show?`<p class="ans">${esc(L(q[2],q[3]))}</p>`:''}</div><div class="row">${o.show?`<button class="btn yes" data-ok="${k}" data-v="1">${L('✓ Acertó · +1','✓ Right · +1')}</button><button class="btn no" data-ok="${k}" data-v="0">${L('✗ No acertó','✗ Not this time')}</button>`:`<button class="btn" data-show="${k}">${L('Ver respuesta','See answer')}</button>`}</div>${bar}`}
+function renderOrals(){Object.keys(OR).forEach(renderOral)}
+
+/* ===== Juegos de elegir por turnos ===== */
+const YN=[['Sí','Yes'],['No','No']];
+const G={
+ igl:{ask:['¿Sí o no en la iglesia?','Yes or no in church?'],o:YN,items:[
+  {q:['Rezar en silencio','Praying quietly'],c:0},{q:['Traer al gato','Bringing the cat'],c:1},{q:['Hacer la genuflexión ante el sagrario','Genuflecting towards the tabernacle'],c:0},{q:['Mascar chicle','Chewing gum'],c:1},{q:['Cantar en la misa','Singing at Mass'],c:0},{q:['Gritar «¡olé!» como en el fútbol','Shouting “olé!” like at football'],c:1},{q:['Leer un cómic','Reading a comic'],c:1},{q:['Comer golosinas','Eating sweets'],c:1},{q:['Jugar con el celular','Playing on a phone'],c:1},{q:['Hacer la señal de la cruz con agua bendita','Making the sign of the cross with holy water'],c:0}]},
+ fal:{ask:['¿Fallo o pecado?','Mistake or sin?'],o:[['Fallo','Mistake'],['Pecado','Sin']],items:[
+  {q:['Rompí un vaso sin querer.','I broke a glass by accident.'],c:0},{q:['Me burlé de un compañero a propósito.','I made fun of a classmate on purpose.'],c:1},{q:['Olvidé el cumpleaños de mi amiga.','I forgot my friend’s birthday.'],c:0},{q:['Mentí para que no me castigaran.','I lied so I wouldn’t be punished.'],c:1},{q:['Me equivoqué en una cuenta del examen.','I got a sum wrong in a test.'],c:0},{q:['Tomé el lápiz de otro y no se lo devolví a propósito.','I took someone’s pencil and kept it on purpose.'],c:1}]},
+ qui:{ask:['¿Quién puede hacerlo?','Who can do it?'],o:[['Solo el sacerdote (o el obispo)','Only a priest (or a bishop)'],['Cualquier persona, en una emergencia','Anyone, in an emergency'],['Todos, siempre','Everyone, always']],items:[
+  {q:['Dar la Unción de los enfermos','Giving the Anointing of the Sick'],c:0,w:['También en una emergencia.','Even in an emergency.']},{q:['Bautizar a alguien no bautizado que está a punto de morir','Baptising someone unbaptised who is about to die'],c:1},{q:['Rezar por un enfermo','Praying for someone sick'],c:2},{q:['Perdonar los pecados en la confesión','Forgiving sins in confession'],c:0},{q:['Visitar y acompañar a un enfermo','Visiting and keeping a sick person company'],c:2},{q:['Llamar al sacerdote cuando alguien está grave','Calling the priest when someone is very ill'],c:2}]},
+ esc:{ask:['¿De quién hablamos?','Who are we talking about?'],o:[['A · Diácono','A · Deacon'],['B · Sacerdote','B · Priest'],['C · Obispo','C · Bishop']],items:[
+  {q:['Es el único que puede ordenar a otros.','He is the only one who can ordain others.'],c:2},{q:['Sirve a los pobres y proclama el Evangelio, pero no celebra la misa.','Serves the poor and proclaims the Gospel, but does not celebrate Mass.'],c:0},{q:['Celebra la misa y perdona los pecados en una parroquia.','Celebrates Mass and forgives sins in a parish.'],c:1},{q:['El Papa es el ______ de Roma.','The Pope is the ______ of Rome.'],c:2},{q:['Puede bautizar y ser testigo en una boda, pero no perdona los pecados.','Can baptise and witness a wedding, but does not forgive sins.'],c:0},{q:['Sucesor de los apóstoles: guía una diócesis y confirma.','Successor of the apostles: leads a diocese and confirms.'],c:2}]},
+ bar:{ask:['¿Qué palabra falta?','Which word is missing?'],items:[
+  {q:['Los novios se dan el sacramento: ellos son los ______.','The couple give each other the sacrament: they are the ______.'],o:[['invitados','guests'],['ministros','ministers'],['músicos','musicians']],c:1},
+  {q:['El sacerdote o el diácono es el ______ de la Iglesia.','The priest or deacon is the Church’s ______.'],o:[['testigo','witness'],['padrino','sponsor'],['cocinero','cook']],c:0},
+  {q:['El matrimonio es una alianza entre la mujer, el hombre y ______.','Marriage is a covenant between the woman, the man and ______.'],o:[['los invitados','the guests'],['los padrinos','the godparents'],['Dios','God']],c:2},
+  {q:['Los anillos son signo de amor y ______.','The rings are a sign of love and ______.'],o:[['riqueza','wealth'],['fidelidad','faithfulness'],['suerte','luck']],c:1}]},
+ sac:{ask:['¿Sacramento o sacramental?','Sacrament or sacramental?'],o:[['Sacramento','Sacrament'],['Sacramental','Sacramental']],items:[
+  {q:['El agua bendita','Holy water'],c:1},{q:['La Confirmación','Confirmation'],c:0},{q:['El rosario','The rosary'],c:1},{q:['La ceniza del Miércoles de Ceniza','Ash on Ash Wednesday'],c:1},{q:['La Eucaristía','The Eucharist'],c:0},{q:['Una medalla de la Virgen','A medal of Our Lady'],c:1},{q:['El Matrimonio','Marriage'],c:0},{q:['Una vela encendida','A lit candle'],c:1},{q:['La Unción de los enfermos','Anointing of the Sick'],c:0}]}};
+const GS={};
+function gStart(k){GS[k]={order:shuffle([...G[k].items.keys()]),i:0,pick:null,who:0};renderPick(k)}
+function renderPick(k){const box=$('#g-'+k);if(!box)return;const g=G[k],s=GS[k];
+ if(s.i>=s.order.length){box.innerHTML=`<div class="qcard"><p class="txt">${L('¡Terminado! Mira el marcador con el botón «Puntos».','Finished! Check the scoreboard with the “Points” button.')}</p><div class="row"><button class="btn" data-greset="${k}">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const it=g.items[s.order[s.i]],opts=it.o||g.o,p=s.pick;
+ box.innerHTML=`<div class="qcard"><span class="num">${s.i+1} / ${s.order.length} · ${esc(L(g.ask[0],g.ask[1]))} · ${esc(nm(p===null?T:s.who))}</span><p class="txt">${esc(L(it.q[0],it.q[1]))}</p></div><div class="gopts${opts.length===2?' two':''}">${opts.map((o,j)=>`<button class="gop${p===null?'':j===it.c?' ok':j===p?' bad':''}" data-g="${k}" data-j="${j}"${p===null?'':' disabled'}>${esc(L(o[0],o[1]))}</button>`).join('')}</div>`+
+  (p===null?'':`<p class="fb${p===it.c?' ok':''}">${p===it.c?L('¡Correcto! +1 punto para ','Correct! +1 point for ')+esc(nm(s.who))+'.':L('¡Casi! La respuesta correcta está en verde.','Nearly! The right answer is in green.')}${it.w?' '+esc(L(it.w[0],it.w[1])):''}</p><div class="row"><button class="btn" data-gnext="${k}">${s.i<s.order.length-1?L('Siguiente →','Next →'):L('Terminar','Finish')}</button></div>`)}
+function renderPicks(){Object.keys(G).forEach(renderPick)}
+function pickG(b){const k=b.dataset.g,s=GS[k];if(s.pick!==null)return;const it=G[k].items[s.order[s.i]];s.pick=+b.dataset.j;s.who=T;if(s.pick===it.c)addPts(T,1);renderPick(k)}
+
+/* ===== Une con flechas (Bautismo) ===== */
+const PL=[['El agua','Water'],['La vela','The candle'],['El vestido blanco','The white garment'],['Los padrinos','Godparents'],['La señal de la cruz','The sign of the cross']];
+const PR=[['Me ayudan a crecer en la fe','Help me grow in faith'],['Limpia del pecado y da vida nueva','Washes away sin and gives new life'],['La Iglesia me marca para Cristo','The Church claims me for Christ'],['La luz de Cristo','The light of Christ'],['Estoy revestido de Cristo','I am clothed in Christ']];
+const PANS=[1,3,4,0,2];const LET='ABCDE';
+let pr={sel:null,done:new Set(),bad:null,msg:null};
+function renderPair(){const d=pr.done;
+ $('#pair').innerHTML=`<div class="col">${PL.map((x,i)=>`<button class="pb${d.has(i)?' ok':pr.sel===i?' sel':''}" data-pl="${i}"${d.has(i)?' disabled':''}><b>${i+1}</b><span>${esc(L(x[0],x[1]))}${d.has(i)?' → '+LET[PANS[i]]:''}</span></button>`).join('')}</div><div class="col">${PR.map((x,j)=>{const used=[...d].some(i=>PANS[i]===j);return `<button class="pb${used?' ok':pr.bad===j?' bad':''}" data-pr="${j}"${used?' disabled':''}><b>${LET[j]}</b><span>${esc(L(x[0],x[1]))}</span></button>`}).join('')}</div>`;
+ const m=pr.msg;$('#pairFb').innerHTML=!m?`<span class="hint">${esc(L('Turno: ','Turn: ')+nm(T))} · ${L('toca un número','tap a number')}</span>`:`<span class="fb${m.ok?' ok':''}" style="display:inline-block">${m.ok?L('¡Correcto! +1 punto para ','Correct! +1 point for ')+esc(nm(m.who))+'.':m.pick?L('Primero toca un número.','First tap a number.'):L('¡Casi! Ahora le toca a ','Nearly! Now it’s ')+esc(nm(T))+L('.','’s turn.')}${d.size===PL.length?' '+L('¡Completado!','All done!'):''}</span>`;pr.bad=null}
+function pairPickR(j){if(pr.sel===null){pr.msg={pick:1};renderPair();return}
+ if(PANS[pr.sel]===j){pr.done.add(pr.sel);const w=T;addPts(T,1);pr.sel=null;nextTurn();pr.msg={ok:1,who:w}}
+ else{pr.bad=j;pr.sel=null;nextTurn();pr.msg={no:1}}
+ renderPair()}
+
+/* ===== Fotos del Bautismo (no se guardan) ===== */
+const PH=[];
+function renderPhotos(){const box=$('#photos');if(!box)return;
+ box.innerHTML=P.map((p,i)=>{const h=PH[i]||{};return `<div class="phc"><h3>${esc(nm(i))}</h3><label class="ph-frame" for="ph${i}">${h.url?`<img src="${h.url}" alt="${esc(L('Foto del Bautismo','Baptism photo'))}">`:`<span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${ICON.cam}</svg>${L('Toca para elegir o tomar la foto','Tap to choose or take the photo')}</span>`}</label><input class="vh" type="file" accept="image/*" id="ph${i}" data-ph="${i}">
+  <label class="fld">${L('¿Cuándo?','When?')}<input data-pf="${i}" data-k="a" value="${esc(h.a||'')}" autocomplete="off"></label>
+  <label class="fld">${L('¿Dónde? (iglesia y país)','Where? (church and country)')}<input data-pf="${i}" data-k="b" value="${esc(h.b||'')}" autocomplete="off"></label>
+  <label class="fld">${L('Mis padrinos','My godparents')}<input data-pf="${i}" data-k="c" value="${esc(h.c||'')}" autocomplete="off"></label></div>`}).join('')}
+
+/* ===== Gran concurso (solo lo que se vio) ===== */
+const QZ=[
+ [['¿Cuántos sacramentos hay?','How many sacraments are there?'],[['7','7'],['3','3'],['10','10']]],
+ [['¿A qué familia y color pertenecen el Bautismo, la Confirmación y la Eucaristía?','Which family and colour do Baptism, Confirmation and Eucharist belong to?'],[['Iniciación · azul','Initiation · blue'],['Curación · verde','Healing · green'],['Servicio · amarillo','Service · yellow']]],
+ [['¿Quién puede bautizar a alguien no bautizado en peligro de muerte?','Who can baptise an unbaptised person in danger of death?'],[['Cualquier persona','Anyone'],['Solo el Papa','Only the Pope'],['Nadie','No one']]],
+ [['¿Qué quiere decir «firmare», la palabra de donde viene «Confirmación»?','What does “firmare”, the word “Confirmation” comes from, mean?'],[['Fortalecer','To strengthen'],['Celebrar','To celebrate'],['Recordar','To remember']]],
+ [['¿Quién da normalmente la Confirmación?','Who usually gives Confirmation?'],[['El obispo','The bishop'],['El padrino','The sponsor'],['La catequista','The catechist']]],
+ [['¿Cuánto tiempo ayuno antes de comulgar?','How long do I fast before Communion?'],[['Una hora (el agua sí se puede)','One hour (water is allowed)'],['Todo el día','All day'],['No hace falta ayunar','No need to fast']]],
+ [['¿Por qué vamos a misa el domingo?','Why do we go to Mass on Sunday?'],[['Porque Jesús resucitó en domingo','Because Jesus rose on a Sunday'],['Porque no hay colegio','Because there is no school'],['Porque llueve menos','Because it rains less']]],
+ [['Olvidar el cumpleaños de una amiga es…','Forgetting a friend’s birthday is…'],[['Un fallo, no un pecado','A mistake, not a sin'],['Un pecado grave','A serious sin'],['Un sacramento','A sacrament']]],
+ [['¿Quién puede dar la Unción de los enfermos?','Who can give the Anointing of the Sick?'],[['Solo el sacerdote o el obispo, también en una emergencia','Only a priest or a bishop, even in an emergency'],['Cualquier persona en una emergencia','Anyone in an emergency'],['Los padrinos','The godparents']]],
+ [['¿Quién puede ordenar a un sacerdote?','Who can ordain a priest?'],[['Solo el obispo','Only a bishop'],['Otro sacerdote','Another priest'],['La comunidad','The community']]],
+ [['En el Matrimonio, ¿quiénes se dan el sacramento?','In Marriage, who gives the sacrament?'],[['Los novios','The bride and groom'],['El sacerdote','The priest'],['Los testigos','The witnesses']]],
+ [['El agua bendita es…','Holy water is…'],[['Un sacramental','A sacramental'],['Un sacramento','A sacrament'],['Un mandamiento','A commandment']]]];
+let QO=[],qi=0,qph='ask',qres=[];
+function qStart(){QO=QZ.map(()=>shuffle([0,1,2]));qi=0;qph='ask';qres=[];renderQuiz()}
+function renderQbar(){$('#qbar').innerHTML=QZ.map((q,i)=>`<i class="${qres[i]===1?'ok':qres[i]===2?'half':''}${i===qi?' now':''}"></i>`).join('')}
+function renderQuiz(){renderTurns();renderRankSide();renderQbar();
+ const box=$('#quiz');
+ if(qi>=QZ.length){const r=ranking(),top=r[0].p,w=r.filter(x=>x.p===top).map(x=>nm(x.i));
+  box.innerHTML=`<div class="qcard" data-fam="g"><p class="win">${top>0?(w.length>1?L('¡Empate! Ganan ','It’s a tie! The winners are ')+esc(w.join(L(' y ',' and '))):L('¡Gana ','The winner is ')+esc(w[0])+'!'):L('¡Terminamos!','We’re done!')}</p><p class="hint">${L('Verde = a la primera · Amarillo = de rebote','Green = first try · Yellow = rebound')}</p><div class="row"><button class="btn" id="qAgain">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const q=QZ[qi];
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${qi+1} / ${QZ.length}</span><p class="txt">${esc(L(q[0][0],q[0][1]))}</p></div><div class="opts">${QO[qi].map(o=>`<button class="op" data-op="${o}">${esc(L(q[1][o][0],q[1][o][1]))}</button>`).join('')}</div><div id="qfb"></div>`;qph='ask'}
+function pickQ(b){if(qph!=='ask')return;const o=+b.dataset.op;$$('.op').forEach(x=>x.disabled=true);
+ if(o===0){b.classList.add('ok');qres[qi]=1;addPts(T,1);qph='done';$('#qfb').innerHTML=`<p class="fb ok">${L('¡Correcto! +1 punto para ','Correct! +1 point for ')}${esc(nm(T))}.</p>${nextBtn()}`}
+ else{b.classList.add('bad');qph='steal';
+  $('#qfb').innerHTML=`<p class="fb">${L('¡Casi! ¿Alguien más lo sabe? Toca su nombre:','Nearly! Does anyone else know? Tap their name:')}</p><div class="chips" style="margin-top:8px">${P.map((p,i)=>i===T?'':`<button class="chip" data-st="${i}">${esc(nm(i))}</button>`).join('')}<button class="chip none" data-st="-1">${L('Nadie','Nobody')}</button></div>`}
+ renderQbar()}
+function steal(i){if(qph!=='steal')return;qph='done';$('.op[data-op="0"]').classList.add('ok');
+ if(i>=0){qres[qi]=2;addPts(i,1)}
+ $('#qfb').innerHTML=`<p class="fb ok">${i>=0?L('¡Punto de rebote para ','Rebound point for ')+esc(nm(i))+'!':L('La respuesta correcta está en verde.','The right answer is in green.')}</p>${nextBtn()}`;renderQbar()}
+const nextBtn=()=>`<div class="row" style="margin-top:10px"><button class="btn" id="qNext">${qi<QZ.length-1?L('Siguiente →','Next →'):L('Ver quién gana →','See who wins →')}</button></div>`;
+
+/* ===== Tarea ===== */
+const CK=[['Pega la foto de tu Bautismo y termina tu mapa de 3 colores.','Stick in your Baptism photo and finish your 3-colour map.'],['Cuenta en casa qué sacramento te gustó más y por qué.','Tell your family which sacrament you liked most and why.'],['Pregunta a tu familia por una boda: ¿quiénes fueron los ministros?','Ask your family about a wedding: who were the ministers?'],['Recen juntos por alguien que esté enfermo.','Pray together for someone who is sick.'],['Recen por los sacerdotes de tu parroquia.','Pray for the priests of your parish.'],['El domingo, ve a misa y di al entrar: «Hola, Jesús, ¡dame tu bendición!».','On Sunday, go to Mass and say as you go in: “Hello, Jesus, give me your blessing!”']];
+const ckOn=new Set();
+function renderCheck(){$('#check').innerHTML=CK.map((c,i)=>`<button class="ck${ckOn.has(i)?' on':''}" data-ck="${i}"><span class="bx"></span>${esc(L(c[0],c[1]))}</button>`).join('')}
+
+/* ===== Navegación ===== */
+const slides=$$('.slide'),stage=$('#stage');let cur=0,notesOn=false;
+$('#bars').innerHTML=slides.map((s,i)=>`<button class="bar" data-fam="${s.dataset.fam}" data-go="${i}" aria-label="${i+1}"></button>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',k===cur?'false':'true');if('inert' in s)s.inert=k!==cur});stage.dataset.fam=slides[cur].dataset.fam;
+ $$('.bar').forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('past',k<cur)});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
+ $('#where').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset[lang==='en'?'tEn':'tEs']}`;renderNote();
+ renderTurns();try{history.replaceState(null,'','#s'+cur)}catch(e){}}
+function renderNote(){const n=$('#notes');n.hidden=!notesOn;$('#noteBtn').classList.toggle('on',notesOn);
+ if(notesOn){n.innerHTML=`<h3>${L('Notas para la catequista','Notes for the catechist')}</h3><p></p>`;n.querySelector('p').textContent=slides[cur].dataset[lang==='en'?'noteEn':'noteEs']}}
+function renderAll(){renderPlayers();renderStones();renderTurns();renderStories();renderDones();renderCmd();renderIdeas();renderKey();renderOrals();renderPicks();renderPair();renderPhotos();renderQuiz();renderCheck();renderScore()}
+function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;store.set('lang',l);$$('[data-setlang]').forEach(b=>b.classList.toggle('on',b.dataset.setlang===l));renderAll();go(cur)}
+
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const sl=t.closest('[data-setlang]');if(sl){setLang(sl.dataset.setlang);return}
+ const fl=t.closest('.flip');if(fl){fl.classList.toggle('open');return}
+ const tk=t.closest('.tok');if(tk){tk.classList.toggle('open');return}
+ const id=t.closest('[data-idea]');if(id){const i=+id.dataset.idea;ideaOn.has(i)?ideaOn.delete(i):ideaOn.add(i);renderIdeas();return}
+ const tb=t.closest('[data-tab]');if(tb){const sl=tb.closest('.slide');$$('[data-tab]',sl).forEach(x=>{x.classList.toggle('on',x===tb);$('#p-'+x.dataset.tab).hidden=x!==tb});renderTurns();return}
+ const mo=t.closest('[data-more]');if(mo){const k=mo.dataset.more;stN[k]=Math.min(ST[k].length,stN[k]+1);renderStory(k);return}
+ const al=t.closest('[data-all]');if(al){const k=al.dataset.all;stN[k]=ST[k].length;renderStory(k);return}
+ const rs=t.closest('[data-rst]');if(rs){const k=rs.dataset.rst;stN[k]=1;renderStory(k);return}
+ const sh=t.closest('[data-show]');if(sh){OS2[sh.dataset.show].show=true;renderOral(sh.dataset.show);return}
+ const s2=t.closest('[data-show2]');if(s2){const p=$('#'+s2.dataset.show2);p.hidden=!p.hidden;return}
+ const okb=t.closest('[data-ok]');if(okb){const k=okb.dataset.ok,o=OS2[k],v=+okb.dataset.v;o.res[o.i]=v;if(v)addPts(T,1);o.i++;o.show=false;nextTurn();return}
+ const oa=t.closest('[data-oagain]');if(oa){OS2[oa.dataset.oagain]={i:0,show:false,res:[]};renderOral(oa.dataset.oagain);return}
+ const gp=t.closest('.gop');if(gp){pickG(gp);return}
+ const gn=t.closest('[data-gnext]');if(gn){const k=gn.dataset.gnext;GS[k].i++;GS[k].pick=null;nextTurn();return}
+ const gr=t.closest('[data-greset]');if(gr){gStart(gr.dataset.greset);return}
+ const pl=t.closest('[data-pl]');if(pl){const i=+pl.dataset.pl;pr.sel=pr.sel===i?null:i;pr.msg=null;renderPair();return}
+ const prb=t.closest('[data-pr]');if(prb){pairPickR(+prb.dataset.pr);return}
+ if(t.closest('#pairReset')){pr={sel:null,done:new Set(),bad:null,msg:null};renderPair();return}
+ const op=t.closest('.op');if(op){pickQ(op);return}
+ const st=t.closest('[data-st]');if(st){steal(+st.dataset.st);return}
+ if(t.closest('#qNext')){qi++;qph='ask';nextTurn();renderQuiz();return}
+ if(t.closest('#qAgain')){qStart();return}
+ const ck=t.closest('[data-ck]');if(ck){const i=+ck.dataset.ck;ckOn.has(i)?ckOn.delete(i):ckOn.add(i);renderCheck();return}
+ const sp=t.closest('[data-sp]');if(sp){addPts(+sp.dataset.sp,+sp.dataset.d);return}
+ if(t.closest('#zero')){P.forEach(p=>p.p=0);saveP();renderScore();renderRankSide();return}
+ if(t.closest('#scClose')){scoreOn=false;renderScore();return}
+});
+$('#pgrid').addEventListener('input',e=>{const i=+e.target.dataset.pi;if(P[i]){P[i].n=e.target.value;saveP();renderTurns();renderRankSide();if(scoreOn)renderScore()}});
+$('#pgrid').addEventListener('change',()=>{renderOrals();renderPicks();renderPair();renderPhotos();renderQuiz()});
+$('#photos').addEventListener('change',e=>{const f=e.target.closest('[data-ph]');if(!f)return;const i=+f.dataset.ph,file=f.files&&f.files[0];if(!file)return;try{PH[i]=PH[i]||{};if(PH[i].url)URL.revokeObjectURL(PH[i].url);PH[i].url=URL.createObjectURL(file);renderPhotos()}catch(err){}});
+$('#photos').addEventListener('input',e=>{const f=e.target.closest('[data-pf]');if(!f)return;const i=+f.dataset.pf;PH[i]=PH[i]||{};PH[i][f.dataset.k]=f.value});
+function playersChanged(){saveP();T%=P.length;renderPlayers();renderTurns();renderRankSide();renderScore();renderPhotos();renderOrals();renderPicks();renderPair();if(qph!=='steal')renderQuiz()}
+$('#pM').addEventListener('click',()=>{if(P.length>1){P.pop();playersChanged()}});
+$('#pP').addEventListener('click',()=>{if(P.length<20){P.push({n:'',p:0});playersChanged()}});
+$('#qReset').addEventListener('click',qStart);
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#noteBtn').addEventListener('click',()=>{notesOn=!notesOn;if(notesOn){scoreOn=false;renderScore()}renderNote()});
+$('#scoreBtn').addEventListener('click',()=>{scoreOn=!scoreOn;if(scoreOn){notesOn=false;renderNote()}renderScore()});
+$('#langBtn').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.target.closest('input,label')?null:e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+for(const tm of $$('.timer')){let left=+tm.dataset.sec,tid=null;const tt=$('.tt',tm);
+ const show=()=>{tt.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+ tm.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const v=b.dataset.tm;
+  if(v==='go'){if(tid){clearInterval(tid);tid=null;tm.classList.remove('run')}else{if(left<=0)left=+tm.dataset.sec;tm.classList.remove('done');tid=setInterval(()=>{left--;show();if(left<=0){clearInterval(tid);tid=null;tm.classList.remove('run');tm.classList.add('done');left=0;show()}},1000);tm.classList.add('run')}}
+  else{left=Math.max(60,left+ +v);show()}});show()}
+stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}});
+Object.keys(G).forEach(k=>{GS[k]={order:shuffle([...G[k].items.keys()]),i:0,pick:null,who:0}});qStart();
+const h=parseInt((location.hash||'').replace('#s',''),10);cur=isNaN(h)?0:h;
+setLang(lang);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Los 10 mandamientos en tres figuras</title>
+<meta name="claude:search" content="Clase bilingüe de catequesis (español e inglés) para niños de 8 a 10 años sobre los 10 mandamientos ordenados en tres figuras: triángulo amarillo (amar a Dios), círculo azul (me protegen a mí) y cuadrado verde (protegen a los demás). Primero el contenido, después preguntas con puntos, los juegos ¿Te acuerdas? y ¿Qué figura es?, el mandamiento de Jesús, un gran concurso con marcador y un examen en el cuaderno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Mismo sistema que «Navidad» y «Repaso: los 10 mandamientos».
+   amarillo = triángulo (amar a Dios 1·2·3) · azul = círculo (me protegen a mí 4·6·9) · verde = cuadrado (protegen a los demás 5·7·8·10) · violeta = preguntas y juegos · melocotón = gancho y Jesús */
+:root{
+  --bg:#EDF1EC; --surface:#FCFCF8; --ink:#22323B; --soft:#56656D; --line:#D4DCD2;
+  --ama:#F4E1A1; --ama-d:#7A5C0C; --azu:#CBDEEB; --azu-d:#2F5F80; --ver:#CDE2C3; --ver-d:#33693D;
+  --vio:#DCD5EC; --vio-d:#5B3F8C; --peach:#F4D4C3; --peach-d:#9A4A2E; --gold:#F2C94C;
+  --s-ama:#F2C94C; --s-azu:#6FA8D6; --s-ver:#6BAF73;
+  --accent:#2F5F80; --accent-ink:#FFFFFF; --rule:#C9D7E3; --margin:#E8A7A0; --good:#2D7A4C; --shadow:rgba(34,50,59,.10);
+  --f-disp:'Baloo 2','Trebuchet MS',Verdana,sans-serif; --f-body:'Nunito',Verdana,'Segoe UI',sans-serif; --f-hand:'Caveat','Comic Sans MS',cursive;
+  --t-h2:clamp(1.9rem,4vw,3.3rem); --t-h3:clamp(1.2rem,2vw,1.7rem);
+  --t-body:clamp(1.05rem,1.55vw,1.38rem); --t-small:clamp(.92rem,1.12vw,1.06rem); --t-hand:clamp(1.5rem,2.6vw,2.2rem); --r:24px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#9CC3DE; --accent-ink:#10202A; --rule:#34465A; --margin:#7A4A47; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#9CC3DE; --accent-ink:#10202A; --rule:#34465A; --margin:#7A4A47; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+html[data-lang="es"] .en,html[data-lang="en"] .es{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(18px,3.4vw,52px) clamp(16px,5vw,84px) clamp(22px,3vw,40px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.stage::before{content:"";position:absolute;width:min(46vw,620px);aspect-ratio:1;right:-12vw;top:-16vw;border-radius:58% 42% 52% 48%/46% 54% 46% 54%;background:var(--tint,var(--azu));opacity:.55;pointer-events:none;transition:background .6s}
+.stage::after{content:"";position:absolute;width:min(30vw,380px);aspect-ratio:1.2;left:-10vw;bottom:-14vw;border-radius:42% 58% 46% 54%/56% 44% 56% 44%;background:var(--tint,var(--azu));opacity:.35;pointer-events:none;transition:background .6s}
+[data-fam="t"]{--tint:var(--ama);--famd:var(--ama-d)}
+[data-fam="c"]{--tint:var(--azu);--famd:var(--azu-d)}
+[data-fam="s"]{--tint:var(--ver);--famd:var(--ver-d)}
+[data-fam="v"]{--tint:var(--vio);--famd:var(--vio-d)}
+[data-fam="a"]{--tint:var(--peach);--famd:var(--peach-d)}
+.inner{position:relative;z-index:1;width:100%;max-width:1360px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(12px,2vw,24px);flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--surface);box-shadow:0 2px 8px var(--shadow)}
+.pill.fam{background:var(--tint);color:var(--famd);box-shadow:none}
+.pill.time{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+.h2{font-size:var(--t-h2)}
+.lead{color:var(--soft);max-width:62ch}
+.hint{font-size:var(--t-small);color:var(--soft);font-weight:700}
+.card{background:var(--surface);border-radius:var(--r);padding:clamp(16px,2.2vw,26px);box-shadow:0 6px 22px var(--shadow);display:flex;flex-direction:column;gap:8px}
+.quote{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15;color:var(--famd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.6em 1.25em;font-weight:800;background:var(--accent);color:var(--accent-ink);min-height:50px}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px var(--shadow)}
+.btn.sm{min-height:44px;padding:.3em 1em;font-size:var(--t-small)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.split.sw{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media (max-width:820px){.split,.split.sw{grid-template-columns:minmax(0,1fr)}}
+/* figuras */
+.shp{display:block;flex:none}
+.shp.t polygon{fill:var(--s-ama)}.shp.c circle{fill:var(--s-azu)}.shp.s rect{fill:var(--s-ver)}
+.shp *{stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+/* turno */
+.turnb{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.3em 1em;font-weight:800;font-size:var(--t-small);background:var(--accent);color:var(--accent-ink)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mode{border:0;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px;background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.mode.on{background:var(--accent);color:var(--accent-ink)}
+</style>
+
+<div class="app">
+<main class="stage" id="stage">
+
+<!-- 0 PORTADA -->
+<style>
+.hero{font-size:clamp(2.4rem,5.4vw,5rem);max-width:15ch}
+.hero em{font-style:normal;color:var(--accent);display:block}
+.trio{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,36px)}
+.trio .shp{width:clamp(80px,12vw,170px);height:auto;filter:drop-shadow(0 10px 18px var(--shadow))}
+.trio .shp:nth-child(2){transform:translateY(-18px) rotate(-4deg)}
+.trio .shp:nth-child(3){transform:rotate(5deg)}
+.seg{display:inline-flex;background:var(--surface);box-shadow:0 3px 12px var(--shadow);border-radius:999px;padding:3px;gap:2px}
+.segb{border:0;background:transparent;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px}
+.segb.on{background:var(--accent);color:var(--accent-ink)}
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stone{border:0;border-radius:52% 48% 46% 54%/56% 46% 54% 44%;aspect-ratio:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;box-shadow:0 6px 18px var(--shadow);text-align:center;transition:transform .25s;background:var(--tint);color:var(--famd)}
+.stone:hover{transform:translateY(-4px) rotate(-2deg)}
+.stone b{font-family:var(--f-disp);font-size:clamp(.85rem,1.3vw,1.12rem);line-height:1.05}
+.stone small{font-weight:800;font-size:clamp(.72rem,.95vw,.88rem);opacity:.8}
+.players{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:10px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid input{width:100%;border:2px solid var(--line);border-radius:14px;padding:.45em .7em;font-size:16px;font-weight:700;background:var(--bg);min-height:46px}
+.cnt{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
+.cnt button{border:0;border-radius:999px;background:var(--surface);min-width:46px;min-height:42px;font-weight:800;font-size:1.2rem}
+.cnt b{font-family:var(--f-disp);font-size:1.3rem;min-width:2ch;text-align:center}
+</style>
+<section class="slide" data-fam="c" data-t-es="Inicio" data-t-en="Start" data-note-es="Clase de 1 hora para que todos los grupos queden al mismo nivel con los 10 mandamientos. Viene del libro del grupo (p. 34: «Jesús nos recuerda los Mandamientos de Dios») y del libro grande (preguntas 111 y 112, pp. 165-167). En el libro del grupo la figura de «proteger a los demás» es un hexágono; aquí usamos el cuadrado, como en clase: es lo mismo. Antes de empezar: escribe los nombres de los niños aquí abajo (cambia el número con − y +). La clase tiene tres bloques: A (las tres figuras y el triángulo), B (el círculo y el cuadrado) y C (el mandamiento de Jesús). En cada bloque primero hay pantallas de «Contenido», donde tú explicas, y luego una de «Preguntas» con puntos. Al final, el Gran concurso y el examen en el cuaderno. Materiales: cuaderno y lápices amarillo, azul y verde." data-note-en="A 1-hour lesson so all groups reach the same level with the 10 commandments. Based on the group book (p. 34, 'Jesus reminds us of God's Commandments') and the big book (questions 111 and 112, pp. 165-167). In the group book the 'protect others' shape is a hexagon; here we use the square, as in class: it means the same. Before you start: type the children's names below (change the number with − and +). The lesson has three blocks: A (the three shapes and the triangle), B (the circle and the square) and C (Jesus' commandment). Each block first has 'Lesson' screens where you explain, then a 'Questions' screen with points. At the end, the Big quiz and the notebook quiz. Materials: notebook and yellow, blue and green pencils.">
+ <div class="inner" style="justify-content:center">
+  <div class="row" style="justify-content:space-between">
+   <span class="pill"><span class="es">Catequesis · Los mandamientos</span><span class="en">Catechesis · The Commandments</span></span>
+   <div class="seg" role="group" aria-label="Idioma / Language"><button class="segb" data-setlang="es">Español</button><button class="segb" data-setlang="en">English</button></div>
+  </div>
+  <div class="split">
+   <h1 class="hero"><span class="es">Los 10 mandamientos <em>en tres figuras</em></span><span class="en">The 10 Commandments <em>in three shapes</em></span></h1>
+   <div class="trio" aria-hidden="true">
+    <svg class="shp t" viewBox="0 0 120 110"><polygon points="60,6 114,104 6,104"/></svg>
+    <svg class="shp c" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+    <svg class="shp s" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="14"/></svg>
+   </div>
+  </div>
+  <div class="players">
+   <div class="row" style="justify-content:space-between"><b class="es">¿Quiénes juegan hoy?</b><b class="en">Who is playing today?</b>
+    <span class="cnt"><button id="pM" aria-label="−">−</button><b id="pN">8</b><button id="pP" aria-label="+">+</button></span></div>
+   <div class="pgrid" id="pgrid"></div>
+  </div>
+  <div class="stones">
+   <button class="stone" data-fam="a" data-go="1"><b><span class="es">¿Un partido sin reglas?</span><span class="en">A match with no rules?</span></b><small><span class="es">Inicio</span><span class="en">Start</span> · 2 min</small></button>
+   <button class="stone" data-fam="v" data-go="2"><b><span class="es">Las tres figuras</span><span class="en">The three shapes</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="t" data-go="3"><b><span class="es">El triángulo</span><span class="en">The triangle</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="v" data-go="4"><b><span class="es">Preguntas A</span><span class="en">Questions A</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 4 min</small></button>
+   <button class="stone" data-fam="c" data-go="5"><b><span class="es">El círculo</span><span class="en">The circle</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="s" data-go="6"><b><span class="es">El cuadrado</span><span class="en">The square</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="v" data-go="7"><b><span class="es">Preguntas B y juegos</span><span class="en">Questions B and games</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 8 min</small></button>
+   <button class="stone" data-fam="a" data-go="8"><b><span class="es">El mandamiento de Jesús</span><span class="en">Jesus' commandment</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="a" data-go="9"><b><span class="es">El mandamiento nuevo</span><span class="en">The new commandment</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 3 min</small></button>
+   <button class="stone" data-fam="v" data-go="10"><b><span class="es">Preguntas C</span><span class="en">Questions C</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 3 min</small></button>
+   <button class="stone" data-fam="v" data-go="11"><b><span class="es">Gran concurso</span><span class="en">Big quiz</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 10 min</small></button>
+   <button class="stone" data-fam="c" data-go="12"><b><span class="es">En el cuaderno</span><span class="en">In the notebook</span></b><small><span class="es">Actividad</span><span class="en">Activity</span> · 10 min</small></button>
+  </div>
+ </div>
+</section>
+
+<!-- 1 GANCHO · ¿UN PARTIDO SIN REGLAS? -->
+<style>
+.msg{background:var(--surface);border-radius:28px 28px 28px 8px;border:2px solid var(--ink);padding:clamp(18px,2.6vw,30px);box-shadow:0 8px 26px var(--shadow);display:flex;flex-direction:column;gap:10px}
+.msg .txt{font-family:var(--f-hand);font-size:clamp(1.7rem,3.3vw,2.7rem);line-height:1.15}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.idea{border:0;border-radius:999px;padding:.45em 1em;font-weight:800;background:var(--surface);box-shadow:0 3px 12px var(--shadow);min-height:44px;min-width:56px}
+.idea.on{background:var(--tint);color:var(--famd)}
+</style>
+<section class="slide" data-fam="a" data-t-es="¿Un partido sin reglas?" data-t-en="A match with no rules?" data-note-es="Para abrir. Lee la situación con mucha teatralidad y pregunta: «¿Qué pasaría?». Deja que propongan y luego toca los signos de interrogación para ver ideas. Cierra con la idea del libro (preguntas 111 y 112): los mandamientos son las «reglas de juego» que Dios nos da porque nos quiere; no nos quitan la libertad, la protegen. Pregunta final: «¿Quién se acuerda de cuántos mandamientos hay?» (no corrijas todavía: lo vemos en la siguiente pantalla)." data-note-en="Opening. Read the situation dramatically and ask: 'What would happen?'. Let them suggest, then tap the question marks to show ideas. Close with the book's idea (questions 111 and 112): the commandments are the 'rules of the game' God gives us because he loves us; they don't take away our freedom, they protect it. Final question: 'Who remembers how many commandments there are?' (don't correct yet: we see it on the next screen).">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Para empezar</span><span class="en">To start</span></span><span class="pill time">2 min</span></div>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="msg"><p class="txt"><span class="es">Imagina un partido de fútbol sin reglas: todos agarran la pelota con las manos, nadie respeta los goles, no hay árbitro y cada uno hace lo que quiere…</span><span class="en">Imagine a football match with no rules: everyone grabs the ball with their hands, nobody counts the goals, there's no referee and everyone does whatever they like…</span></p></div>
+    <h2 class="h2" style="font-size:var(--t-h3)"><span class="es">¿Qué pasaría? Dilo primero y luego toca.</span><span class="en">What would happen? Say it first, then tap.</span></h2>
+    <div class="ideas" id="ideas"></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="card" style="padding:10px"><svg viewBox="0 0 400 240" aria-hidden="true" style="width:100%;height:auto;display:block"><rect width="400" height="240" rx="18" fill="var(--ver)"/><path d="M0 200 H400" stroke="var(--surface)" stroke-width="4"/><path d="M120 200 V70 H280 V200" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/><path d="M120 70 l20 20 H260 l20 -20 M140 90 V200 M260 90 V200" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".4"/><circle cx="200" cy="176" r="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/><path d="M200 164 l10 8 -4 12 h-12 l-4 -12 z" fill="var(--ink)"/><text x="60" y="80" font-family="Baloo 2,sans-serif" font-weight="800" font-size="54" fill="var(--peach-d)">?</text><text x="320" y="120" font-family="Baloo 2,sans-serif" font-weight="800" font-size="64" fill="var(--peach-d)">?</text><text x="300" y="56" font-family="Baloo 2,sans-serif" font-weight="800" font-size="40" fill="var(--peach-d)">?</text></svg></div>
+    <p class="quote"><span class="es">Dios nos dio unas «reglas de juego» para vivir bien, porque nos quiere: ¡los mandamientos!</span><span class="en">God gave us 'rules of the game' to live well, because he loves us: the commandments!</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTENIDO Y PREGUNTAS: estilos compartidos -->
+<style>
+.kind{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--ink);color:var(--surface)}
+.kind.q{background:var(--vio-d);color:#fff}
+.story{display:flex;flex-direction:column;gap:10px}
+.stp{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border-radius:20px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:clamp(1.1rem,1.75vw,1.45rem);font-weight:600;line-height:1.35;animation:pop .35s both}
+.stp i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--famd);font-size:.9em}
+.stp b{color:var(--famd)}
+.stp.key{background:var(--tint)}
+.stp.key i{background:var(--surface)}
+.stp[hidden]{display:none!important}
+.stp .today{display:block;font-size:.8em;font-weight:700;color:var(--soft);margin-top:2px}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ref{font-size:.7em;font-weight:800;color:var(--soft);white-space:nowrap}
+.fact{background:var(--surface);border-radius:18px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:var(--t-small);font-weight:700}
+.fact b{color:var(--famd)}
+.side{display:flex;flex-direction:column;gap:12px}
+.pic{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);overflow:hidden}
+.pic svg{width:100%;height:auto;display:block}
+.pic.big{background:var(--tint)}.pic.big svg{max-height:40vh;margin-inline:auto}
+.pic .fig *,.pic .fig{stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pic .pc{opacity:.12;transition:opacity .5s}
+.pic .pc.on{opacity:1}
+.pic text{font-family:var(--f-disp);font-weight:800;fill:var(--ink)}
+/* tarjetas de figura (Las tres figuras) */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fg{border:0;border-radius:var(--r);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--surface);box-shadow:0 6px 22px var(--shadow);transition:background .3s}
+.fg .shp{width:clamp(54px,6vw,84px);height:auto}
+.fg h3{font-size:clamp(1rem,1.5vw,1.3rem);color:var(--famd)}
+.fg .k{font-size:var(--t-small);font-weight:700;color:var(--soft)}
+.fg .b{display:none;font-weight:700;font-size:clamp(.82rem,1vw,.95rem);line-height:1.2}
+.fg .nums{display:none;gap:4px;flex-wrap:wrap;justify-content:center}
+.fg .nums i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--famd)}
+.fg.on{background:var(--tint)}.fg.on .b{display:block}.fg.on .nums{display:flex}.fg.on .k{display:none}
+/* preguntas orales */
+.oral{display:flex;flex-direction:column;gap:14px}
+.qcard{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:8px}
+.qcard .num{font-family:var(--f-disp);font-weight:800;color:var(--soft);font-size:var(--t-small)}
+.qcard .txt{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15}
+.qcard .ans{font-weight:800;font-size:clamp(1.15rem,2vw,1.6rem);background:var(--ver);border-radius:16px;padding:10px 16px;animation:pop .35s both}
+.fb{font-weight:700;font-size:var(--t-small);border-radius:14px;padding:10px 14px;background:var(--surface)}
+.fb.ok{background:var(--ver)}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--good)}.qbar i.no{background:var(--peach-d);opacity:.6}.qbar i.half{background:var(--ama-d)}.qbar i.now{outline:2px solid var(--accent);outline-offset:1px}
+.btn.yes{background:var(--good);color:#fff}.btn.no{background:var(--peach);color:var(--peach-d)}
+</style>
+
+<!-- 2 CONTENIDO · LAS TRES FIGURAS -->
+<section class="slide" data-fam="v" data-t-es="Contenido · Las tres figuras" data-t-en="Lesson · The three shapes" data-note-es="Libro grande, preguntas 111 y 112 (pp. 165-167), y Éxodo 20, 1-17. Antes de tocar «Seguir contando», pregunta: «¿Qué significa cada figura?» y deja que respondan los niños que ya lo vieron. Con cada paso se abre la tarjeta de su figura (también puedes tocarlas). Idea clave: los mandamientos son «reglas de juego» que Dios nos da porque nos quiere: no nos quitan la libertad, la protegen. A los niños de otros grupos diles que en su libro el cuadrado verde es un hexágono: significa lo mismo." data-note-en="Big book, questions 111 and 112 (pp. 165-167), and Exodus 20:1-17. Before tapping 'Keep telling', ask: 'What does each shape mean?' and let the children who have seen it answer. With each step the card for that shape opens (you can also tap them). Key idea: the commandments are 'rules of the game' God gives us because he loves us: they don't take away our freedom, they protect it. Tell children from other groups that in their book the green square is a hexagon: it means the same.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">A · Las tres figuras</span><span class="en">A · The three shapes</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">Dios nos dio 10 reglas de juego para vivir bien</span><span class="en">God gave us 10 rules of the game to live well</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="figuras"></div>
+   <div class="side">
+    <div class="figs" data-pc="figuras">
+     <button class="fg" data-fam="t" data-p="t"><svg class="shp t" viewBox="0 0 120 110"><polygon points="60,6 114,104 6,104"/></svg><h3><span class="es">Triángulo</span><span class="en">Triangle</span></h3><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es">Para <b>amar a Dios</b></span><span class="en">To <b>love God</b></span></span><span class="nums"><i>1</i><i>2</i><i>3</i></span></button>
+     <button class="fg" data-fam="c" data-p="c"><svg class="shp c" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg><h3><span class="es">Círculo</span><span class="en">Circle</span></h3><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es"><b>Me protegen a mí</b></span><span class="en">They <b>protect me</b></span></span><span class="nums"><i>4</i><i>6</i><i>9</i></span></button>
+     <button class="fg" data-fam="s" data-p="s"><svg class="shp s" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="14"/></svg><h3><span class="es">Cuadrado</span><span class="en">Square</span></h3><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es"><b>Protegen a los demás</b></span><span class="en">They <b>protect others</b></span></span><span class="nums"><i>5</i><i>7</i><i>8</i><i>10</i></span></button>
+    </div>
+    <div class="row"><button class="btn" data-more="figuras"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="figuras"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="figuras"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+    <p class="fact" data-fam="s"><b><span class="es">En el libro del grupo</span><span class="en">In the group book</span></b> <span class="es">la figura verde es un <b>hexágono</b> en vez de un cuadrado. ¡Significa lo mismo: protegen a los demás!</span><span class="en">the green shape is a <b>hexagon</b> instead of a square. It means the same: they protect others!</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 CONTENIDO · EL TRIÁNGULO -->
+<section class="slide" data-fam="t" data-t-es="Contenido · El triángulo" data-t-en="Lesson · The triangle" data-note-es="Libro grande, pp. 166-167 (los mandamientos «con palabras de hoy»). Antes de cada paso, pregunta: «¿Quién se acuerda del mandamiento número…?». Luego toca «Seguir contando»: aparece la frase del mandamiento y cómo lo dice el libro con palabras de hoy, y su número se enciende dentro del triángulo. Aclara el 2: «en vano» no quiere decir que no podamos decir «Dios»; quiere decir no usar su nombre sin respeto. Idea clave: los tres mandamientos del triángulo nos enseñan a poner a Dios en primer lugar." data-note-en="Big book, pp. 166-167 (the commandments 'in today's words'). Before each step ask: 'Who remembers commandment number…?'. Then tap 'Keep telling': the commandment appears with how the book says it in today's words, and its number lights up inside the triangle. Clarify number 2: 'in vain' doesn't mean we can't say 'God'; it means not using his name without respect. Key idea: the three triangle commandments teach us to put God first.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">A · El triángulo: amar a Dios</span><span class="en">A · The triangle: love God</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">El triángulo amarillo: amar a Dios</span><span class="en">The yellow triangle: loving God</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="triangulo"></div>
+   <div class="side">
+    <div class="pic big" data-pc="triangulo"></div>
+    <div class="row"><button class="btn" data-more="triangulo"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="triangulo"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="triangulo"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+    <p class="fact"><b><span class="es">«En vano»</span><span class="en">'In vain'</span></b> <span class="es">quiere decir sin respeto, para nada bueno. Decir el nombre de Dios para rezar o para hablar de él ¡está muy bien!</span><span class="en">means without respect, for nothing good. Saying God's name to pray or to talk about him is very good!</span></p>
+    <p class="fact"><b><span class="es">El domingo</span><span class="en">Sunday</span></b> <span class="es">es el día del Señor porque Jesús resucitó un domingo.</span><span class="en">is the Lord's Day because Jesus rose from the dead on a Sunday.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 PREGUNTAS · BLOQUE A -->
+<section class="slide" data-fam="v" data-t-es="Preguntas · Las tres figuras y el triángulo" data-t-en="Questions · The three shapes and the triangle" data-note-es="Preguntas orales sobre lo que acabamos de ver. Responde el niño que tiene el turno. Toca «Ver respuesta» y luego marca si acertó (+1 punto) o no. En los dos casos pasa el turno al siguiente." data-note-en="Oral questions about what we have just seen. The child whose turn it is answers. Tap 'See answer', then mark whether they got it right (+1 point) or not. Either way the turn passes to the next child.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">A · Las tres figuras y el triángulo</span><span class="en">A · The three shapes and the triangle</span></span><span class="pill time">4 min</span><span class="turnb" data-turn></span></div>
+  <div class="oral" data-oral="A"></div>
+ </div>
+</section>
+
+<!-- 5 CONTENIDO · EL CÍRCULO -->
+<section class="slide" data-fam="c" data-t-es="Contenido · El círculo" data-t-en="Lesson · The circle" data-note-es="Libro grande, pp. 166-167. Igual que con el triángulo: pregunta primero «¿Quién se acuerda del 4?», y luego toca «Seguir contando». «Honrar» es respetar, obedecer y ayudar; vale también para abuelos, maestros y catequistas. Con el 6 y el 9 basta lo que dice el libro con palabras sencillas: cuido mi cuerpo, el amor verdadero y mi corazón. Idea clave: Dios me cuida a través de mi familia y me pide cuidarme, porque valgo mucho para él." data-note-en="Big book, pp. 166-167. As with the triangle: first ask 'Who remembers number 4?', then tap 'Keep telling'. 'Honour' means respect, obey and help; it also applies to grandparents, teachers and catechists. For 6 and 9, what the book says in simple words is enough: I look after my body, true love and my heart. Key idea: God looks after me through my family and asks me to look after myself, because I am very precious to him.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">B · El círculo: me protegen a mí</span><span class="en">B · The circle: they protect me</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">El círculo azul: me protegen a mí</span><span class="en">The blue circle: they protect me</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="circulo"></div>
+   <div class="side">
+    <div class="pic big" data-pc="circulo"></div>
+    <div class="row"><button class="btn" data-more="circulo"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="circulo"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="circulo"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+    <p class="fact"><b><span class="es">Honrar</span><span class="en">To honour</span></b> <span class="es">quiere decir respetar, obedecer y ayudar. ¡También a los abuelos, a los maestros y a los catequistas!</span><span class="en">means to respect, obey and help. Grandparents, teachers and catechists too!</span></p>
+    <p class="fact"><b><span class="es">El 6 y el 9</span><span class="en">6 and 9</span></b> <span class="es">se parecen: el 6 habla de lo que <b>hago</b>; el 9, de lo que <b>pienso y deseo</b>.</span><span class="en">are alike: 6 is about what I <b>do</b>; 9 is about what I <b>think and want</b>.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 CONTENIDO · EL CUADRADO -->
+<section class="slide" data-fam="s" data-t-es="Contenido · El cuadrado" data-t-en="Lesson · The square" data-note-es="Libro grande, pp. 166-167. Pregunta primero y luego toca «Seguir contando». En el 5, Jesús enseña que también hacemos daño con palabras: insultar o humillar (Mateo 5, 21-22). El 7 y el 10 se parecen: el 7 es no quitar; el 10 es no desear con envidia. Idea clave: si cuido la vida, las cosas y la verdad de los demás, todos podemos vivir en paz." data-note-en="Big book, pp. 166-167. Ask first, then tap 'Keep telling'. For number 5, Jesus teaches that we can also hurt with words: insulting or humiliating someone (Matthew 5:21-22). 7 and 10 are alike: 7 is not taking; 10 is not wanting with envy. Key idea: if I look after other people's life, things and the truth, we can all live in peace.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">B · El cuadrado: protegen a los demás</span><span class="en">B · The square: they protect others</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">El cuadrado verde: protegen a los demás</span><span class="en">The green square: they protect others</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="cuadrado"></div>
+   <div class="side">
+    <div class="pic big" data-pc="cuadrado"></div>
+    <div class="row"><button class="btn" data-more="cuadrado"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="cuadrado"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="cuadrado"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+    <p class="fact"><b><span class="es">El 5</span><span class="en">Number 5</span></b> <span class="es">también nos pide no hacer daño con palabras: burlarse o insultar también hace daño <span class="ref">(Mt 5, 21-22)</span>.</span><span class="en">also asks us not to hurt with words: mocking or insulting someone hurts too <span class="ref">(Mt 5:21-22)</span>.</span></p>
+    <p class="fact"><b><span class="es">El 7 y el 10</span><span class="en">7 and 10</span></b> <span class="es">se parecen: el 7 es no <b>quitar</b> las cosas; el 10 es no <b>desearlas</b> con envidia.</span><span class="en">are alike: 7 is not <b>taking</b> things; 10 is not <b>wanting</b> them with envy.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 PREGUNTAS · BLOQUE B + JUEGOS -->
+<style>
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:0;border-radius:20px;padding:10px;min-height:clamp(110px,13vw,160px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:var(--surface);box-shadow:0 4px 14px var(--shadow);transition:background .3s,transform .2s}
+.tile:active{transform:scale(.97)}
+.tile .n{font-family:var(--f-disp);font-weight:800;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1;color:var(--soft)}
+.tile .shp{width:40px;height:auto;display:none}
+.tile .w{display:none;font-weight:800;font-size:clamp(.88rem,1.2vw,1.08rem);line-height:1.2}
+.tile .m{display:none;font-size:clamp(.76rem,.98vw,.9rem);font-weight:600;color:var(--soft);line-height:1.2}
+.tile.open{background:var(--tint)}.tile.open .n{font-size:1.4rem;color:var(--famd)}
+.tile.open .shp,.tile.open .w,.tile.open .m{display:block}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pk{border:0;border-radius:20px;padding:12px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface);box-shadow:0 4px 14px var(--shadow);font-weight:800}
+.pk .shp{width:clamp(52px,6.5vw,80px);height:auto}
+.pk.bad{background:var(--peach);animation:shake .4s}
+.pk.ok{background:var(--tint)}
+.pk:disabled{cursor:default}
+.bins{display:flex;flex-direction:column;gap:10px}
+.bin{display:flex;align-items:center;gap:12px;border-radius:18px;padding:10px 14px;background:var(--tint);min-height:72px}
+.bin .shp{width:48px;height:auto}
+.bin .got{display:flex;flex-wrap:wrap;gap:6px}
+.bin .got i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--famd)}
+</style>
+<section class="slide" data-fam="v" data-t-es="Preguntas · El círculo y el cuadrado" data-t-en="Questions · The circle and the square" data-note-es="Tres rondas con puntos, ahora que ya vimos los 10. «Preguntas»: responde el niño que tiene el turno; toca «Ver respuesta» y marca si acertó. «¿Te acuerdas?»: quien tiene el turno dice el mandamiento de un número y su figura; luego toca el número para comprobarlo y marca si acertó. «¿Qué figura es?»: sale un mandamiento en desorden y quien tiene el turno toca su figura; cada mandamiento se guarda en su figura a la derecha. En todos, acierto = +1 punto y el turno pasa." data-note-en="Three rounds with points, now that we've seen all 10. 'Questions': the child whose turn it is answers; tap 'See answer' and mark whether they got it right. 'Do you remember?': the child whose turn it is says the commandment for a number and its shape; then tap the number to check and mark whether they got it right. 'Which shape?': a commandment appears in random order and the child whose turn it is taps its shape; each commandment is stored in its shape on the right. In all of them, right = +1 point and the turn passes.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">B · El círculo y el cuadrado</span><span class="en">B · The circle and the square</span></span><span class="pill time">8 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralB"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="acuerdas"><span class="es">¿Te acuerdas?</span><span class="en">Do you remember?</span></button><button class="mode" data-tab="figura"><span class="es">¿Qué figura es?</span><span class="en">Which shape?</span></button></div></div>
+  <div class="panel" id="p-oralB"><div class="oral" data-oral="B"></div></div>
+  <div class="panel" id="p-acuerdas" hidden style="display:flex;flex-direction:column;gap:12px">
+   <div class="row" style="justify-content:space-between"><b class="hint"><span class="es">Dilo primero (el mandamiento y su figura), después toca el número</span><span class="en">Say it first (the commandment and its shape), then tap the number</span></b><button class="btn soft sm" id="closeTiles"><span class="es">Tapar todos</span><span class="en">Cover them all</span></button></div>
+   <div id="tfb" aria-live="polite"></div>
+   <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="panel" id="p-figura" hidden style="display:flex;flex-direction:column;gap:12px">
+   <div class="row" style="justify-content:flex-end"><button class="btn soft sm" id="fReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   <div class="split" style="align-items:start">
+    <div id="fgame" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="bins" id="bins"></div>
+   </div>
+   <div class="qbar" id="fbar"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 CONTENIDO · EL MANDAMIENTO DE JESÚS -->
+<style>
+.verse{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.2rem,2.05vw,1.75rem);line-height:1.4;background:var(--surface);border-radius:var(--r);padding:clamp(14px,2vw,22px);box-shadow:0 6px 22px var(--shadow)}
+.vp{display:inline;cursor:pointer;padding:0 .15em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:4px dashed var(--soft)}
+.vp.open{background:var(--tint);border-bottom-color:transparent}
+.vp .tag{display:none;font-family:var(--f-body);font-size:.55em;font-weight:800;color:var(--famd);vertical-align:middle;margin-left:.3em}
+.vp.open .tag{display:inline}
+.eq{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,14px);flex-wrap:wrap}
+.eq .grp{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.3;transition:opacity .4s}
+.eq .grp.on{opacity:1}
+.eq .shp{width:clamp(48px,5.4vw,72px);height:auto}
+.eq .grp b{font-family:var(--f-disp);font-size:var(--t-small);color:var(--famd);text-align:center;line-height:1.1}
+.eq .opx{font-family:var(--f-disp);font-weight:800;font-size:1.7rem;color:var(--soft)}
+.heart{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.1rem,2vw,1.5rem);border-radius:18px;padding:8px 14px;background:var(--peach);color:var(--peach-d)}
+</style>
+<section class="slide" data-fam="a" data-t-es="Contenido · El mandamiento de Jesús" data-t-en="Lesson · Jesus' commandment" data-note-es="Libro grande, pregunta 111, y Lucas 10, 25-28 (también Marcos 12, 28-31 y Mateo 22, 36-40). Cuenta los pasos. Ojo: en Lucas es el maestro de la ley quien dice la frase y Jesús le responde «Has respondido bien»; en Marcos y Mateo la dice Jesús mismo. Luego toca cada parte subrayada de la frase: «Amarás al Señor, tu Dios…» es el triángulo; «a tu prójimo» es el cuadrado; «como a ti mismo» es el círculo. Así las tres figuras caben en el mandamiento del amor." data-note-en="Big book, question 111, and Luke 10:25-28 (also Mark 12:28-31 and Matthew 22:36-40). Tell the steps. Note: in Luke it is the scholar of the law who says the sentence and Jesus answers 'You have answered rightly'; in Mark and Matthew Jesus says it himself. Then tap each underlined part of the sentence: 'You shall love the Lord your God…' is the triangle; 'your neighbour' is the square; 'as yourself' is the circle. So all three shapes fit inside the commandment of love.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">C · El mandamiento de Jesús</span><span class="en">C · Jesus' commandment</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">Los 10 caben en una sola frase</span><span class="en">All 10 fit into one sentence</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="jesus"></div>
+   <div class="side">
+    <p class="verse"><span class="es">«<span class="vp" role="button" tabindex="0" data-fam="t" data-v="t">Amarás al Señor, tu Dios, con todo tu corazón, con toda tu alma, con todas tus fuerzas y con todo tu espíritu<span class="tag">▲ 1·2·3</span></span>, y <span class="vp" role="button" tabindex="0" data-fam="s" data-v="s">a tu prójimo<span class="tag">■ 5·7·8·10</span></span> <span class="vp" role="button" tabindex="0" data-fam="c" data-v="c">como a ti mismo<span class="tag">● 4·6·9</span></span>»</span><span class="en">"<span class="vp" role="button" tabindex="0" data-fam="t" data-v="t">You shall love the Lord your God with all your heart, with all your soul, with all your strength and with all your mind<span class="tag">▲ 1·2·3</span></span>, and <span class="vp" role="button" tabindex="0" data-fam="s" data-v="s">your neighbour<span class="tag">■ 5·7·8·10</span></span> <span class="vp" role="button" tabindex="0" data-fam="c" data-v="c">as yourself<span class="tag">● 4·6·9</span></span>"</span> <span class="hint">(Lc 10, 27 · Lk 10:27)</span></p>
+    <div class="eq">
+     <div class="grp" data-g="t" data-fam="t"><svg class="shp t" viewBox="0 0 120 110"><polygon points="60,6 114,104 6,104"/></svg><b><span class="es">Amar a Dios</span><span class="en">Love God</span></b></div>
+     <span class="opx">+</span>
+     <div class="grp" data-g="s" data-fam="s"><svg class="shp s" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="14"/></svg><b><span class="es">Amar a los demás</span><span class="en">Love others</span></b></div>
+     <span class="opx">+</span>
+     <div class="grp" data-g="c" data-fam="c"><svg class="shp c" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg><b><span class="es">Cuidarme a mí</span><span class="en">Care for myself</span></b></div>
+     <span class="opx">=</span>
+     <span class="heart"><span class="es">¡Amor!</span><span class="en">Love!</span></span>
+    </div>
+    <div class="row"><button class="btn" data-more="jesus"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="jesus"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="jesus"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 CONTENIDO · EL MANDAMIENTO NUEVO -->
+<section class="slide" data-fam="a" data-t-es="Contenido · El mandamiento nuevo" data-t-en="Lesson · The new commandment" data-note-es="Juan 13, 1-15 y 34-35; aparece también en el libro del grupo (p. 34). Cuenta los pasos. Pregunta antes del paso 4: «¿Qué tiene de nuevo, si ya teníamos “ama a tu prójimo”?». Idea clave: la medida ya no es «como a ti mismo», sino «como yo los he amado»: Jesús nos amó hasta dar la vida (Juan 15, 12-13)." data-note-en="John 13:1-15 and 34-35; it also appears in the group book (p. 34). Tell the steps. Before step 4 ask: 'What is new about it, if we already had \"love your neighbour\"?'. Key idea: the measure is no longer 'as yourself', but 'as I have loved you': Jesus loved us so much that he gave his life (John 15:12-13).">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">C · El mandamiento nuevo</span><span class="en">C · The new commandment</span></span><span class="pill time">3 min</span></div>
+  <h2 class="h2"><span class="es">Jesús nos dio un mandamiento nuevo</span><span class="en">Jesus gave us a new commandment</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="nuevo"></div>
+   <div class="side">
+    <div class="pic"><svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" fill="var(--peach)"/><rect y="200" width="400" height="60" fill="var(--ama)"/><g class="fig"><circle cx="130" cy="74" r="22" fill="var(--surface)"/><path d="M104 200 L116 100 L144 100 L156 200 Z" fill="var(--surface)"/><circle cx="270" cy="74" r="22" fill="var(--surface)"/><path d="M244 200 L256 100 L284 100 L296 200 Z" fill="var(--azu)"/><path d="M146 128 Q200 160 254 128" fill="none"/></g><path d="M200 70 C 186 50 160 58 168 80 C 174 96 200 108 200 108 C 200 108 226 96 232 80 C 240 58 214 50 200 70 Z" fill="var(--peach-d)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div class="row"><button class="btn" data-more="nuevo"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="nuevo"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="nuevo"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+    <p class="quote"><span class="es">«Que se amen unos a otros como yo los he amado.»</span><span class="en">"Love one another as I have loved you."</span> <span class="hint">(Jn 13, 34 · John 13:34)</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 PREGUNTAS · BLOQUE C -->
+<section class="slide" data-fam="v" data-t-es="Preguntas · El mandamiento de Jesús" data-t-en="Questions · Jesus' commandment" data-note-es="Preguntas orales sobre el mandamiento de Jesús y el mandamiento nuevo. Igual que antes: por turnos, «Ver respuesta» y marca si acertó (+1 punto)." data-note-en="Oral questions on Jesus' commandment and the new commandment. As before: taking turns, 'See answer' and mark whether they got it right (+1 point).">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">C · El mandamiento de Jesús</span><span class="en">C · Jesus' commandment</span></span><span class="pill time">3 min</span><span class="turnb" data-turn></span></div>
+  <div class="oral" data-oral="C"></div>
+ </div>
+</section>
+
+<!-- 11 GRAN CONCURSO -->
+<style>
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.op{border:0;border-radius:18px;padding:14px 18px;min-height:60px;font-weight:800;text-align:left;background:var(--surface);box-shadow:0 4px 14px var(--shadow);font-size:var(--t-body)}
+.op.ok{background:var(--ver)}.op.bad{background:var(--peach);animation:shake .4s}
+.op:disabled{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;padding:.4em 1em;font-weight:800;background:var(--vio);color:var(--vio-d);min-height:44px}
+.chip.none{background:var(--surface);color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+.rank{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border-radius:16px;padding:8px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:800}
+.rk .pos{font-family:var(--f-disp);font-size:1.4rem;color:var(--soft);text-align:center}
+.rk.w{background:var(--gold);color:#3B2A00}.rk.w .pos{color:#3B2A00}
+.rk .pts{font-family:var(--f-disp);font-size:1.4rem}
+.win{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;color:var(--famd)}
+</style>
+<section class="slide" data-fam="v" data-t-es="Gran concurso" data-t-en="Big quiz" data-note-es="12 preguntas por turnos, con los nombres de la portada, solo sobre lo que vimos hoy. Responde el niño que tiene el turno: si acierta, 1 punto. Si falla, toca el nombre de otro niño que lo sepa (se lleva el punto de rebote) o «Nadie». Verde en la barra = a la primera; amarillo = de rebote. Al final se anuncia quién gana; el marcador incluye los puntos de las rondas anteriores. Las opciones cambian de orden cada vez." data-note-en="12 turn-based questions, using the names from the cover, only on what we saw today. The child whose turn it is answers: right = 1 point. If wrong, tap the name of another child who knows it (they get the rebound point) or 'Nobody'. Green in the bar = first try; yellow = rebound. At the end the winner is announced; the scoreboard includes points from the earlier rounds. The options change order each time.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Gran concurso</span><span class="en">Big quiz</span></span><span class="pill time">10 min</span><span class="turnb" data-turn></span><button class="btn soft sm" id="qReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+  <div class="split sw" style="align-items:start">
+   <div id="quiz" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+   <div class="rank" id="rankSide"></div>
+  </div>
+  <div class="qbar" id="qbar"></div>
+ </div>
+</section>
+
+<!-- 12 EXAMEN EN EL CUADERNO -->
+<style>
+.paper{--lh:clamp(42px,4.1vw,52px);position:relative;line-height:var(--lh);font-size:clamp(1.1rem,1.85vw,1.5rem);font-weight:700;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 2px),var(--rule) calc(var(--lh) - 2px) var(--lh)) 0 0/100% var(--lh) local,var(--surface);border-radius:10px 26px 26px 10px;box-shadow:0 10px 30px var(--shadow);padding:0 clamp(18px,3vw,40px) var(--lh) clamp(60px,6.5vw,92px)}
+.paper::before{content:"";position:absolute;left:clamp(40px,4.6vw,64px);top:0;bottom:0;width:3px;background:var(--margin)}
+.paper *{margin:0}
+.paper .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+@media (max-width:820px){.paper .cols{grid-template-columns:minmax(0,1fr)}}
+.paper .task{display:grid;grid-template-columns:1.4em minmax(0,1fr);margin-bottom:var(--lh)}
+.paper .cols>div>.task:last-child{margin-bottom:0}
+.paper .n{font-family:var(--f-disp);font-weight:800;color:var(--vio-d);font-size:1.15em}
+.paper .blank{display:inline-block;width:6ch;height:.9em;border-bottom:2px dashed var(--soft);vertical-align:baseline}
+.paper .nw{white-space:nowrap}
+.answers{background:var(--ver);border-radius:16px;padding:12px 18px;font-weight:700;font-size:var(--t-body)}
+.gamehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timer{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 3px 12px var(--shadow)}
+.timer button{border:0;border-radius:999px;background:var(--bg);font-weight:800;min-height:44px;padding:0 .9em;font-size:var(--t-small)}
+.timer .tt{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums;padding:0 .4em}
+.timer.run .tt{color:var(--accent)}
+.timer.done{animation:ring 1s 3}
+@keyframes ring{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.prayer{border-radius:var(--r);padding:clamp(14px,2vw,22px);background:var(--azu);font-weight:700}
+</style>
+<section class="slide" data-fam="c" data-t-es="Examen en el cuaderno" data-t-en="Notebook quiz" data-note-es="Cada niño trabaja solo y de memoria en su cuaderno: así ves qué recuerda cada grupo. Pon unos 10 minutos (ajusta con −1 y +1). Al final, toca «Mostrar respuestas» y corrigen entre todos con los colores. Si quieres, da puntos extra con el botón «Puntos». Terminen rezando juntos la oración." data-note-en="Each child works alone and from memory in their notebook: this shows you what each group remembers. Set about 10 minutes (adjust with −1 and +1). At the end, tap 'Show answers' and check together using the colours. If you like, give extra points with the 'Points' button. Finish by praying the prayer together.">
+ <div class="inner">
+  <div class="gamehead">
+   <div class="top"><span class="pill fam"><span class="es">Examen en el cuaderno</span><span class="en">Notebook quiz</span></span><span class="pill time">10 min</span></div>
+   <div class="row">
+    <div class="timer" data-sec="600"><button data-tm="-60">−1</button><span class="tt">10:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div>
+    <button class="btn" data-ans="a1"><span class="es">Mostrar respuestas</span><span class="en">Show answers</span></button>
+   </div>
+  </div>
+  <div class="answers" id="a1" hidden><span class="es">1) ▲ Triángulo: 1, 2, 3 · ● Círculo: 4, 6, 9 · ■ Cuadrado: 5, 7, 8, 10. 2) Amarillo, azul y verde. 3) corazón → ▲ · prójimo → ■ · mismo → ●. 4) ¡Cada uno el suyo!</span><span class="en">1) ▲ Triangle: 1, 2, 3 · ● Circle: 4, 6, 9 · ■ Square: 5, 7, 8, 10. 2) Yellow, blue and green. 3) heart → ▲ · neighbour → ■ · yourself → ●. 4) Everyone writes their own!</span></div>
+  <div class="paper">
+   <div class="cols">
+    <div>
+     <div class="task"><span class="n">1</span><p><span class="es">Dibuja un <b>triángulo</b>, un <b>círculo</b> y un <b>cuadrado</b> grandes. Dentro de cada uno escribe los mandamientos que le tocan: el número y la frase. ¡De memoria!</span><span class="en">Draw a big <b>triangle</b>, <b>circle</b> and <b>square</b>. Inside each one write the commandments that belong there: the number and the words. From memory!</span></p></div>
+     <div class="task"><span class="n">2</span><p><span class="es">Colorea: triángulo <b>amarillo</b>, círculo <b>azul</b>, cuadrado <b>verde</b>.</span><span class="en">Colour: triangle <b>yellow</b>, circle <b>blue</b>, square <b>green</b>.</span></p></div>
+    </div>
+    <div>
+     <div class="task"><span class="n">3</span><div>
+      <p><span class="es">Completa la frase de Jesús y dibuja al lado la figura de cada parte:</span><span class="en">Complete Jesus' words and draw the shape for each part next to it:</span></p>
+      <p><span class="es">a) Amarás a Dios con todo tu <span class="nw"><span class="blank"></span>…</span></span><span class="en">a) Love God with all your <span class="nw"><span class="blank"></span>…</span></span></p>
+      <p><span class="es">b) …y a tu <span class="nw"><span class="blank"></span>…</span></span><span class="en">b) …and your <span class="nw"><span class="blank"></span>…</span></span></p>
+      <p><span class="es">c) …como a ti <span class="nw"><span class="blank"></span>.</span></span><span class="en">c) …as <span class="nw"><span class="blank"></span>.</span></span></p>
+     </div></div>
+     <div class="task"><span class="n">4</span><p><span class="es">¿Qué mandamiento te cuesta más? Escribe cómo lo vas a cumplir esta semana.</span><span class="en">Which commandment is hardest for you? Write how you will keep it this week.</span></p></div>
+    </div>
+   </div>
+  </div>
+  <p class="prayer"><span class="es">Señor Jesús, gracias por tus mandamientos. Ayúdame a amar a Dios con todo mi corazón, a cuidarme a mí y a cuidar a los demás, como tú nos amas. Amén.</span><span class="en">Lord Jesus, thank you for your commandments. Help me to love God with all my heart, to look after myself and to look after others, as you love us. Amen.</span></p>
+ </div>
+</section>
+
+<div class="notes" id="notes" hidden></div>
+<div class="notes" id="score" hidden></div>
+</main>
+
+<style>
+.nav{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2.4vw,28px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);position:relative;z-index:6}
+.navbtn{width:58px;height:58px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none;font-size:1.6rem;font-weight:800}
+.navbtn.next{background:var(--accent);color:var(--accent-ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.track{flex:1;display:flex;flex-direction:column;gap:4px}
+.where{font-family:var(--f-disp);font-weight:700;font-size:var(--t-small);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;gap:3px}
+.bar{flex:1;height:10px;border-radius:5px;border:0;padding:0;background:var(--tint);opacity:.65}
+.bar.past{opacity:1}.bar.on{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.tool{border:0;background:var(--bg);border-radius:999px;padding:.45em .9em;font-weight:700;font-size:var(--t-small);min-height:44px}
+.tool.on{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:620px){.hide-sm{display:none!important}}
+.notes{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;width:min(460px,calc(100% - 24px));max-height:78%;overflow:auto;background:var(--surface);border-radius:var(--r);box-shadow:0 12px 40px var(--shadow);padding:20px 22px;font-size:var(--t-small);z-index:5;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.notes h3{font-size:1.2rem}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;font-weight:800}
+.sc button{border:0;border-radius:999px;background:var(--bg);min-width:44px;min-height:40px;font-weight:800}
+.sc b{font-family:var(--f-disp);font-size:1.2rem;min-width:2ch;text-align:center}
+.slide.on .inner>*{animation:rise .55s both}
+.slide.on .inner>*:nth-child(2){animation-delay:.06s}.slide.on .inner>*:nth-child(3){animation-delay:.12s}.slide.on .inner>*:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide.on .inner>.panel{animation:none}
+</style>
+<nav class="nav">
+ <button class="navbtn" id="prev" aria-label="Anterior / Previous">‹</button>
+ <div class="track"><div class="where" id="where"></div><div class="bars" id="bars"></div></div>
+ <button class="tool hide-sm" id="langBtn">ES / EN</button>
+ <button class="tool" id="scoreBtn"><span class="es">Puntos</span><span class="en">Points</span></button>
+ <button class="tool" id="noteBtn"><span class="es">Notas</span><span class="en">Notes</span></button>
+ <button class="navbtn next" id="next" aria-label="Siguiente / Next">›</button>
+</nav>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('man26-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('man26-'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','es');
+const L=(es,en)=>lang==='en'?en:es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== Jugadores y puntos ===== */
+let P=store.get('players',null);
+if(!Array.isArray(P)||!P.length)P=Array.from({length:8},()=>({n:'',p:0}));
+let T=0;
+const nm=i=>P[i]&&P[i].n.trim()?P[i].n.trim():L('Jugador '+(i+1),'Player '+(i+1));
+const saveP=()=>store.set('players',P);
+function renderPlayers(){$('#pN').textContent=P.length;
+ $('#pgrid').innerHTML=P.map((p,i)=>`<input data-pi="${i}" value="${esc(p.n)}" placeholder="${esc(L('Jugador '+(i+1),'Player '+(i+1)))}" aria-label="${i+1}" maxlength="20" autocomplete="off">`).join('')}
+function addPts(i,n){if(!P[i])return;P[i].p=Math.max(0,P[i].p+n);saveP();renderScore();renderRankSide()}
+function nextTurn(){T=(T+1)%P.length;renderTurns();renderOrals()}
+function renderTurns(){T%=P.length;$$('[data-turn]').forEach(e=>e.textContent=L('Turno: ','Turn: ')+nm(T))}
+function ranking(){return P.map((p,i)=>({i,p:p.p})).sort((a,b)=>b.p-a.p||a.i-b.i)}
+function rankHTML(){const r=ranking(),top=r.length?r[0].p:0;let pos=0,last=null;
+ return r.map((x,k)=>{if(x.p!==last){pos=k+1;last=x.p}return `<div class="rk${x.p===top&&top>0?' w':''}"><span class="pos">${pos}</span><span>${esc(nm(x.i))}</span><span class="pts">${x.p}</span></div>`}).join('')}
+function renderRankSide(){const e=$('#rankSide');if(e)e.innerHTML=`<p class="hint">${L('Marcador de la clase','Class scoreboard')}</p>`+rankHTML()}
+let scoreOn=false;
+function renderScore(){const s=$('#score');s.hidden=!scoreOn;$('#scoreBtn').classList.toggle('on',scoreOn);if(!scoreOn)return;
+ s.innerHTML=`<h3>${L('Puntos','Points')}</h3>`+P.map((p,i)=>`<div class="sc"><span>${esc(nm(i))}</span><button data-sp="${i}" data-d="-1" aria-label="−1">−</button><b>${p.p}</b><button data-sp="${i}" data-d="1" aria-label="+1">+</button></div>`).join('')+`<div class="row" style="margin-top:8px"><button class="btn soft sm" id="zero">${L('Poner todo a cero','Reset all to zero')}</button><button class="btn sm" id="scClose">${L('Cerrar','Close')}</button></div>`}
+
+/* ===== Figuras y mandamientos ===== */
+const SHP={t:'<svg class="shp t" viewBox="0 0 120 110"><polygon points="60,6 114,104 6,104"/></svg>',c:'<svg class="shp c" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>',s:'<svg class="shp s" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="14"/></svg>'};
+const SN={t:['Triángulo','Triangle'],c:['Círculo','Circle'],s:['Cuadrado','Square']};
+const SW={t:['es para amar a Dios','is for loving God'],c:['me protege a mí','protects me'],s:['protege a los demás','protects others']};
+/* Los 10 mandamientos: texto, figura y «palabras de hoy» (libro grande, pp. 166-167) */
+const M=[
+ {f:'t',w:['Amarás a Dios sobre todas las cosas.','You shall love God above all things.'],m:['Dios sabe lo que hace. Nadie es más importante que él.','God knows what he is doing. Nobody is more important than him.']},
+ {f:'t',w:['No tomarás el nombre de Dios en vano.','You shall not take the name of God in vain.'],m:['No digas tonterías sobre Dios y no maldigas a nadie.','Don\'t say silly things about God and don\'t curse anyone.']},
+ {f:'t',w:['Santificarás las fiestas.','Keep holy the Lord\'s Day.'],m:['Relájate en compañía de Dios: ve a Misa el domingo.','Relax in God\'s company: go to Mass on Sunday.']},
+ {f:'c',w:['Honrarás a tu padre y a tu madre.','Honour your father and your mother.'],m:['Respeta a tus padres y abuelos. Mi familia me cuida.','Respect your parents and grandparents. My family looks after me.']},
+ {f:'s',w:['No matarás.','You shall not kill.'],m:['¡No busques pelea! ¡No golpees! Cuida la vida de todos.','Don\'t pick fights! Don\'t hit! Look after everyone\'s life.']},
+ {f:'c',w:['No cometerás actos impuros.','You shall not commit impure acts.'],m:['Cuido mi cuerpo y el amor verdadero; las promesas se cumplen.','I look after my body and true love; promises are kept.']},
+ {f:'s',w:['No robarás.','You shall not steal.'],m:['¡No robes nada! Respeta las cosas de los demás.','Don\'t steal anything! Respect other people\'s things.']},
+ {f:'s',w:['No dirás falso testimonio ni mentirás.','You shall not bear false witness or lie.'],m:['¡No digas mentiras! ¡No seas fanfarrón!','Don\'t tell lies! Don\'t show off!']},
+ {f:'c',w:['No consentirás pensamientos ni deseos impuros.','You shall not consent to impure thoughts or desires.'],m:['Cuido limpios mi corazón y mis pensamientos.','I keep my heart and my thoughts clean.']},
+ {f:'s',w:['No codiciarás los bienes ajenos.','You shall not covet other people\'s goods.'],m:['No puedes tenerlo todo, ¿de acuerdo? Alégrate con lo que tienen los demás.','You can\'t have everything, OK? Be glad for what others have.']}];
+/* paso de historia a partir de un mandamiento: [es, en, key, piezas] */
+const MS=i=>[`<b>${i+1}. ${M[i].w[0]}</b><span class="today">Con palabras de hoy: ${M[i].m[0]}</span>`,`<b>${i+1}. ${M[i].w[1]}</b><span class="today">In today's words: ${M[i].m[1]}</span>`,0,[String(i+1)]];
+
+/* ===== Gancho ===== */
+const IDEAS=[['Nadie se divierte','Nobody has fun'],['Alguien sale lastimado','Someone gets hurt'],['Empiezan las peleas','Fights start'],['Gana siempre el más fuerte','The strongest always wins'],['Nadie quiere jugar','Nobody wants to play'],['¡Necesitamos reglas!','We need rules!']];
+const ideaOn=new Set();
+function renderIdeas(){$('#ideas').innerHTML=IDEAS.map((x,i)=>`<button class="idea${ideaOn.has(i)?' on':''}" data-idea="${i}">${ideaOn.has(i)?L(x[0],x[1]):'?'}</button>`).join('')}
+
+/* ===== Figura grande con números ===== */
+const BIG={
+ triangulo:{f:'t',shape:'<polygon points="200,18 384,336 16,336" fill="var(--s-ama)"/>',cap:['Amar a Dios','Love God'],pos:{1:[200,150],2:[136,272],3:[264,272]}},
+ circulo:{f:'c',shape:'<circle cx="200" cy="180" r="160" fill="var(--s-azu)"/>',cap:['Me protegen a mí','They protect me'],pos:{4:[200,104],6:[132,228],9:[268,228]}},
+ cuadrado:{f:'s',shape:'<rect x="36" y="20" width="328" height="320" rx="30" fill="var(--s-ver)"/>',cap:['Protegen a los demás','They protect others'],pos:{5:[130,110],7:[270,110],8:[130,250],10:[270,250]}}};
+function buildBig(){Object.keys(BIG).forEach(k=>{const b=BIG[k],box=$(`[data-pc="${k}"]`);if(!box)return;
+ box.innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="${esc(L(b.cap[0],b.cap[1]))}"><rect width="400" height="400" fill="var(--tint)" data-fam="${b.f}"/><g stroke="var(--ink)" stroke-width="6" stroke-linejoin="round">${b.shape}</g>${Object.entries(b.pos).map(([n,[x,y]])=>`<g class="pc" data-p="${n}"><circle cx="${x}" cy="${y}" r="42" fill="var(--surface)" stroke="var(--ink)" stroke-width="5"/><text x="${x}" y="${y+16}" font-size="46" text-anchor="middle">${n}</text></g>`).join('')}<text x="200" y="384" font-size="30" text-anchor="middle">${esc(L(b.cap[0],b.cap[1]))}</text></svg>`;
+ box.dataset.fam=b.f});syncAll()}
+
+/* ===== Historias (contenido) ===== */
+const ST={
+ figuras:[
+  ['Dios nos dio <b>10 mandamientos</b>. Se los dio a <b>Moisés</b> en el monte Sinaí, escritos en dos tablas de piedra <span class="ref">(Éx 20, 1-17)</span>.','God gave us <b>10 commandments</b>. He gave them to <b>Moses</b> on Mount Sinai, written on two tablets of stone <span class="ref">(Ex 20:1-17)</span>.',0,[]],
+  ['Son como las <b>reglas de un juego</b>: Dios nos las da porque <b>nos quiere</b>. No nos quitan la libertad: <b>la protegen</b>.','They are like the <b>rules of a game</b>: God gives them to us because <b>he loves us</b>. They don\'t take away our freedom: <b>they protect it</b>.',0,[]],
+  ['Para recordarlos los ordenamos en <b>tres figuras</b>. El <b>triángulo amarillo</b>: mandamientos para <b>amar a Dios</b>. Son el 1, el 2 y el 3.','To remember them we sort them into <b>three shapes</b>. The <b>yellow triangle</b>: commandments to <b>love God</b>. They are numbers 1, 2 and 3.',0,['t']],
+  ['El <b>círculo azul</b>: mandamientos que <b>me protegen a mí</b>: mi familia, mi cuerpo, mi corazón. Son el 4, el 6 y el 9.','The <b>blue circle</b>: commandments that <b>protect me</b>: my family, my body, my heart. They are numbers 4, 6 and 9.',0,['c']],
+  ['El <b>cuadrado verde</b>: mandamientos que <b>protegen a los demás</b>: su vida, sus cosas, la verdad. Son el 5, el 7, el 8 y el 10.','The <b>green square</b>: commandments that <b>protect others</b>: their life, their things, the truth. They are numbers 5, 7, 8 and 10.',0,['s']],
+  ['<b>3 + 3 + 4 = 10</b> mandamientos. ¡Tres figuras para no olvidar ninguno!','<b>3 + 3 + 4 = 10</b> commandments. Three shapes so we never forget any of them!',1,[]]],
+ triangulo:[
+  ['El triángulo tiene <b>3 mandamientos</b>. Los tres hablan de <b>Dios</b>.','The triangle has <b>3 commandments</b>. All three are about <b>God</b>.',0,[]],
+  MS(0),MS(1),MS(2),
+  ['Si amo a Dios, lo pongo <b>en primer lugar</b>, cuido <b>su nombre</b> y voy a <b>Misa el domingo</b>.','If I love God, I put him <b>first</b>, I respect <b>his name</b> and I go to <b>Mass on Sunday</b>.',1,[]]],
+ circulo:[
+  ['El círculo tiene <b>3 mandamientos</b> que <b>me protegen a mí</b>: mi familia, mi cuerpo y mi corazón.','The circle has <b>3 commandments</b> that <b>protect me</b>: my family, my body and my heart.',0,[]],
+  MS(3),MS(5),MS(8),
+  ['Dios me cuida a través de <b>mi familia</b>, y me pide cuidar <b>mi cuerpo</b> y <b>mi corazón</b>, porque <b>valgo mucho</b> para él.','God looks after me through <b>my family</b>, and he asks me to look after <b>my body</b> and <b>my heart</b>, because I am <b>very precious</b> to him.',1,[]]],
+ cuadrado:[
+  ['El cuadrado tiene <b>4 mandamientos</b> que <b>protegen a los demás</b>: su vida, sus cosas y la verdad.','The square has <b>4 commandments</b> that <b>protect others</b>: their life, their things and the truth.',0,[]],
+  MS(4),MS(6),MS(7),MS(9),
+  ['Si cuido <b>la vida</b>, <b>las cosas</b> y <b>la verdad</b> de los demás, todos podemos <b>vivir en paz</b>.','If I look after other people\'s <b>life</b>, <b>things</b> and <b>the truth</b>, we can all <b>live in peace</b>.',1,[]]],
+ jesus:[
+  ['Un día, un maestro de la ley le preguntó a Jesús: «¿Qué tengo que hacer para tener la <b>vida eterna</b>?». Jesús le preguntó: «¿Qué dice la Ley de Dios?» <span class="ref">(Lc 10, 25-26)</span>.','One day, a scholar of the law asked Jesus: "What must I do to have <b>eternal life</b>?". Jesus asked him: "What does God\'s Law say?" <span class="ref">(Lk 10:25-26)</span>.',0,[]],
+  ['El maestro respondió con <b>una sola frase</b> (mírala a la derecha). Jesús le dijo: «<b>Has respondido bien</b>. Haz eso y vivirás» <span class="ref">(Lc 10, 28)</span>. Jesús mismo enseñó lo mismo en otra ocasión <span class="ref">(Mc 12, 29-31)</span>.','The scholar answered with <b>one single sentence</b> (look at it on the right). Jesus told him: "<b>You have answered rightly</b>. Do this and you will live" <span class="ref">(Lk 10:28)</span>. Jesus himself taught the same thing on another occasion <span class="ref">(Mk 12:29-31)</span>.',0,[]],
+  ['Toca cada parte de la frase: ¡las <b>tres figuras</b> caben dentro! Amar a Dios ▲, amar al prójimo ■, como a ti mismo ●.','Tap each part of the sentence: all <b>three shapes</b> fit inside! Love God ▲, love your neighbour ■, as yourself ●.',0,[]],
+  ['<b>Prójimo</b> quiere decir «el que está cerca»: <b>cualquier persona</b>, también la que no es mi amiga. Jesús lo explicó con la historia del <b>buen samaritano</b> <span class="ref">(Lc 10, 29-37)</span>.','<b>Neighbour</b> means "the one who is near": <b>anyone</b>, even someone who is not my friend. Jesus explained it with the story of the <b>Good Samaritan</b> <span class="ref">(Lk 10:29-37)</span>.',0,[]],
+  ['Los 10 mandamientos se resumen en una palabra: <b>AMOR</b>.','The 10 commandments can be summed up in one word: <b>LOVE</b>.',1,[]]],
+ nuevo:[
+  ['La noche antes de morir, Jesús cenó con sus apóstoles: fue la <b>Última Cena</b>.','The night before he died, Jesus had supper with his apostles: it was the <b>Last Supper</b>.',0,[]],
+  ['Jesús se arrodilló y les <b>lavó los pies</b>, como hace un servidor. ¡Él, que es Dios! <span class="ref">(Jn 13, 4-5)</span>','Jesus knelt down and <b>washed their feet</b>, as a servant does. And he is God! <span class="ref">(Jn 13:4-5)</span>',0,[]],
+  ['Después les dijo: «Les doy un <b>mandamiento nuevo</b>: que se amen unos a otros. Así como yo los he amado, ámense también ustedes» <span class="ref">(Jn 13, 34)</span>.','Then he told them: "I give you a <b>new commandment</b>: love one another. Just as I have loved you, you also should love one another" <span class="ref">(Jn 13:34)</span>.',0,[]],
+  ['¿Qué tiene de nuevo? La medida: no solo «como a ti mismo», sino <b>«como yo los he amado»</b>. Jesús nos amó tanto que <b>dio su vida</b> por nosotros.','What is new about it? The measure: not just "as yourself", but <b>"as I have loved you"</b>. Jesus loved us so much that he <b>gave his life</b> for us.',0,[]],
+  ['«En esto todos sabrán que son mis discípulos: <b>en el amor que se tengan</b>» <span class="ref">(Jn 13, 35)</span>.','"By this everyone will know that you are my disciples: <b>if you have love for one another</b>" <span class="ref">(Jn 13:35)</span>.',1,[]]]};
+const stN={};Object.keys(ST).forEach(k=>stN[k]=1);
+function syncPieces(k){const box=$(`[data-pc="${k}"]`);if(!box)return;const on=new Set();ST[k].slice(0,stN[k]).forEach(x=>(x[3]||[]).forEach(p=>on.add(p)));
+ $$('[data-p]',box).forEach(e=>e.classList.toggle('on',on.has(e.dataset.p)))}
+function syncAll(){Object.keys(ST).forEach(syncPieces)}
+function renderStory(k){const box=$(`[data-story="${k}"]`);if(!box)return;
+ box.innerHTML=ST[k].map((x,i)=>`<p class="stp${x[2]?' key':''}"${i<stN[k]?'':' hidden'}><i>${i+1}</i><span>${L(x[0],x[1])}</span></p>`).join('');
+ const m=$(`[data-more="${k}"]`);if(m){m.disabled=stN[k]>=ST[k].length;m.style.opacity=m.disabled?.4:1}
+ syncPieces(k)}
+function renderStories(){Object.keys(ST).forEach(renderStory)}
+
+/* ===== Preguntas orales ===== */
+const OR={
+ A:[['¿Cuántos mandamientos nos dio Dios?','How many commandments did God give us?','Diez.','Ten.'],
+  ['¿A quién le dio Dios los mandamientos, y dónde?','Who did God give the commandments to, and where?','A Moisés, en el monte Sinaí.','To Moses, on Mount Sinai.'],
+  ['¿Por qué nos da Dios los mandamientos?','Why does God give us the commandments?','Porque nos quiere: son reglas de juego para vivir bien y protegen nuestra libertad.','Because he loves us: they are rules of the game to live well and they protect our freedom.'],
+  ['¿Qué significa el triángulo amarillo?','What does the yellow triangle mean?','Mandamientos para amar a Dios: 1, 2 y 3.','Commandments to love God: 1, 2 and 3.'],
+  ['¿Qué significa el círculo azul?','What does the blue circle mean?','Mandamientos que me protegen a mí: 4, 6 y 9.','Commandments that protect me: 4, 6 and 9.'],
+  ['¿Qué significa el cuadrado verde?','What does the green square mean?','Mandamientos que protegen a los demás: 5, 7, 8 y 10.','Commandments that protect others: 5, 7, 8 and 10.'],
+  ['¿Cuál es el primer mandamiento?','What is the first commandment?','Amarás a Dios sobre todas las cosas.','You shall love God above all things.'],
+  ['¿Qué nos pide el segundo mandamiento?','What does the second commandment ask of us?','No tomar el nombre de Dios en vano: no decir tonterías sobre Dios ni maldecir.','Not to take God\'s name in vain: not to say silly things about God or curse.'],
+  ['¿Qué nos pide el tercero? ¿Qué hacemos el domingo?','What does the third one ask? What do we do on Sunday?','Santificar las fiestas: ir a Misa el domingo, el día del Señor.','Keep holy the Lord\'s Day: go to Mass on Sunday.']],
+ B:[['¿Qué dice el cuarto mandamiento?','What does the fourth commandment say?','Honrarás a tu padre y a tu madre.','Honour your father and your mother.'],
+  ['¿En qué figura está el 4? ¿Por qué?','Which shape is number 4 in? Why?','En el círculo: mi familia me cuida.','In the circle: my family looks after me.'],
+  ['¿Qué dos mandamientos cuidan mi cuerpo y mi corazón?','Which two commandments look after my body and my heart?','El 6 y el 9.','Numbers 6 and 9.'],
+  ['¿Qué dice el quinto mandamiento?','What does the fifth commandment say?','No matarás: no buscar pelea, no golpear, cuidar la vida de todos.','You shall not kill: don\'t pick fights, don\'t hit, look after everyone\'s life.'],
+  ['¿Qué número es «No robarás»?','Which number is "You shall not steal"?','El 7.','Number 7.'],
+  ['¿Qué nos pide el octavo mandamiento?','What does the eighth commandment ask of us?','No mentir ni decir falso testimonio.','Not to lie or bear false witness.'],
+  ['¿Qué nos pide el décimo mandamiento?','What does the tenth commandment ask of us?','No codiciar las cosas de los demás: alegrarnos con lo que tienen.','Not to covet other people\'s things: to be glad for what they have.'],
+  ['¿Cuántos mandamientos hay en el cuadrado? ¿Cuáles?','How many commandments are in the square? Which ones?','Cuatro: el 5, el 7, el 8 y el 10.','Four: 5, 7, 8 and 10.']],
+ C:[['¿En qué frase juntó Jesús los 10 mandamientos?','What sentence did Jesus put all 10 commandments into?','Amarás a Dios con todo tu corazón, y a tu prójimo como a ti mismo.','Love God with all your heart, and your neighbour as yourself.'],
+  ['«Amarás al Señor, tu Dios…»: ¿qué figura es?','"You shall love the Lord your God…": which shape is it?','El triángulo.','The triangle.'],
+  ['«…a tu prójimo…»: ¿qué figura es?','"…your neighbour…": which shape is it?','El cuadrado.','The square.'],
+  ['«…como a ti mismo»: ¿qué figura es?','"…as yourself": which shape is it?','El círculo.','The circle.'],
+  ['¿Quién es mi prójimo?','Who is my neighbour?','Cualquier persona, también la que no es mi amiga (el buen samaritano).','Anyone, even someone who isn\'t my friend (the Good Samaritan).'],
+  ['¿Cuál es el mandamiento nuevo de Jesús?','What is Jesus\' new commandment?','«Que se amen unos a otros como yo los he amado.»','"Love one another as I have loved you."'],
+  ['¿Cuándo nos dio Jesús el mandamiento nuevo?','When did Jesus give us the new commandment?','En la Última Cena, después de lavar los pies a sus apóstoles.','At the Last Supper, after washing his apostles\' feet.']]};
+const OS2={};Object.keys(OR).forEach(k=>OS2[k]={i:0,show:false,res:[]});
+function renderOral(k){const box=$(`[data-oral="${k}"]`);if(!box)return;const o=OS2[k],Q=OR[k];
+ const bar=`<div class="qbar">${Q.map((q,i)=>`<i class="${o.res[i]===1?'ok':o.res[i]===0?'no':''}${i===o.i?' now':''}"></i>`).join('')}</div>`;
+ if(o.i>=Q.length){const ok=o.res.filter(x=>x===1).length;box.innerHTML=`<div class="qcard"><p class="txt">${L(`¡Ronda terminada! ${ok} de ${Q.length} aciertos.`,`Round finished! ${ok} out of ${Q.length} right.`)}</p><div class="row"><button class="btn" data-oagain="${k}">${L('Repetir la ronda','Play the round again')}</button></div></div>${bar}`;return}
+ const q=Q[o.i];
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${o.i+1} / ${Q.length} · ${esc(nm(T))}</span><p class="txt">${esc(L(q[0],q[1]))}</p>${o.show?`<p class="ans">${esc(L(q[2],q[3]))}</p>`:''}</div><div class="row">${o.show?`<button class="btn yes" data-ok="${k}" data-v="1">${L('✓ Acertó · +1','✓ Right · +1')}</button><button class="btn no" data-ok="${k}" data-v="0">${L('✗ No acertó','✗ Not this time')}</button>`:`<button class="btn" data-show="${k}">${L('Ver respuesta','See answer')}</button>`}</div>${bar}`}
+function renderOrals(){Object.keys(OR).forEach(renderOral)}
+
+/* ===== ¿Te acuerdas? ===== */
+const openT=new Set();let tJudge=null;
+function renderTiles(){$('#tiles').innerHTML=M.map((x,i)=>`<button class="tile${openT.has(i)?' open':''}" data-fam="${x.f}" data-t="${i}" aria-label="${i+1}"><span class="n">${i+1}</span>${SHP[x.f]}<span class="w">${L(x.w[0],x.w[1])}</span><span class="m">${L(x.m[0],x.m[1])}</span></button>`).join('');renderTfb()}
+function renderTfb(){const b=$('#tfb');
+ if(tJudge===null){b.innerHTML=`<p class="fb">${L(`Le toca a <b>${esc(nm(T))}</b>: elige un número, di el mandamiento y su figura.`,`It's <b>${esc(nm(T))}</b>'s turn: choose a number, say the commandment and its shape.`)}</p>`;return}
+ b.innerHTML=`<div class="row"><p class="fb" style="flex:1">${L(`¿<b>${esc(nm(T))}</b> dijo bien el ${tJudge+1} y su figura?`,`Did <b>${esc(nm(T))}</b> get number ${tJudge+1} and its shape right?`)}</p><button class="btn yes sm" data-tj="1">${L('✓ Acertó · +1','✓ Right · +1')}</button><button class="btn no sm" data-tj="0">${L('✗ No acertó','✗ Not this time')}</button></div>`}
+
+/* ===== ¿Qué figura es? ===== */
+let FQ=[],fi=0,fres=[],fdone=false,got={t:[],c:[],s:[]};
+function fStart(){FQ=shuffle([...M.keys()]);fi=0;fres=[];fdone=false;got={t:[],c:[],s:[]};renderFig()}
+function renderBins(){$('#bins').innerHTML=['t','c','s'].map(f=>`<div class="bin" data-fam="${f}">${SHP[f]}<div><b>${L(SN[f][0],SN[f][1])}</b><div class="got">${got[f].slice().sort((a,b)=>a-b).map(n=>`<i>${n+1}</i>`).join('')}</div></div></div>`).join('')}
+function renderFbar(){$('#fbar').innerHTML=FQ.map((q,i)=>`<i class="${fres[i]===1?'ok':fres[i]===0?'no':''}${i===fi?' now':''}"></i>`).join('')}
+function renderFig(){const box=$('#fgame');renderTurns();renderBins();renderFbar();
+ if(fi>=FQ.length){const ok=fres.filter(x=>x===1).length;box.innerHTML=`<div class="qcard"><p class="txt">${L(`¡Los 10 mandamientos están en su figura! ${ok} de 10 aciertos.`,`All 10 commandments are in their shape! ${ok} out of 10 right.`)}</p><div class="row"><button class="btn" id="fAgain">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const x=M[FQ[fi]];fdone=false;
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Mandamiento','Commandment')} ${FQ[fi]+1} · ${fi+1} / 10 · ${esc(nm(T))}</span><p class="txt">${esc(L(x.w[0],x.w[1]))}</p></div><div class="pick">${['t','c','s'].map(f=>`<button class="pk" data-fam="${f}" data-p="${f}">${SHP[f]}<span>${L(SN[f][0],SN[f][1])}</span></button>`).join('')}</div><div id="ffb"></div>`}
+function pickFig(b){if(fdone)return;fdone=true;const n=FQ[fi],x=M[n],f=b.dataset.p;$$('.pk').forEach(p=>p.disabled=true);got[x.f].push(n);
+ if(f===x.f){b.classList.add('ok');fres[fi]=1;addPts(T,1);$('#ffb').innerHTML=`<p class="fb ok">${L('¡Correcto! +1 punto para ','Correct! +1 point for ')}${esc(nm(T))}. ${L(`El ${n+1} ${SW[f][0]}.`,`Number ${n+1} ${SW[f][1]}.`)}</p>`}
+ else{b.classList.add('bad');$(`.pk[data-p="${x.f}"]`).classList.add('ok');fres[fi]=0;$('#ffb').innerHTML=`<p class="fb">${L('¡Casi! Era el ','Nearly! It was the ')}<b>${L(SN[x.f][0].toLowerCase(),SN[x.f][1].toLowerCase())}</b>: ${L(`el ${n+1} ${SW[x.f][0]}.`,`number ${n+1} ${SW[x.f][1]}.`)}</p>`}
+ renderBins();renderFbar();
+ $('#ffb').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px"><button class="btn" id="fNext">${fi<9?L('Siguiente →','Next →'):L('Ver resultado →','See result →')}</button></div>`)}
+
+/* ===== Gran concurso (la opción 0 es la correcta) ===== */
+const QZ=[
+ [['¿Cuántos mandamientos nos dio Dios?','How many commandments did God give us?'],[['Diez','Ten'],['Siete','Seven'],['Doce','Twelve']]],
+ [['¿A quién le dio Dios los mandamientos en el monte Sinaí?','Who did God give the commandments to on Mount Sinai?'],[['A Moisés','Moses'],['A Noé','Noah'],['Al rey David','King David']]],
+ [['¿Por qué nos da Dios los mandamientos?','Why does God give us the commandments?'],[['Porque nos quiere y quiere que vivamos bien','Because he loves us and wants us to live well'],['Para castigarnos','To punish us'],['Para que no podamos jugar','So that we can\'t play']]],
+ [['¿Qué significa el triángulo amarillo?','What does the yellow triangle mean?'],[['Mandamientos para amar a Dios','Commandments to love God'],['Mandamientos que protegen a los demás','Commandments that protect others'],['Mandamientos que me protegen a mí','Commandments that protect me']]],
+ [['¿Qué mandamientos están en el círculo azul?','Which commandments are in the blue circle?'],[['El 4, el 6 y el 9','4, 6 and 9'],['El 1, el 2 y el 3','1, 2 and 3'],['El 5, el 7, el 8 y el 10','5, 7, 8 and 10']]],
+ [['«No robarás» está en…','"You shall not steal" is in…'],[['El cuadrado verde','The green square'],['El triángulo amarillo','The yellow triangle'],['El círculo azul','The blue circle']]],
+ [['¿Qué nos pide el tercer mandamiento?','What does the third commandment ask of us?'],[['Santificar las fiestas: ir a Misa el domingo','Keep holy the Lord\'s Day: go to Mass on Sunday'],['No robar','Not to steal'],['No decir mentiras','Not to tell lies']]],
+ [['¿Qué mandamiento nos pide no decir mentiras?','Which commandment asks us not to tell lies?'],[['El octavo','The eighth'],['El primero','The first'],['El cuarto','The fourth']]],
+ [['«No tomarás el nombre de Dios en vano» quiere decir…','"You shall not take the name of God in vain" means…'],[['No decir tonterías sobre Dios ni maldecir','Not saying silly things about God or cursing'],['No decir nunca la palabra «Dios»','Never saying the word "God"'],['No hablar en la iglesia','Not talking in church']]],
+ [['¿En qué frase juntó Jesús los 10 mandamientos?','What sentence did Jesus put all 10 commandments into?'],[['Ama a Dios y a tu prójimo como a ti mismo','Love God, and your neighbour as yourself'],['Ve a Misa todos los días','Go to Mass every day'],['Obedece siempre al emperador','Always obey the emperor']]],
+ [['En la frase de Jesús, «a tu prójimo» es el…','In Jesus\' sentence, "your neighbour" is the…'],[['Cuadrado','Square'],['Círculo','Circle'],['Triángulo','Triangle']]],
+ [['¿Cuál es el mandamiento nuevo de Jesús?','What is Jesus\' new commandment?'],[['«Que se amen unos a otros como yo los he amado»','"Love one another as I have loved you"'],['«Amen solo a sus amigos»','"Love only your friends"'],['«No hablen con nadie»','"Don\'t talk to anyone"']]]];
+let QO=[],qi=0,qph='ask',qres=[];
+function qStart(){QO=QZ.map(()=>shuffle([0,1,2]));qi=0;qph='ask';qres=[];renderQuiz()}
+function renderQbar(){$('#qbar').innerHTML=QZ.map((q,i)=>`<i class="${qres[i]===1?'ok':qres[i]===2?'half':''}${i===qi?' now':''}"></i>`).join('')}
+function renderQuiz(){renderTurns();renderRankSide();renderQbar();
+ const box=$('#quiz');
+ if(qi>=QZ.length){const r=ranking(),top=r[0].p,w=r.filter(x=>x.p===top).map(x=>nm(x.i));
+  box.innerHTML=`<div class="qcard" data-fam="v"><p class="win">${top>0?(w.length>1?L('¡Empate! Ganan ','It\'s a tie! The winners are ')+esc(w.join(L(' y ',' and '))):L('¡Gana ','The winner is ')+esc(w[0])+'!'):L('¡Terminamos!','We\'re done!')}</p><p class="hint">${L('Verde = a la primera · Amarillo = de rebote','Green = first try · Yellow = rebound')}</p><div class="row"><button class="btn" id="qAgain">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const q=QZ[qi];
+ if(qph==='ask')box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${qi+1} / ${QZ.length} · ${esc(nm(T))}</span><p class="txt">${esc(L(q[0][0],q[0][1]))}</p></div><div class="opts">${QO[qi].map(o=>`<button class="op" data-op="${o}">${esc(L(q[1][o][0],q[1][o][1]))}</button>`).join('')}</div><div id="qfb"></div>`}
+function pickQ(b){if(qph!=='ask')return;const o=+b.dataset.op;$$('.op').forEach(x=>x.disabled=true);
+ if(o===0){b.classList.add('ok');qres[qi]=1;addPts(T,1);qph='done';$('#qfb').innerHTML=`<p class="fb ok">${L('¡Correcto! +1 punto para ','Correct! +1 point for ')}${esc(nm(T))}.</p>${nextBtn()}`}
+ else{b.classList.add('bad');qph='steal';
+  $('#qfb').innerHTML=`<p class="fb">${L('¡Casi! ¿Alguien más lo sabe? Toca su nombre:','Nearly! Does anyone else know? Tap their name:')}</p><div class="chips" style="margin-top:8px">${P.map((p,i)=>i===T?'':`<button class="chip" data-st="${i}">${esc(nm(i))}</button>`).join('')}<button class="chip none" data-st="-1">${L('Nadie','Nobody')}</button></div>`}
+ renderQbar()}
+function steal(i){if(qph!=='steal')return;qph='done';$('.op[data-op="0"]').classList.add('ok');
+ if(i>=0){qres[qi]=2;addPts(i,1)}
+ $('#qfb').innerHTML=`<p class="fb ok">${i>=0?L('¡Punto de rebote para ','Rebound point for ')+esc(nm(i))+'!':L('La respuesta correcta está en verde.','The right answer is in green.')}</p>${nextBtn()}`;renderQbar()}
+const nextBtn=()=>`<div class="row" style="margin-top:10px"><button class="btn" id="qNext">${qi<QZ.length-1?L('Siguiente →','Next →'):L('Ver quién gana →','See who wins →')}</button></div>`;
+
+/* ===== Navegación ===== */
+const slides=$$('.slide'),stage=$('#stage');let cur=0,notesOn=false;
+$('#bars').innerHTML=slides.map((s,i)=>`<button class="bar" data-fam="${s.dataset.fam}" data-go="${i}" aria-label="${i+1}"></button>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));stage.dataset.fam=slides[cur].dataset.fam;
+ $$('.bar').forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('past',k<cur)});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
+ $('#where').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset[lang==='en'?'tEn':'tEs']}`;renderNote();
+ renderTurns();renderOrals();if(tJudge===null)renderTfb();try{history.replaceState(null,'','#s'+cur)}catch(e){}}
+function renderNote(){const n=$('#notes');n.hidden=!notesOn;$('#noteBtn').classList.toggle('on',notesOn);
+ if(notesOn){n.innerHTML=`<h3>${L('Notas para la catequista','Notes for the catechist')}</h3><p></p>`;n.querySelector('p').textContent=slides[cur].dataset[lang==='en'?'noteEn':'noteEs']}}
+function renderAll(){renderPlayers();renderTurns();renderIdeas();buildBig();renderStories();renderOrals();renderTiles();
+ if(fi<FQ.length&&fdone){/* mantener el resultado mostrado */renderBins();renderFbar()}else renderFig();
+ if(qph==='ask'||qi>=QZ.length)renderQuiz();else{renderRankSide();renderQbar()}renderScore()}
+function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;store.set('lang',l);$$('[data-setlang]').forEach(b=>b.classList.toggle('on',b.dataset.setlang===l));renderAll();go(cur)}
+
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const sl=t.closest('[data-setlang]');if(sl){setLang(sl.dataset.setlang);return}
+ const fg=t.closest('.fg');if(fg){fg.classList.toggle('on');return}
+ const id=t.closest('[data-idea]');if(id){const i=+id.dataset.idea;ideaOn.has(i)?ideaOn.delete(i):ideaOn.add(i);renderIdeas();return}
+ const tb=t.closest('[data-tab]');if(tb){const s=tb.closest('.slide');$$('[data-tab]',s).forEach(x=>{x.classList.toggle('on',x===tb);$('#p-'+x.dataset.tab).hidden=x!==tb});renderTurns();if(tJudge===null)renderTfb();return}
+ const mo=t.closest('[data-more]');if(mo){const k=mo.dataset.more;stN[k]=Math.min(ST[k].length,stN[k]+1);renderStory(k);return}
+ const al=t.closest('[data-all]');if(al){const k=al.dataset.all;stN[k]=ST[k].length;renderStory(k);return}
+ const rs=t.closest('[data-rst]');if(rs){const k=rs.dataset.rst;stN[k]=1;renderStory(k);return}
+ const sh=t.closest('[data-show]');if(sh){OS2[sh.dataset.show].show=true;renderOral(sh.dataset.show);return}
+ const okb=t.closest('[data-ok]');if(okb){const k=okb.dataset.ok,o=OS2[k],v=+okb.dataset.v;o.res[o.i]=v;if(v)addPts(T,1);o.i++;o.show=false;nextTurn();renderOrals();return}
+ const oa=t.closest('[data-oagain]');if(oa){OS2[oa.dataset.oagain]={i:0,show:false,res:[]};renderOral(oa.dataset.oagain);return}
+ const ti=t.closest('.tile');if(ti){const i=+ti.dataset.t;if(openT.has(i)){openT.delete(i);ti.classList.remove('open');if(tJudge===i){tJudge=null;renderTfb()}}else{openT.add(i);ti.classList.add('open');tJudge=i;renderTfb()}return}
+ const tj=t.closest('[data-tj]');if(tj){if(+tj.dataset.tj)addPts(T,1);tJudge=null;nextTurn();renderTfb();return}
+ const pk=t.closest('.pk');if(pk){pickFig(pk);return}
+ if(t.closest('#fNext')){fi++;nextTurn();renderFig();return}
+ if(t.closest('#fAgain')){fStart();return}
+ const vp=t.closest('.vp');if(vp){const v=vp.dataset.v;const on=!vp.classList.contains('open');$$(`.vp[data-v="${v}"]`).forEach(x=>x.classList.toggle('open',on));$(`.grp[data-g="${v}"]`).classList.toggle('on',on);return}
+ const op=t.closest('.op');if(op){pickQ(op);return}
+ const st=t.closest('[data-st]');if(st){steal(+st.dataset.st);return}
+ if(t.closest('#qNext')){qi++;qph='ask';nextTurn();renderQuiz();return}
+ if(t.closest('#qAgain')){qStart();return}
+ const an=t.closest('[data-ans]');if(an){const a=$('#'+an.dataset.ans);a.hidden=!a.hidden;return}
+ const sp=t.closest('[data-sp]');if(sp){addPts(+sp.dataset.sp,+sp.dataset.d);return}
+ if(t.closest('#zero')){P.forEach(p=>p.p=0);saveP();renderScore();renderRankSide();return}
+ if(t.closest('#scClose')){scoreOn=false;renderScore();return}
+});
+$('#pgrid').addEventListener('input',e=>{const i=+e.target.dataset.pi;if(P[i]){P[i].n=e.target.value;saveP();renderTurns();renderRankSide();if(scoreOn)renderScore()}});
+$('#pgrid').addEventListener('change',()=>{renderOrals();renderTfb();if(!fdone)renderFig();if(qph==='ask')renderQuiz()});
+$('#pM').addEventListener('click',()=>{if(P.length>1){P.pop();saveP();T%=P.length;renderPlayers();renderTurns();renderRankSide();renderScore()}});
+$('#pP').addEventListener('click',()=>{if(P.length<20){P.push({n:'',p:0});saveP();renderPlayers();renderTurns();renderRankSide();renderScore()}});
+$('#closeTiles').addEventListener('click',()=>{openT.clear();tJudge=null;renderTiles()});
+$('#fReset').addEventListener('click',fStart);
+$('#qReset').addEventListener('click',qStart);
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#noteBtn').addEventListener('click',()=>{notesOn=!notesOn;if(notesOn){scoreOn=false;renderScore()}renderNote()});
+$('#scoreBtn').addEventListener('click',()=>{scoreOn=!scoreOn;if(scoreOn){notesOn=false;renderNote()}renderScore()});
+$('#langBtn').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vp')){e.preventDefault();e.target.click();return}
+ if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.target.closest('input')?null:e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+for(const tm of $$('.timer')){let left=+tm.dataset.sec,tid=null;const tt=$('.tt',tm);
+ const show=()=>{tt.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+ tm.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const v=b.dataset.tm;
+  if(v==='go'){if(tid){clearInterval(tid);tid=null;tm.classList.remove('run')}else{tm.classList.remove('done');tid=setInterval(()=>{left--;show();if(left<=0){clearInterval(tid);tid=null;tm.classList.remove('run');tm.classList.add('done');left=0;show()}},1000);tm.classList.add('run')}}
+  else{left=Math.max(60,left+ +v);show()}});show()}
+stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}});
+fStart();qStart();
+const h=parseInt((location.hash||'').replace('#s',''),10);cur=isNaN(h)?0:h;
+setLang(lang);
+}
+</script>
+</body>
+</html>

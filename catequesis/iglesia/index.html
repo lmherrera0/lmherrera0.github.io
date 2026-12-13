@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Iglesia: la gran familia de Jesús</title>
+<meta name="claude:search" content="Clase bilingüe de catequesis (español e inglés) sobre la Iglesia para niños de 8 a 10 años, para proyectar desde un iPad. Qué es la Iglesia (iglesia e Iglesia), san Pedro, el tren de la Iglesia, las cuatro notas del Credo, el Papa León XIV, católicos y anglicanos, los objetos de una iglesia, por qué vamos a misa y el crucigrama DISCÍPULOS, con preguntas por turnos, puntos y un gran concurso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Mismo sistema que «Navidad», «Adviento» y «Repaso: los 10 mandamientos».
+   azul = ¿qué es la Iglesia? · verde = el tren y el Papa · melocotón = católicos y anglicanos · amarillo = dentro de la iglesia y discípulos · violeta = preguntas y juegos */
+:root{
+  --bg:#EDF1EC; --surface:#FCFCF8; --ink:#22323B; --soft:#56656D; --line:#D4DCD2;
+  --ama:#F4E1A1; --ama-d:#7A5C0C; --azu:#CBDEEB; --azu-d:#2F5F80; --ver:#CDE2C3; --ver-d:#33693D;
+  --vio:#DCD5EC; --vio-d:#5B3F8C; --peach:#F4D4C3; --peach-d:#9A4A2E; --gold:#F2C94C;
+  --accent:#2F5F80; --accent-ink:#FFFFFF; --good:#2D7A4C; --shadow:rgba(34,50,59,.10);
+  --f-disp:'Baloo 2','Trebuchet MS',Verdana,sans-serif; --f-body:'Nunito',Verdana,'Segoe UI',sans-serif; --f-hand:'Caveat','Comic Sans MS',cursive;
+  --t-h2:clamp(1.9rem,4vw,3.3rem); --t-h3:clamp(1.2rem,2vw,1.7rem);
+  --t-body:clamp(1.05rem,1.55vw,1.38rem); --t-small:clamp(.92rem,1.12vw,1.06rem); --t-hand:clamp(1.5rem,2.6vw,2.2rem); --r:24px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#9CC3DE; --accent-ink:#10202A; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#9CC3DE; --accent-ink:#10202A; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+html[data-lang="es"] .en,html[data-lang="en"] .es{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(18px,3.4vw,52px) clamp(16px,5vw,84px) clamp(22px,3vw,40px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.stage::before{content:"";position:absolute;width:min(46vw,620px);aspect-ratio:1;right:-12vw;top:-16vw;border-radius:58% 42% 52% 48%/46% 54% 46% 54%;background:var(--tint,var(--ama));opacity:.55;pointer-events:none;transition:background .6s}
+.stage::after{content:"";position:absolute;width:min(30vw,380px);aspect-ratio:1.2;left:-10vw;bottom:-14vw;border-radius:42% 58% 46% 54%/56% 44% 56% 44%;background:var(--tint,var(--ama));opacity:.35;pointer-events:none;transition:background .6s}
+[data-fam="n"]{--tint:var(--ama);--famd:var(--ama-d)}
+[data-fam="m"]{--tint:var(--azu);--famd:var(--azu-d)}
+[data-fam="j"]{--tint:var(--ver);--famd:var(--ver-d)}
+[data-fam="g"]{--tint:var(--vio);--famd:var(--vio-d)}
+[data-fam="a"]{--tint:var(--peach);--famd:var(--peach-d)}
+.inner{position:relative;z-index:1;width:100%;max-width:1360px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(12px,2vw,24px);flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--surface);box-shadow:0 2px 8px var(--shadow)}
+.pill.fam{background:var(--tint);color:var(--famd);box-shadow:none}
+.pill.time{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+.h2{font-size:var(--t-h2)}
+.lead{color:var(--soft);max-width:62ch}
+.hint{font-size:var(--t-small);color:var(--soft);font-weight:700}
+.card{background:var(--surface);border-radius:var(--r);padding:clamp(16px,2.2vw,26px);box-shadow:0 6px 22px var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:var(--t-h3);color:var(--famd)}
+.quote{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15;color:var(--famd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.6em 1.25em;font-weight:800;background:var(--accent);color:var(--accent-ink);min-height:50px}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px var(--shadow)}
+.btn.sm{min-height:44px;padding:.3em 1em;font-size:var(--t-small)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.split.sw{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media (max-width:820px){.split,.split.sw{grid-template-columns:minmax(0,1fr)}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tarjetas que se abren */
+.flip{border:0;border-radius:var(--r);padding:clamp(14px,2vw,22px);min-height:clamp(130px,15vw,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--surface);box-shadow:0 6px 22px var(--shadow);transition:background .3s,transform .2s}
+.flip:active{transform:scale(.97)}
+.flip .k{font-family:var(--f-disp);font-weight:800;font-size:var(--t-small);color:var(--soft)}
+.flip h3{font-size:var(--t-h3);color:var(--famd)}
+.flip .big{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1;color:var(--famd)}
+.flip .b{display:none;font-weight:700;font-size:var(--t-small);line-height:1.3}
+.flip.open{background:var(--tint)}.flip.open .b{display:block}.flip.open .k{display:none}
+/* turno */
+.turnb{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.3em 1em;font-weight:800;font-size:var(--t-small);background:var(--accent);color:var(--accent-ink)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mode{border:0;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px;background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.mode.on{background:var(--accent);color:var(--accent-ink)}
+.idea{border:0;border-radius:999px;padding:.45em 1em;font-weight:800;background:var(--surface);box-shadow:0 3px 12px var(--shadow);min-height:44px}
+.idea.on{background:var(--tint);color:var(--famd)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+
+<div class="app">
+<main class="stage" id="stage">
+
+<!-- 0 PORTADA -->
+<style>
+.hero{font-size:clamp(2.4rem,5.4vw,5rem);max-width:14ch}
+.hero em{font-style:normal;color:var(--accent);display:block}
+.seg{display:inline-flex;background:var(--surface);box-shadow:0 3px 12px var(--shadow);border-radius:999px;padding:3px;gap:2px}
+.segb{border:0;background:transparent;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px}
+.segb.on{background:var(--accent);color:var(--accent-ink)}
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stone{border:0;border-radius:52% 48% 46% 54%/56% 46% 54% 44%;aspect-ratio:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;box-shadow:0 6px 18px var(--shadow);text-align:center;transition:transform .25s;background:var(--tint);color:var(--famd)}
+.stone:hover{transform:translateY(-4px) rotate(-2deg)}
+.stone b{font-family:var(--f-disp);font-size:clamp(.85rem,1.3vw,1.12rem);line-height:1.05}
+.stone small{font-weight:800;font-size:clamp(.72rem,.95vw,.88rem);opacity:.8}
+.players{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:10px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid input{width:100%;border:2px solid var(--line);border-radius:14px;padding:.45em .7em;font-size:16px;font-weight:700;background:var(--bg);min-height:46px}
+.cnt{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
+.cnt button{border:0;border-radius:999px;background:var(--surface);min-width:46px;min-height:42px;font-weight:800;font-size:1.2rem}
+.cnt b{font-family:var(--f-disp);font-size:1.3rem;min-width:2ch;text-align:center}
+.herosvg{width:clamp(130px,17vw,220px);height:auto;filter:drop-shadow(0 10px 18px var(--shadow))}
+</style>
+<section class="slide" data-fam="m" data-t-es="Inicio" data-t-en="Start" data-note-es="Clase sobre la Iglesia (libro, Tema 8, pp. 74-77, y las pp. 90-91 de los objetos de la iglesia). Antes de empezar: escribe los nombres de los niños aquí abajo (cambia el número con − y +). Hay cinco bloques: A ¿qué es la Iglesia? y san Pedro; B el tren de la Iglesia y el Papa; C católicos y anglicanos; D dentro de la iglesia y por qué vamos; E ser discípulo. En cada bloque primero hay pantallas de «Contenido», donde tú explicas, y luego una de «Preguntas» con puntos para quien tiene el turno. Al final, el Gran concurso y el compromiso de la semana. Dura unos 75 minutos: si tienes solo 1 hora, en las pantallas de Preguntas usa solo la primera pestaña. El botón «Puntos» de la barra de abajo te deja sumar o quitar puntos a mano." data-note-en="Lesson about the Church (book, Topic 8, pp. 74-77, and pp. 90-91 for the objects in a church). Before you start: type the children's names below (change the number with − and +). There are five blocks: A what is the Church? and Saint Peter; B the Church train and the Pope; C Catholics and Anglicans; D inside a church and why we go; E being a disciple. Each block first has 'Lesson' screens where you explain, then a 'Questions' screen with points for whoever has the turn. At the end, the Big quiz and the commitment for the week. It takes about 75 minutes: if you only have 1 hour, use just the first tab on the Questions screens. The 'Points' button in the bottom bar lets you add or remove points by hand.">
+ <div class="inner" style="justify-content:center">
+  <div class="row" style="justify-content:space-between">
+   <span class="pill"><span class="es">Catequesis · Tema 8</span><span class="en">Catechesis · Topic 8</span></span>
+   <div class="seg" role="group" aria-label="Idioma / Language"><button class="segb" data-setlang="es">Español</button><button class="segb" data-setlang="en">English</button></div>
+  </div>
+  <div class="split">
+   <h1 class="hero"><span class="es">La Iglesia <em>la gran familia de Jesús</em></span><span class="en">The Church <em>Jesus' big family</em></span></h1>
+   <div style="display:flex;justify-content:center"><svg class="herosvg" viewBox="0 0 200 200" aria-hidden="true"><g stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 10v30M88 22h24" fill="none"/><path d="M60 90 L100 44 L140 90 Z" fill="var(--azu)"/><rect x="66" y="90" width="68" height="90" fill="var(--surface)"/><path d="M88 180v-34a12 12 0 0124 0v34" fill="var(--ama)"/><circle cx="100" cy="114" r="11" fill="var(--gold)"/><circle cx="34" cy="150" r="9" fill="var(--surface)"/><path d="M24 188l4-28h12l4 28z" fill="var(--peach)"/><circle cx="166" cy="150" r="9" fill="var(--surface)"/><path d="M156 188l4-28h12l4 28z" fill="var(--ver)"/></g></svg></div>
+  </div>
+  <div class="players">
+   <div class="row" style="justify-content:space-between"><b class="es">¿Quiénes juegan hoy?</b><b class="en">Who is playing today?</b>
+    <span class="cnt"><button id="pM" aria-label="−">−</button><b id="pN">8</b><button id="pP" aria-label="+">+</button></span></div>
+   <div class="pgrid" id="pgrid"></div>
+  </div>
+  <div class="stones">
+   <button class="stone" data-fam="m" data-go="1"><b><span class="es">¿Qué vamos a descubrir?</span><span class="en">What will we discover?</span></b><small><span class="es">Inicio</span><span class="en">Start</span> · 3 min</small></button>
+   <button class="stone" data-fam="m" data-go="2"><b><span class="es">iglesia o Iglesia</span><span class="en">church or Church</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="m" data-go="3"><b><span class="es">Pedro, la piedra</span><span class="en">Peter, the rock</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="g" data-go="4"><b><span class="es">Preguntas A</span><span class="en">Questions A</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 4 min</small></button>
+   <button class="stone" data-fam="j" data-go="5"><b><span class="es">El tren de la Iglesia</span><span class="en">The Church train</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="j" data-go="6"><b><span class="es">El Papa</span><span class="en">The Pope</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="g" data-go="7"><b><span class="es">Preguntas B</span><span class="en">Questions B</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 4 min</small></button>
+   <button class="stone" data-fam="a" data-go="8"><b><span class="es">Católicos y anglicanos</span><span class="en">Catholics and Anglicans</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="g" data-go="9"><b><span class="es">Preguntas C</span><span class="en">Questions C</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 3 min</small></button>
+   <button class="stone" data-fam="n" data-go="10"><b><span class="es">Dentro de una iglesia</span><span class="en">Inside a church</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="n" data-go="11"><b><span class="es">¿Por qué vamos?</span><span class="en">Why do we go?</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="g" data-go="12"><b><span class="es">Preguntas D</span><span class="en">Questions D</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 6 min</small></button>
+   <button class="stone" data-fam="n" data-go="13"><b><span class="es">Discípulos de hoy</span><span class="en">Disciples today</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="g" data-go="14"><b><span class="es">Preguntas E</span><span class="en">Questions E</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 5 min</small></button>
+   <button class="stone" data-fam="g" data-go="15"><b><span class="es">Gran concurso</span><span class="en">Big quiz</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 10 min</small></button>
+   <button class="stone" data-fam="n" data-go="16"><b><span class="es">Mi compromiso</span><span class="en">My commitment</span></b><small><span class="es">Final</span><span class="en">End</span> · 5 min</small></button>
+  </div>
+ </div>
+</section>
+
+<!-- 1 GANCHO -->
+<style>
+.qlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.qbtn{text-align:left;border:0;border-radius:var(--r);padding:16px 18px;font-weight:800;display:flex;gap:12px;align-items:center;min-height:76px;box-shadow:0 4px 16px var(--shadow);background:var(--tint);color:var(--ink)}
+.qnum{font-family:var(--f-disp);font-size:1.6em;font-weight:800;line-height:1;color:var(--famd)}
+.bigq{font-family:var(--f-hand);font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;background:var(--surface);border:2px solid var(--ink);border-radius:28px 28px 28px 8px;padding:clamp(16px,2.4vw,28px);box-shadow:0 8px 26px var(--shadow)}
+</style>
+<section class="slide" data-fam="m" data-t-es="¿Qué vamos a descubrir?" data-t-en="What will we discover?" data-note-es="Para abrir. Pregunta: ¿quién fue a una iglesia esta semana? ¿Cómo se llama tu parroquia aquí en Londres? Luego lee la pregunta grande y deja que discutan sin dar la respuesta (se descubre en el bloque A). Lee las 5 preguntas en voz alta: al final de la clase las van a contestar ellos solos. Puedes tocar una pregunta para saltar a su bloque." data-note-en="Opening. Ask: who went into a church this week? What is your parish called here in London? Then read the big question and let them discuss it without giving the answer (they find out in block A). Read the 5 questions aloud: by the end of the lesson they will answer them on their own. You can tap a question to jump to its block.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Para empezar</span><span class="en">To start</span></span><span class="pill time">3 min</span></div>
+  <p class="bigq"><span class="es">«Si la iglesia de tu barrio estuviera vacía, sin nadie dentro… ¿seguiría habiendo Iglesia?»</span><span class="en">"If the church in your neighbourhood were empty, with nobody inside… would there still be a Church?"</span></p>
+  <p class="lead"><span class="es">Hoy vamos a descubrir cinco preguntas. Al terminar, ¡tú vas a saber contestarlas todas!</span><span class="en">Today we are going to discover five questions. By the end, you'll be able to answer them all!</span></p>
+  <div class="qlist">
+   <button class="qbtn" data-fam="m" data-go="2"><span class="qnum">1</span><span><span class="es">¿Qué es la Iglesia?</span><span class="en">What is the Church?</span></span></button>
+   <button class="qbtn" data-fam="j" data-go="5"><span class="qnum">2</span><span><span class="es">¿Para qué existe?</span><span class="en">What is it for?</span></span></button>
+   <button class="qbtn" data-fam="j" data-go="6"><span class="qnum">3</span><span><span class="es">¿Quién es el Papa?</span><span class="en">Who is the Pope?</span></span></button>
+   <button class="qbtn" data-fam="a" data-go="8"><span class="qnum">4</span><span><span class="es">¿Católicos y anglicanos son iguales?</span><span class="en">Are Catholics and Anglicans the same?</span></span></button>
+   <button class="qbtn" data-fam="n" data-go="11"><span class="qnum">5</span><span><span class="es">¿Por qué vamos y qué hago yo?</span><span class="en">Why do we go, and what do I do?</span></span></button>
+  </div>
+ </div>
+</section>
+
+<!-- CONTENIDO Y PREGUNTAS: estilos compartidos -->
+<style>
+.kind{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--ink);color:var(--surface)}
+.kind.q{background:var(--vio-d);color:#fff}
+.story{display:flex;flex-direction:column;gap:10px}
+.stp{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border-radius:20px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:clamp(1.1rem,1.75vw,1.45rem);font-weight:600;line-height:1.35;animation:pop .35s both}
+.stp i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--famd);font-size:.9em}
+.stp b{color:var(--famd)}
+.stp.key{background:var(--tint)}
+.stp.key i{background:var(--surface)}
+.stp[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ref{font-size:.7em;font-weight:800;color:var(--soft);white-space:nowrap}
+.fact{background:var(--surface);border-radius:18px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:var(--t-small);font-weight:700}
+.fact b{color:var(--famd)}
+.side{display:flex;flex-direction:column;gap:12px}
+/* preguntas orales */
+.oral{display:flex;flex-direction:column;gap:14px}
+.qcard{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:8px}
+.qcard .num{font-family:var(--f-disp);font-weight:800;color:var(--soft);font-size:var(--t-small)}
+.qcard .txt{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15}
+.qcard .ans{font-weight:800;font-size:clamp(1.15rem,2vw,1.6rem);background:var(--ver);border-radius:16px;padding:10px 16px;animation:pop .35s both}
+.fb{font-weight:700;font-size:var(--t-small);border-radius:14px;padding:10px 14px;background:var(--surface)}
+.fb.ok{background:var(--ver)}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--good)}.qbar i.no{background:var(--peach-d);opacity:.6}.qbar i.half{background:var(--ama-d)}.qbar i.now{outline:2px solid var(--accent);outline-offset:1px}
+.btn.yes{background:var(--good);color:#fff}.btn.no{background:var(--peach);color:var(--peach-d)}
+.info{border-radius:var(--r);padding:clamp(14px,2vw,22px);background:var(--surface);box-shadow:0 4px 16px var(--shadow);display:flex;flex-direction:column;gap:4px;min-height:96px}
+.info b{font-family:var(--f-disp);font-size:var(--t-h3);color:var(--famd)}
+.score{font-family:var(--f-disp);font-weight:700;font-size:var(--t-h3);font-variant-numeric:tabular-nums}
+</style>
+
+<!-- 2 CONTENIDO A · iglesia o Iglesia -->
+<section class="slide" data-fam="m" data-t-es="Contenido · iglesia o Iglesia" data-t-en="Lesson · church or Church" data-note-es="Libro, Tema 8 (p. 74). Cuenta paso a paso con «Seguir contando». Luego giren las dos tarjetas. El edificio es importante (es la casa de Dios y allí está Jesús en el sagrario), pero la Iglesia con mayúscula son las personas unidas a Jesús, que es la Cabeza (Col 1, 18). Toquen los países de sus familias: todos somos la misma familia, eso significa «católica»: universal. En el paso 6 vuelve a la pregunta del inicio." data-note-en="Book, Topic 8 (p. 74). Tell it step by step with 'Keep telling'. Then flip the two cards. The building matters (it is God's house and Jesus is there in the tabernacle), but the Church with a capital C is the people united with Jesus, who is the Head (Col 1:18). Tap the countries their families come from: we are all one family, that's what 'catholic' means: universal. At step 6, go back to the opening question.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">A · ¿Qué es la Iglesia?</span><span class="en">A · What is the Church?</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">La palabra «iglesia» tiene dos significados</span><span class="en">The word "church" has two meanings</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="igl"></div>
+    <div class="row"><button class="btn" data-more="igl"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="igl"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="igl"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="grid2">
+     <button class="flip" data-fam="m"><span class="big"><span class="es">iglesia</span><span class="en">church</span></span><span class="k"><span class="es">con minúscula · toca</span><span class="en">small "c" · tap</span></span><span class="b"><span class="es">Es el <b>edificio</b>: la casa de Dios, el templo donde nos reunimos a rezar.</span><span class="en">It is the <b>building</b>: God's house, where we gather to pray.</span></span></button>
+     <button class="flip" data-fam="n"><span class="big"><span class="es">Iglesia</span><span class="en">Church</span></span><span class="k"><span class="es">con MAYÚSCULA · toca</span><span class="en">capital "C" · tap</span></span><span class="b"><span class="es">Somos las <b>personas</b>: la gran familia de los bautizados. ¡La Iglesia somos nosotros, unidos a Jesús!</span><span class="en">It is the <b>people</b>: the big family of the baptised. We are the Church, united with Jesus!</span></span></button>
+    </div>
+    <div class="card">
+     <p class="hint"><span class="es">¿De dónde es tu familia? Toca tu país.</span><span class="en">Where is your family from? Tap your country.</span></p>
+     <div class="ideas" id="countries">
+      <button class="idea">Colombia</button><button class="idea"><span class="es">Perú</span><span class="en">Peru</span></button><button class="idea">Ecuador</button><button class="idea">Bolivia</button><button class="idea">Venezuela</button><button class="idea"><span class="es">México</span><span class="en">Mexico</span></button><button class="idea"><span class="es">Brasil</span><span class="en">Brazil</span></button><button class="idea"><span class="es">España</span><span class="en">Spain</span></button><button class="idea"><span class="es">Inglaterra</span><span class="en">England</span></button><button class="idea"><span class="es">Otro país</span><span class="en">Another country</span></button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 CONTENIDO A · Pedro, la piedra -->
+<style>
+.petra{display:flex;align-items:center;gap:clamp(10px,2vw,20px);flex-wrap:wrap}
+.morph{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4.4vw,3.6rem);border:0;border-radius:var(--r);padding:.1em .55em;background:var(--ama);color:var(--ama-d);min-width:4.5ch;line-height:1.2}
+.morph.b2{background:var(--azu);color:var(--azu-d)}
+.eq{font-family:var(--f-disp);font-size:clamp(2rem,4vw,3.2rem);font-weight:800}
+</style>
+<section class="slide" data-fam="m" data-t-es="Contenido · Pedro, la piedra" data-t-en="Lesson · Peter, the rock" data-note-es="Libro, Tema 8 (p. 74) y Mateo 16, 18; Mateo 28, 18-20. Muestra la imagen de san Pedro con las llaves. Toca «Pedro» para ver que su nombre significa piedra (en griego, Petros). Cuenta la historia paso a paso. Pregunta: ¿por qué lleva llaves? (Jesús le confió cuidar y guiar a la Iglesia.) Idea: construir una torre con libros; si la base es fuerte, no se cae. Que Pedro murió en Roma viene de la tradición de la Iglesia, no de la Biblia." data-note-en="Book, Topic 8 (p. 74) and Matthew 16:18; Matthew 28:18-20. Show the picture of Saint Peter with the keys. Tap 'Peter' to see that his name means rock (in Greek, Petros). Tell the story step by step. Ask: why does he carry keys? (Jesus entrusted him with looking after and guiding the Church.) Idea: build a tower of books; if the base is strong, it doesn't fall. That Peter died in Rome comes from the Church's tradition, not from the Bible.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">A · San Pedro</span><span class="en">A · Saint Peter</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Jesús fundó la Iglesia sobre una piedra</span><span class="en">Jesus built the Church on a rock</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="pedro"></div>
+    <div class="row"><button class="btn" data-more="pedro"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="pedro"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="pedro"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="card">
+     <div class="petra"><button class="morph" id="morph" aria-label="Pedro / Peter"></button><span class="eq">=</span><span class="morph b2" id="morph2"></span></div>
+     <p class="hint"><span class="es">Toca «Pedro» para descubrir qué significa su nombre.</span><span class="en">Tap "Peter" to find out what his name means.</span></p>
+    </div>
+    <div class="card" style="background:var(--ama)">
+     <svg viewBox="0 0 120 40" width="110" height="36" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"><circle cx="20" cy="20" r="12"/><path d="M32 20h76M92 20v12M104 20v9"/></g></svg>
+     <p class="quote" style="color:var(--ama-d)"><span class="es">«Tú eres Pedro, y sobre esta piedra edificaré mi Iglesia».</span><span class="en">"You are Peter, and on this rock I will build my Church."</span></p>
+     <p style="font-weight:800"><span class="es">Mateo 16, 18</span><span class="en">Matthew 16:18</span></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 PREGUNTAS A -->
+<style>
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{width:clamp(50px,7vw,84px);aspect-ratio:1;border:0;border-radius:16px;font-family:var(--f-disp);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.6rem);background:var(--surface);box-shadow:0 4px 14px var(--shadow)}
+.tile.used{opacity:.2;pointer-events:none}
+.slots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.slot{width:clamp(50px,7vw,84px);aspect-ratio:1;border-radius:16px;border:3px dashed var(--line);display:grid;place-items:center;font-family:var(--f-disp);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.slots.won .slot{border-style:solid;border-color:transparent;background:var(--ver)}
+.slots.bad{animation:shake .4s}
+</style>
+<section class="slide" data-fam="g" data-t-es="Preguntas · ¿Qué es la Iglesia?" data-t-en="Questions · What is the Church?" data-note-es="Preguntas orales sobre lo que acabamos de ver. Responde el niño que tiene el turno. Toca «Ver respuesta» y marca si acertó (+1 punto) o no. En los dos casos pasa el turno. Segunda pestaña, «Ordena las letras» (hoja del Tema 8): quien tiene el turno ordena las letras; si forma la palabra, +1 punto; si no, pasa el turno y se empieza de nuevo." data-note-en="Oral questions about what we have just seen. The child whose turn it is answers. Tap 'See answer' and mark whether they got it right (+1 point) or not. Either way the turn passes. Second tab, 'Unscramble the letters' (Topic 8 worksheet): the child whose turn it is puts the letters in order; if they make the word, +1 point; if not, the turn passes and you start again.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">A · La Iglesia y san Pedro</span><span class="en">A · The Church and Saint Peter</span></span><span class="pill time">4 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralA"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="letras"><span class="es">Ordena las letras</span><span class="en">Unscramble the letters</span></button></div></div>
+  <div class="panel" id="p-oralA"><div class="oral" data-oral="A"></div></div>
+  <div class="panel" id="p-letras" hidden style="display:flex;flex-direction:column;gap:20px;align-items:center">
+   <p class="lead" style="text-align:center"><span class="es">Es la familia de los cristianos y también la casa de Dios. ¿Qué palabra es?</span><span class="en">It is the family of Christians and also God's house. What word is it?</span></p>
+   <div class="slots" id="slots"></div>
+   <div class="tiles" id="tiles"></div>
+   <p class="fb" id="letrasFb" aria-live="polite" hidden></p>
+   <button class="btn soft sm" id="letrasReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- 5 CONTENIDO B · El tren -->
+<style>
+.train-wrap{overflow-x:auto;padding:14px 2px 4px}
+.train{display:flex;align-items:flex-end;gap:10px;min-width:620px;position:relative;padding-bottom:26px}
+.train::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--soft) 0 18px,transparent 18px 30px);opacity:.35}
+.wagon{position:relative;flex:1;border:0;border-radius:18px 18px 10px 10px;padding:16px 12px 28px;text-align:center;font-family:var(--f-disp);font-weight:700;font-size:clamp(1rem,1.6vw,1.3rem);box-shadow:0 4px 14px var(--shadow);transition:transform .25s;color:var(--ink)}
+.wagon::before,.wagon::after{content:"";position:absolute;bottom:-14px;width:26px;height:26px;border-radius:50%;background:var(--ink);border:5px solid var(--surface)}
+.wagon::before{left:18%}.wagon::after{right:18%}
+.wagon.sel{transform:translateY(-8px)}
+.wagon small{display:block;font-family:var(--f-body);font-weight:800;font-size:.8em;opacity:.75}
+.w0{background:var(--azu)}.w1{background:var(--ver)}.w2{background:var(--peach)}
+.engine{flex:1.2;background:var(--accent);color:var(--accent-ink);border-radius:18px 40px 10px 10px}
+.timeline{display:flex;justify-content:space-between;font-weight:800;font-size:var(--t-small);color:var(--soft);min-width:620px}
+.marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mark{border:0;border-radius:18px;padding:12px 14px;text-align:left;min-height:88px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 12px var(--shadow);background:var(--tint);color:var(--ink)}
+.mark b{font-family:var(--f-disp);font-size:var(--t-h3);color:var(--famd)}
+.mark .md{font-size:var(--t-small);font-weight:700;opacity:0;transition:opacity .3s}
+.mark.open .md{opacity:1}
+</style>
+<section class="slide" data-fam="j" data-t-es="Contenido · El tren de la Iglesia" data-t-en="Lesson · The Church train" data-note-es="Libro, Tema 8 (p. 75), la página del tren. Cuenta paso a paso; luego toquen cada vagón. Pregunta: ¿en qué vagón estás hoy? (¡Catequesis!) ¿Cómo nos subimos? Con el bautismo. ¿Cómo seguimos dentro? Yendo a misa, rezando, aprendiendo y ayudando. Las cuatro notas de la Iglesia las rezamos en el Credo de la misa (Credo de Nicea): «Creo en la Iglesia, que es una, santa, católica y apostólica». Toquen cada palabra para ver qué significa." data-note-en="Book, Topic 8 (p. 75), the train page. Tell it step by step; then tap each carriage. Ask: which carriage are you in today? (Catechesis!) How do we get on? Through baptism. How do we stay on? By going to Mass, praying, learning and helping. We pray the four marks of the Church in the Creed at Mass (Nicene Creed): 'I believe in one, holy, catholic and apostolic Church'. Tap each word to see what it means.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">B · ¿Para qué existe?</span><span class="en">B · What is it for?</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Para que todos conozcan a Jesús</span><span class="en">So that everyone can know Jesus</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="tren"></div>
+    <div class="row"><button class="btn" data-more="tren"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="tren"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="tren"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <p class="hint"><span class="es">En el Credo decimos que la Iglesia es… (toca cada palabra)</span><span class="en">In the Creed we say the Church is… (tap each word)</span></p>
+    <div class="marks">
+     <button class="mark" data-fam="m"><b><span class="es">Una</span><span class="en">One</span></b><span class="md"><span class="es">Una sola familia: todos los que pertenecen a Cristo.</span><span class="en">One single family: everyone who belongs to Christ.</span></span></button>
+     <button class="mark" data-fam="j"><b><span class="es">Santa</span><span class="en">Holy</span></b><span class="md"><span class="es">Porque Dios, que es santo, actúa en ella.</span><span class="en">Because God, who is holy, works in it.</span></span></button>
+     <button class="mark" data-fam="n"><b><span class="es">Católica</span><span class="en">Catholic</span></b><span class="md"><span class="es">Universal: es enviada a todos.</span><span class="en">Universal: it is sent to everyone.</span></span></button>
+     <button class="mark" data-fam="a"><b><span class="es">Apostólica</span><span class="en">Apostolic</span></b><span class="md"><span class="es">Está construida sobre los apóstoles.</span><span class="en">It is built on the apostles.</span></span></button>
+    </div>
+    <p class="fact"><b><span class="es">La comunión de los santos:</span><span class="en">The communion of saints:</span></b> <span class="es">todos los que pertenecen a Jesús estamos unidos, los que vivimos en la tierra y los que ya están con Dios, como los santos del cielo.</span><span class="en">everyone who belongs to Jesus is united, those of us living on earth and those already with God, like the saints in heaven.</span></p>
+   </div>
+  </div>
+  <div class="train-wrap">
+   <div class="train" id="train">
+    <button class="wagon w2" data-w="2"><span class="es">Cáritas</span><span class="en">Caritas</span><small><span class="es">Servir</span><span class="en">Serve</span></small></button>
+    <button class="wagon w1" data-w="1"><span class="es">Eucaristía</span><span class="en">Eucharist</span><small><span class="es">Celebrar</span><span class="en">Celebrate</span></small></button>
+    <button class="wagon w0" data-w="0"><span class="es">Catequesis</span><span class="en">Catechesis</span><small><span class="es">Anunciar</span><span class="en">Announce</span></small></button>
+    <button class="wagon engine" data-w="3"><span class="es">Jesús</span><span class="en">Jesus</span><small><span class="es">nos guía</span><span class="en">guides us</span></small></button>
+   </div>
+   <div class="timeline"><span><span class="es">Año 0</span><span class="en">Year 0</span></span><span><span class="es">Año 33</span><span class="en">Year 33</span></span><span><span class="es">… 2000 años …</span><span class="en">… 2000 years …</span></span><span><span class="es">Hoy, en Londres</span><span class="en">Today, in London</span></span></div>
+  </div>
+  <div class="info" id="trainInfo" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 6 CONTENIDO B · El Papa -->
+<style>
+.reveal{border-radius:var(--r);background:var(--ama);padding:clamp(18px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;min-height:240px;justify-content:center}
+.pope-name{font-family:var(--f-disp);font-size:clamp(3rem,7vw,5.6rem);font-weight:800;line-height:1;color:var(--ama-d)}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.rung{border:0;border-radius:18px;padding:12px 16px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 12px var(--shadow);background:var(--tint);color:var(--ink)}
+.rung b{font-family:var(--f-disp);font-size:var(--t-h3);color:var(--famd)}
+.rung .rd{font-size:var(--t-small);font-weight:700;max-height:0;overflow:hidden;transition:max-height .35s}
+.rung.open .rd{max-height:8em}
+</style>
+<section class="slide" data-fam="j" data-t-es="Contenido · El Papa" data-t-en="Lesson · The Pope" data-note-es="Libro, Tema 8 (p. 75): «Escribe el nombre del Papa» → León XIV. Primero cuenta los pasos; luego pregunta si alguien sabe su nombre y toca para revelarlo. León XIV (Robert Francis Prevost) fue elegido el 8 de mayo de 2025 y es el Papa número 267. Nació en Chicago (Estados Unidos), fue misionero agustino en Perú y obispo de Chiclayo (2015-2023), y tiene también la nacionalidad peruana. Pregunta: ¿cómo se llama nuestro obispo? (Arquidiócesis de Southwark al sur del Támesis, Westminster al norte: confirma la de tu parroquia.) Toquen cada peldaño del equipo de pastores." data-note-en="Book, Topic 8 (p. 75): 'Write the name of the Pope' → Leo XIV. First tell the steps; then ask whether anyone knows his name and tap to reveal it. Leo XIV (Robert Francis Prevost) was elected on 8 May 2025 and is the 267th Pope. He was born in Chicago (USA), was an Augustinian missionary in Peru and Bishop of Chiclayo (2015-2023), and also has Peruvian nationality. Ask: what is our bishop's name? (Archdiocese of Southwark south of the Thames, Westminster to the north: check your parish's.) Tap each step of the team of shepherds.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">B · El Papa</span><span class="en">B · The Pope</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">El Papa, sucesor de san Pedro</span><span class="en">The Pope, Saint Peter's successor</span></h2>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="papa"></div>
+    <div class="row"><button class="btn" data-more="papa"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="papa"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="papa"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="reveal" id="popeBox">
+     <p class="hint" style="color:var(--ama-d)"><span class="es">¿Cómo se llama nuestro Papa?</span><span class="en">What is our Pope's name?</span></p>
+     <div id="popeHidden"><button class="btn" id="popeBtn"><span class="es">Descubrir su nombre</span><span class="en">Find out his name</span></button></div>
+     <div id="popeShown" hidden>
+      <p class="pope-name"><span class="es">León XIV</span><span class="en">Leo XIV</span></p>
+      <p style="margin-top:10px;font-weight:700"><span class="es">Se llama Robert Prevost. Fue elegido el <b>8 de mayo de 2025</b> y es el Papa número <b>267</b>. Nació en Chicago, pero fue misionero y obispo en <b>Perú</b> muchos años, y también es peruano. ¡Conoce bien Latinoamérica!</span><span class="en">His name is Robert Prevost. He was elected on <b>8 May 2025</b> and he is the <b>267th</b> Pope. He was born in Chicago, but he was a missionary and bishop in <b>Peru</b> for many years, and he is Peruvian too. He knows Latin America well!</span></p>
+     </div>
+    </div>
+    <p class="hint"><span class="es">El equipo de pastores: toca cada uno.</span><span class="en">The team of shepherds: tap each one.</span></p>
+    <div class="ladder">
+     <button class="rung" data-fam="n"><b><span class="es">El Papa</span><span class="en">The Pope</span></b><span class="rd"><span class="es">Guía y cuida a toda la Iglesia como pastor principal.</span><span class="en">Guides and looks after the whole Church as its chief shepherd.</span></span></button>
+     <button class="rung" data-fam="m"><b><span class="es">Los obispos</span><span class="en">The bishops</span></b><span class="rd"><span class="es">Son los sucesores de los apóstoles. Anuncian la Palabra de Dios y guían las comunidades de la Iglesia.</span><span class="en">They are the successors of the apostles. They proclaim God's Word and guide the Church's communities.</span></span></button>
+     <button class="rung" data-fam="j"><b><span class="es">Sacerdotes y diáconos</span><span class="en">Priests and deacons</span></b><span class="rd"><span class="es">Recibieron el sacramento del Orden. Ayudan a los obispos a cuidar la Iglesia como pastores.</span><span class="en">They received the sacrament of Holy Orders. They help the bishops look after the Church as shepherds.</span></span></button>
+     <button class="rung" data-fam="a"><b><span class="es">Todos los fieles… ¡tú también!</span><span class="en">All the faithful… you too!</span></b><span class="rd"><span class="es">Todos valemos lo mismo. Los pastores están para servir.</span><span class="en">We are all equally valuable. The shepherds are there to serve.</span></span></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 PREGUNTAS B -->
+<section class="slide" data-fam="g" data-t-es="Preguntas · El tren y el Papa" data-t-en="Questions · The train and the Pope" data-note-es="Preguntas orales por turnos sobre el tren de la Iglesia, las cuatro notas del Credo y el Papa. Toca «Ver respuesta» y marca si acertó (+1) o no; el turno pasa solo." data-note-en="Turn-based oral questions about the Church train, the four marks in the Creed and the Pope. Tap 'See answer' and mark whether they got it right (+1) or not; the turn passes automatically.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">B · El tren y el Papa</span><span class="en">B · The train and the Pope</span></span><span class="pill time">4 min</span><span class="turnb" data-turn></span></div>
+  <div class="oral" data-oral="B"></div>
+ </div>
+</section>
+
+<!-- 8 CONTENIDO C · Católicos y anglicanos -->
+<style>
+.compare{display:flex;flex-direction:column;gap:8px}
+.crow{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:stretch}
+.crow>*{border-radius:16px;padding:10px 14px;min-width:0}
+.chead{font-family:var(--f-disp);font-weight:700;font-size:var(--t-h3)}
+.chead.c1{background:var(--ama);color:var(--ama-d)}.chead.c2{background:var(--azu);color:var(--azu-d)}
+.cq{border:0;text-align:left;font-weight:800;background:var(--surface);box-shadow:0 3px 12px var(--shadow);font-size:var(--t-small)}
+.ca{background:var(--surface);transition:opacity .35s;font-size:var(--t-small);font-weight:700}
+.crow:not(.open) .ca{opacity:.1}
+@media (max-width:700px){.crow{grid-template-columns:1fr 1fr}.crow .cq{grid-column:1/-1}.crow.headrow>:first-child{display:none}}
+</style>
+<section class="slide" data-fam="a" data-t-es="Contenido · Católicos y anglicanos" data-t-en="Lesson · Catholics and Anglicans" data-note-es="Mensaje clave: NO es una competencia. Los anglicanos son nuestros hermanos cristianos (el libro: todos los bautizados pertenecen a Jesucristo) y rezamos por la unidad. Habla con respeto: describimos diferencias, no decimos quién es «mejor». Muchos niños van a colegios «C of E» (Church of England): es la Iglesia anglicana, y está bien. Toquen cada pregunta de la tabla. Datos: el rey Carlos III es el gobernador supremo de la Iglesia de Inglaterra; Sarah Mullally es la primera mujer arzobispa de Canterbury (desde marzo de 2026). Algunas iglesias anglicanas también tienen sagrario, así que la mejor pista es el cartel de la puerta." data-note-en="Key message: it is NOT a competition. Anglicans are our Christian brothers and sisters (the book: all the baptised belong to Jesus Christ) and we pray for unity. Speak respectfully: we describe differences, we don't say who is 'better'. Many children go to 'C of E' (Church of England) schools: that is the Anglican Church, and that's fine. Tap each question in the table. Facts: King Charles III is the Supreme Governor of the Church of England; Sarah Mullally is the first woman Archbishop of Canterbury (since March 2026). Some Anglican churches also have a tabernacle, so the best clue is the sign on the door.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">C · Aquí en Londres</span><span class="en">C · Here in London</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Católicos y anglicanos: hermanos, pero no iguales</span><span class="en">Catholics and Anglicans: brothers and sisters, but not the same</span></h2>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="angl"></div>
+    <div class="row"><button class="btn" data-more="angl"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="angl"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="angl"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <p class="hint"><span class="es">Toca cada pregunta para ver la respuesta.</span><span class="en">Tap each question to see the answer.</span></p>
+    <div class="compare" id="compare">
+     <div class="crow headrow open"><span></span><span class="chead c1"><span class="es">Católicos</span><span class="en">Catholics</span></span><span class="chead c2"><span class="es">Anglicanos</span><span class="en">Anglicans</span></span></div>
+     <div class="crow"><button class="cq"><span class="es">¿Creen en Jesús y están bautizados?</span><span class="en">Do they believe in Jesus and are they baptised?</span></button><span class="ca"><span class="es">Sí</span><span class="en">Yes</span></span><span class="ca"><span class="es">Sí</span><span class="en">Yes</span></span></div>
+     <div class="crow"><button class="cq"><span class="es">¿Rezan el Credo y el Padre Nuestro?</span><span class="en">Do they pray the Creed and the Our Father?</span></button><span class="ca"><span class="es">Sí</span><span class="en">Yes</span></span><span class="ca"><span class="es">Sí</span><span class="en">Yes</span></span></div>
+     <div class="crow"><button class="cq"><span class="es">¿Siguen al Papa?</span><span class="en">Do they follow the Pope?</span></button><span class="ca"><span class="es">Sí, al Papa León XIV, sucesor de Pedro</span><span class="en">Yes, Pope Leo XIV, Peter's successor</span></span><span class="ca"><span class="es">No. En Inglaterra, el rey Carlos III es su gobernador supremo</span><span class="en">No. In England, King Charles III is their Supreme Governor</span></span></div>
+     <div class="crow"><button class="cq"><span class="es">¿Quién es su obispo principal?</span><span class="en">Who is their senior bishop?</span></button><span class="ca"><span class="es">El Papa, en Roma</span><span class="en">The Pope, in Rome</span></span><span class="ca"><span class="es">La arzobispa de Canterbury, Sarah Mullally</span><span class="en">The Archbishop of Canterbury, Sarah Mullally</span></span></div>
+     <div class="crow"><button class="cq"><span class="es">¿Los sacerdotes se casan?</span><span class="en">Do priests marry?</span></button><span class="ca"><span class="es">Normalmente no</span><span class="en">Usually not</span></span><span class="ca"><span class="es">Sí pueden; también hay mujeres sacerdotes y obispas</span><span class="en">Yes, they can; there are also women priests and bishops</span></span></div>
+    </div>
+    <div class="card" style="background:var(--ver)"><h3 style="color:var(--ver-d)"><span class="es">Truco para Londres</span><span class="en">London tip</span></h3><p><span class="es">Muchas iglesias se parecen por fuera. Busca en el cartel de la puerta: <b>Catholic</b> o <b>Roman Catholic</b>.</span><span class="en">Many churches look alike from outside. Look at the sign on the door: <b>Catholic</b> or <b>Roman Catholic</b>.</span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 PREGUNTAS C -->
+<section class="slide" data-fam="g" data-t-es="Preguntas · Católicos y anglicanos" data-t-en="Questions · Catholics and Anglicans" data-note-es="Preguntas orales por turnos. Si sale el tema de los colegios «C of E», recuerda: son hermanos cristianos y está bien ir a esos colegios." data-note-en="Turn-based oral questions. If 'C of E' schools come up, remember: they are fellow Christians and it is fine to go to those schools.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">C · Católicos y anglicanos</span><span class="en">C · Catholics and Anglicans</span></span><span class="pill time">3 min</span><span class="turnb" data-turn></span></div>
+  <div class="oral" data-oral="C"></div>
+ </div>
+</section>
+
+<!-- 10 CONTENIDO D · Dentro de una iglesia -->
+<style>
+.objects{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.obj{border:0;border-radius:18px;background:var(--surface);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:var(--t-small);line-height:1.15;box-shadow:0 3px 12px var(--shadow);transition:transform .2s,background .3s;text-align:center}
+.obj svg{width:52px;height:52px}
+.obj:active{transform:scale(.96)}
+.obj.right{background:var(--ver)}.obj.wrong{background:var(--peach);animation:shake .4s}
+.obj.sel{background:var(--tint);outline:3px solid var(--accent)}
+</style>
+<section class="slide" data-fam="n" data-t-es="Contenido · Dentro de una iglesia" data-t-en="Lesson · Inside a church" data-note-es="Libro, pp. 90-91. Cuenta los pasos (lo que hacemos al entrar) y luego toquen cada objeto para saber para qué sirve. El sagrario es especial: cuando la lámpara está encendida, Jesús está presente en la Eucaristía; por eso hacemos una genuflexión. En «Preguntas D» jugarán a «Adivina el objeto». Si se puede, hagan luego una visita a la iglesia de la parroquia para encontrar cada objeto." data-note-en="Book, pp. 90-91. Tell the steps (what we do as we come in) and then tap each object to find out what it is for. The tabernacle is special: when the lamp is lit, Jesus is present in the Eucharist; that is why we genuflect. In 'Questions D' they will play 'Guess the object'. If possible, visit the parish church afterwards to find each object.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">D · Dentro de una iglesia</span><span class="en">D · Inside a church</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">¿Qué hay dentro de una iglesia?</span><span class="en">What is inside a church?</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="dentro"></div>
+    <div class="row"><button class="btn" data-more="dentro"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="dentro"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="dentro"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="info" id="objInfo" aria-live="polite"></div>
+    <p class="hint"><span class="es">En cualquier iglesia católica del mundo encuentras estas cosas. Toca un objeto.</span><span class="en">You'll find these things in any Catholic church in the world. Tap an object.</span></p>
+   </div>
+  </div>
+  <div class="objects" id="objects"></div>
+ </div>
+</section>
+
+<!-- 11 CONTENIDO D · ¿Por qué vamos? -->
+<section class="slide" data-fam="n" data-t-es="Contenido · ¿Por qué vamos?" data-t-en="Lesson · Why do we go?" data-note-es="Comparación: puedo hablar con mi abuela por videollamada desde Londres, pero cuando la visito y como con ella es diferente. Así es la misa: rezamos en todas partes, pero el domingo nos sentamos a la mesa de Jesús con toda la familia. Para quienes llegaron hace poco: la parroquia también es un lugar para hacer amigos y sentirse en casa. Giren las cuatro razones. Abajo, el dibujo del libro (p. 77): ¿cómo son discípulos estos niños? Toquen lo que ven. Cita: Marcos 10, 14." data-note-en="Comparison: I can talk to my grandma on a video call from London, but visiting her and eating with her is different. Mass is like that: we pray everywhere, but on Sunday we sit at Jesus' table with the whole family. For those who arrived recently: the parish is also a place to make friends and feel at home. Flip the four reasons. Below, the book's picture (p. 77): how are these children disciples? Tap what you see. Quote: Mark 10:14.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">D · ¿Por qué vamos?</span><span class="en">D · Why do we go?</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">Dios está en todas partes… ¿entonces por qué vamos a la iglesia?</span><span class="en">God is everywhere… so why do we go to church?</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="porque"></div>
+    <div class="row"><button class="btn" data-more="porque"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="porque"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="porque"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="grid2">
+     <button class="flip" data-fam="m"><span class="k"><span class="es">Razón 1 · toca</span><span class="en">Reason 1 · tap</span></span><h3><span class="es">Para encontrarnos con Jesús</span><span class="en">To meet Jesus</span></h3><span class="b"><span class="es">En la misa, Jesús está presente en la Eucaristía. ¡Es nuestra cita con Él!</span><span class="en">At Mass, Jesus is present in the Eucharist. It's our meeting with him!</span></span></button>
+     <button class="flip" data-fam="j"><span class="k"><span class="es">Razón 2 · toca</span><span class="en">Reason 2 · tap</span></span><h3><span class="es">Para escuchar su Palabra</span><span class="en">To hear his Word</span></h3><span class="b"><span class="es">Desde el ambón se lee la Biblia: Dios nos habla a nosotros.</span><span class="en">The Bible is read from the ambo: God speaks to us.</span></span></button>
+     <button class="flip" data-fam="n"><span class="k"><span class="es">Razón 3 · toca</span><span class="en">Reason 3 · tap</span></span><h3><span class="es">Para rezar juntos</span><span class="en">To pray together</span></h3><span class="b"><span class="es">Rezamos como una familia, aunque vengamos de países distintos.</span><span class="en">We pray as one family, even if we come from different countries.</span></span></button>
+     <button class="flip" data-fam="a"><span class="k"><span class="es">Razón 4 · toca</span><span class="en">Reason 4 · tap</span></span><h3><span class="es">Para celebrar el domingo</span><span class="en">To celebrate Sunday</span></h3><span class="b"><span class="es">El domingo es el día del Señor: el día en que Jesús resucitó.</span><span class="en">Sunday is the Lord's Day: the day Jesus rose from the dead.</span></span></button>
+    </div>
+   </div>
+  </div>
+  <div class="card" style="background:var(--vio)">
+   <h3 style="color:var(--vio-d)"><span class="es">La Eucaristía nos hace discípulos de Jesús</span><span class="en">The Eucharist makes us disciples of Jesus</span></h3>
+   <p class="hint"><span class="es">Mira el dibujo del libro (p. 77): ¿cómo son discípulos estos niños? Toca lo que ves.</span><span class="en">Look at the book's picture (p. 77): how are these children disciples? Tap what you see.</span></p>
+   <div class="ideas" id="scenes" data-fam="n">
+    <button class="idea"><span class="es">Entran juntos a la parroquia</span><span class="en">They go into the parish church together</span></button><button class="idea"><span class="es">Escuchan y rezan en misa</span><span class="en">They listen and pray at Mass</span></button><button class="idea"><span class="es">Comparten lo que tienen</span><span class="en">They share what they have</span></button><button class="idea"><span class="es">Ayudan a una persona ciega</span><span class="en">They help a blind person</span></button><button class="idea"><span class="es">Juegan con todos, sin dejar a nadie fuera</span><span class="en">They play with everyone, leaving nobody out</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 PREGUNTAS D -->
+<style>
+.fill{font-family:var(--f-disp);font-weight:600;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:2.3}
+.blank{display:inline-flex;gap:8px;vertical-align:middle;margin-inline:4px;flex-wrap:wrap}
+.opt{border:0;border-radius:14px;padding:.1em .7em;font-family:var(--f-body);font-weight:800;font-size:.75em;background:var(--surface);box-shadow:0 3px 10px var(--shadow);line-height:1.6;min-height:44px}
+.opt.wrong{background:var(--peach);text-decoration:line-through}
+.filled{background:var(--ver);border-radius:14px;padding:.05em .6em;font-weight:800}
+.vf{display:flex;flex-direction:column;gap:8px}
+.vfrow{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:18px;padding:10px 12px 10px 18px;box-shadow:0 3px 10px var(--shadow);flex-wrap:wrap}
+.vfrow p{flex:1;min-width:12ch;font-weight:700}
+.vfrow .vwhy{flex-basis:100%;font-size:var(--t-small);color:var(--soft);font-weight:700}
+.vbtn{width:58px;height:50px;border-radius:14px;border:0;font-family:var(--f-disp);font-weight:800;font-size:1.3rem;background:var(--bg)}
+.vfrow.ok{background:var(--ver)}.vfrow.no{background:var(--peach)}
+</style>
+<section class="slide" data-fam="g" data-t-es="Preguntas · Dentro de la iglesia" data-t-en="Questions · Inside the church" data-note-es="Cuatro rondas; en todas, el punto es para quien tiene el turno y el turno pasa después de cada respuesta. «Preguntas»: orales. «Adivina el objeto»: lee la pista y quien tiene el turno toca el objeto. «Elige y completa»: elige la palabra de cada espacio. «Verdadero o falso»: dinámica alternativa, de pie = verdadero, sentados = falso. Si vas justa de tiempo, quédate con una o dos rondas." data-note-en="Four rounds; in all of them the point goes to whoever has the turn and the turn passes after each answer. 'Questions': oral. 'Guess the object': read the clue and the child whose turn it is taps the object. 'Choose and complete': pick the word for each gap. 'True or false': alternative game, stand up = true, sit down = false. If you are short of time, do just one or two rounds.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">D · Dentro de la iglesia</span><span class="en">D · Inside the church</span></span><span class="pill time">6 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralD"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="adivina"><span class="es">Adivina el objeto</span><span class="en">Guess the object</span></button><button class="mode" data-tab="completa"><span class="es">Elige y completa</span><span class="en">Choose and complete</span></button><button class="mode" data-tab="vf"><span class="es">Verdadero o falso</span><span class="en">True or false</span></button></div></div>
+  <div class="panel" id="p-oralD"><div class="oral" data-oral="D"></div></div>
+  <div class="panel" id="p-adivina" hidden style="display:flex;flex-direction:column;gap:12px">
+   <div class="row" style="justify-content:space-between"><span class="score" id="gScore"></span><button class="btn soft sm" id="gReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   <div class="info" id="gInfo" aria-live="polite" data-fam="g"></div>
+   <div class="objects" id="gObjects"></div>
+  </div>
+  <div class="panel" id="p-completa" hidden>
+   <div class="card" style="gap:14px">
+    <p class="hint"><span class="es">Elige la palabra correcta para cada espacio.</span><span class="en">Choose the right word for each gap.</span></p>
+    <p class="fill" id="fill"></p>
+    <p class="fb" id="fillFb" aria-live="polite" hidden></p>
+    <div class="row"><button class="btn soft sm" id="fillReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+  </div>
+  <div class="panel" id="p-vf" hidden style="display:flex;flex-direction:column;gap:10px">
+   <div class="row" style="justify-content:space-between"><span class="score" id="vfScore"></span><button class="btn soft sm" id="vfReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   <div class="vf" id="vf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 CONTENIDO E · Discípulos de hoy -->
+<section class="slide" data-fam="n" data-t-es="Contenido · Discípulos de hoy" data-t-en="Lesson · Disciples today" data-note-es="Libro, Tema 8 (p. 76). Cuenta los pasos y giren las cuatro tarjetas de discípulos de hoy (escenas del libro). Al final: cada niño dice un talento suyo (cantar, dibujar, hablar dos idiomas…) y cómo usarlo en la parroquia. Hablar español e inglés es un talento: pueden ayudar a un niño recién llegado. La frase «Tú puedes hacer cosas que yo no puedo…» se atribuye a santa Teresa de Calcuta; no hay una fuente exacta." data-note-en="Book, Topic 8 (p. 76). Tell the steps and flip the four cards of disciples today (scenes from the book). At the end: each child names one of their talents (singing, drawing, speaking two languages…) and how to use it in the parish. Speaking Spanish and English is a talent: they can help a newly arrived child. The saying 'You can do what I cannot do…' is attributed to Saint Teresa of Calcutta; there is no exact source.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">E · Ser discípulo</span><span class="en">E · Being a disciple</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">¿Y yo qué hago? Ser discípulo de Jesús</span><span class="en">And what do I do? Being a disciple of Jesus</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="disc"></div>
+    <div class="row"><button class="btn" data-more="disc"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="disc"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="disc"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <div class="grid2">
+     <button class="flip" data-fam="m"><span class="k"><span class="es">Discípulos de hoy · toca</span><span class="en">Disciples today · tap</span></span><h3><span class="es">Catequistas</span><span class="en">Catechists</span></h3><span class="b"><span class="es">Enseñan a los niños a conocer a Jesús, como en esta clase.</span><span class="en">They teach children to know Jesus, like in this lesson.</span></span></button>
+     <button class="flip" data-fam="j"><span class="k"><span class="es">Discípulos de hoy · toca</span><span class="en">Disciples today · tap</span></span><h3><span class="es">Misioneros</span><span class="en">Missionaries</span></h3><span class="b"><span class="es">Van lejos para anunciar a Jesús y ayudar a los pueblos, como hizo el Papa León XIV en Perú.</span><span class="en">They go far away to proclaim Jesus and help people, as Pope Leo XIV did in Peru.</span></span></button>
+     <button class="flip" data-fam="n"><span class="k"><span class="es">Discípulos de hoy · toca</span><span class="en">Disciples today · tap</span></span><h3><span class="es">Personas que ayudan</span><span class="en">People who help</span></h3><span class="b"><span class="es">Como el abuelo que ayuda al niño que se cayó: cuidan a los demás.</span><span class="en">Like the grandad helping the boy who fell over: they look after others.</span></span></button>
+     <button class="flip" data-fam="a"><span class="k"><span class="es">Discípulos de hoy · toca</span><span class="en">Disciples today · tap</span></span><h3><span class="es">Los que hacen bien su trabajo</span><span class="en">People who do their job well</span></h3><span class="b"><span class="es">Delegados de clase, maestros, policías, enfermeros, políticos… cuidan del mundo para hacerlo mejor.</span><span class="en">Class reps, teachers, police officers, nurses, politicians… they look after the world to make it better.</span></span></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 PREGUNTAS E · Crucigrama -->
+<style>
+.cw-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2.4vw,32px);align-items:start}
+@media (max-width:900px){.cw-layout{grid-template-columns:minmax(0,1fr)}}
+.clues{display:flex;flex-direction:column;gap:6px}
+.cl{border:0;text-align:left;border-radius:14px;padding:8px 12px;background:var(--surface);font-size:var(--t-small);font-weight:700;box-shadow:0 2px 8px var(--shadow);display:flex;gap:10px;align-items:baseline;min-height:44px}
+.cl.on{background:var(--azu)}
+.cl.solved{color:var(--soft)}
+.cl .n{font-family:var(--f-disp);font-weight:800;min-width:1.4em}
+.cw-wrap{overflow-x:auto}
+.cw{display:grid;gap:4px;width:max-content;margin-inline:auto}
+.cell{width:clamp(21px,2.4vw,38px);aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-family:var(--f-disp);font-weight:800;font-size:clamp(.8rem,1.5vw,1.25rem);border:0;padding:0}
+.cell.box{background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);cursor:pointer}
+.cell.key{background:var(--ama);box-shadow:none}
+.cell.hot{box-shadow:inset 0 0 0 3px var(--accent)}
+.cell.pop{animation:pop .35s ease}
+</style>
+<section class="slide" data-fam="g" data-t-es="Preguntas · Discípulos" data-t-en="Questions · Disciples" data-note-es="Crucigrama del libro (p. 76): las casillas amarillas forman DISCÍPULOS. Toca una pista y léela; quien tiene el turno dice la palabra. Marca si acertó (+1) o no: en los dos casos se revela la palabra y pasa el turno. Las palabras del crucigrama están en español; en inglés, aceptad la respuesta en cualquiera de los dos idiomas. Segunda pestaña: preguntas orales sobre ser discípulo." data-note-en="Crossword from the book (p. 76): the yellow squares spell DISCÍPULOS (disciples). Tap a clue and read it; the child whose turn it is says the word. Mark whether they got it right (+1) or not: either way the word is revealed and the turn passes. The crossword words are in Spanish; in English, accept the answer in either language. Second tab: oral questions about being a disciple.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">E · Discípulos</span><span class="en">E · Disciples</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="cruci"><span class="es">Crucigrama</span><span class="en">Crossword</span></button><button class="mode" data-tab="oralE"><span class="es">Preguntas</span><span class="en">Questions</span></button></div></div>
+  <div class="panel cw-layout" id="p-cruci">
+   <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+    <p style="font-weight:800"><span class="es">Los discípulos de Jesús somos los cristianos de ayer, de hoy y de mañana. Se nos reconoce porque…</span><span class="en">Jesus' disciples are the Christians of yesterday, today and tomorrow. People can tell because…</span></p>
+    <div class="clues" id="clues"></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+    <div class="cw-wrap"><div class="cw" id="cw"></div></div>
+    <div id="cwAct" aria-live="polite"></div>
+    <div class="row" style="justify-content:center"><button class="btn soft sm" id="cwAll"><span class="es">Revelar todo</span><span class="en">Reveal all</span></button><button class="btn soft sm" id="cwReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+  </div>
+  <div class="panel" id="p-oralE" hidden><div class="oral" data-oral="E"></div></div>
+ </div>
+</section>
+
+<!-- 15 GRAN CONCURSO -->
+<style>
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.op{border:0;border-radius:18px;padding:14px 18px;min-height:60px;font-weight:800;text-align:left;background:var(--surface);box-shadow:0 4px 14px var(--shadow);font-size:var(--t-body)}
+.op.ok{background:var(--ver)}.op.bad{background:var(--peach);animation:shake .4s}
+.op:disabled{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;padding:.4em 1em;font-weight:800;background:var(--vio);color:var(--vio-d);min-height:44px}
+.chip.none{background:var(--surface);color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+.rank{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border-radius:16px;padding:8px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:800}
+.rk .pos{font-family:var(--f-disp);font-size:1.4rem;color:var(--soft);text-align:center}
+.rk.w{background:var(--gold);color:#3B2A00}.rk.w .pos{color:#3B2A00}
+.rk .pts{font-family:var(--f-disp);font-size:1.4rem}
+.win{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;color:var(--famd)}
+</style>
+<section class="slide" data-fam="g" data-t-es="Gran concurso" data-t-en="Big quiz" data-note-es="12 preguntas por turnos, solo de lo que vimos hoy. Responde el niño que tiene el turno: si acierta, 1 punto. Si falla, toca el nombre de otro niño que lo sepa (se lleva el punto de rebote) o «Nadie». Verde en la barra = a la primera; amarillo = de rebote. Al final se anuncia quién gana; el marcador incluye los puntos de los otros juegos. Las opciones cambian de orden cada vez." data-note-en="12 turn-based questions, only on what we saw today. The child whose turn it is answers: right = 1 point. If wrong, tap the name of another child who knows it (they get the rebound point) or 'Nobody'. Green in the bar = first try; yellow = rebound. At the end the winner is announced; the scoreboard includes points from the other games. The options change order each time.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Gran concurso</span><span class="en">Big quiz</span></span><span class="pill time">10 min</span><span class="turnb" data-turn></span><button class="btn soft sm" id="qReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+  <div class="split sw" style="align-items:start">
+   <div id="quiz" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+   <div class="rank" id="rankSide"></div>
+  </div>
+  <div class="qbar" id="qbar"></div>
+ </div>
+</section>
+
+<!-- 16 MI COMPROMISO -->
+<style>
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.check{grid-template-columns:minmax(0,1fr)}}
+.ck{border:0;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border-radius:16px;padding:10px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:700;min-height:52px}
+.ck .bx{width:28px;height:28px;border-radius:8px;border:3px solid var(--ink);flex:none;display:grid;place-items:center;font-weight:800}
+.ck.on{background:var(--ama)}.ck.on .bx::after{content:"✓"}
+.timer{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 3px 12px var(--shadow)}
+.timer button{border:0;border-radius:999px;background:var(--bg);font-weight:800;min-height:44px;padding:0 .9em;font-size:var(--t-small)}
+.timer .tt{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums;padding:0 .4em}
+.timer.run .tt{color:var(--accent)}
+.timer.done{animation:ring 1s 3}
+@keyframes ring{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.prayer{border-radius:var(--r);padding:clamp(14px,2vw,22px);background:var(--azu);font-weight:700}
+.commit{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.commit input{flex:1;min-width:0;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--surface);padding:0 20px;font-size:16px}
+textarea{width:100%;min-height:130px;border-radius:18px;border:2px solid var(--line);background:var(--surface);padding:12px 16px;font-size:16px;resize:vertical}
+.hand{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15;white-space:pre-wrap}
+</style>
+<section class="slide" data-fam="n" data-t-es="Mi compromiso" data-t-en="My commitment" data-note-es="Para cerrar (libro, p. 77). Cada niño escribe en su cuaderno una acción para ser mejor discípulo de Jesús esta semana; pon el temporizador. Pestañas: «Carta a Jesús» (le dan gracias porque nos hace sus discípulos y nos da la Iglesia) y «En familia» (tareas para hacer en casa con sus padres). Luego vuelvan a las 5 preguntas del inicio: distintos niños contestan cada una. Terminen rezando juntos el Padre Nuestro." data-note-en="To finish (book, p. 77). Each child writes in their exercise book one action to be a better disciple of Jesus this week; set the timer. Tabs: 'Letter to Jesus' (they thank him for making us his disciples and giving us the Church) and 'With the family' (tasks to do at home with their parents). Then go back to the 5 questions from the start: different children answer each one. Finish by praying the Our Father together.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Mi compromiso de la semana</span><span class="en">My commitment for the week</span></span><span class="pill time">5 min</span>
+   <div class="timer" data-sec="300"><button data-tm="-60">−1</button><span class="tt">5:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div>
+   <div class="tabs"><button class="mode on" data-tab="compro"><span class="es">Mi compromiso</span><span class="en">My commitment</span></button><button class="mode" data-tab="carta"><span class="es">Carta a Jesús</span><span class="en">Letter to Jesus</span></button><button class="mode" data-tab="familia"><span class="es">En familia</span><span class="en">With the family</span></button></div></div>
+  <h2 class="h2"><span class="es">Esta semana voy a ser discípulo de Jesús…</span><span class="en">This week I am going to be a disciple of Jesus…</span></h2>
+  <div class="panel" id="p-compro">
+   <div class="split" style="align-items:start">
+    <div class="card" style="gap:12px">
+     <form class="commit" id="commitForm"><label for="commitIn" class="hint" style="flex-basis:100%"><span class="es">Escribe una acción que vas a hacer esta semana (luego cópiala en tu cuaderno):</span><span class="en">Write one thing you will do this week (then copy it into your exercise book):</span></label><input id="commitIn" autocomplete="off"><button class="btn" type="submit"><span class="es">Guardar</span><span class="en">Save</span></button></form>
+     <p class="hand" id="commitOut" style="color:var(--ama-d)"></p>
+     <p class="hint"><span class="es">Ideas: ayudar a un compañero nuevo · ir a misa el domingo con mi familia · rezar antes de dormir · compartir mis cosas · usar mis dos idiomas para ayudar.</span><span class="en">Ideas: help a new classmate · go to Mass on Sunday with my family · pray before bed · share my things · use my two languages to help.</span></p>
+    </div>
+    <div class="side">
+     <button class="btn soft" data-go="1"><span class="es">Volver a las 5 preguntas</span><span class="en">Back to the 5 questions</span></button>
+     <p class="prayer"><span class="es">Jesús, gracias por la Iglesia, tu gran familia. Ayúdame a ser tu discípulo esta semana: en mi casa, en el colegio y en mi parroquia. Ahora rezamos juntos: Padre Nuestro… Amén.</span><span class="en">Jesus, thank you for the Church, your big family. Help me to be your disciple this week: at home, at school and in my parish. Now let us pray together: Our Father… Amen.</span></p>
+    </div>
+   </div>
+  </div>
+  <div class="panel" id="p-carta" hidden style="display:flex;flex-direction:column;gap:12px">
+   <p class="lead"><span class="es"><b>Hablamos con Jesús.</b> Escríbele una carta dándole gracias porque nos hace sus discípulos y nos da la Iglesia.</span><span class="en"><b>Talking to Jesus.</b> Write him a letter thanking him for making us his disciples and giving us the Church.</span></p>
+   <label for="cartaIn" class="hint"><span class="es">Mi carta a Jesús</span><span class="en">My letter to Jesus</span></label>
+   <textarea id="cartaIn"></textarea>
+   <div class="row"><button class="btn" id="cartaBtn"><span class="es">Leer como oración</span><span class="en">Read it as a prayer</span></button></div>
+   <div class="card" id="cartaOut" hidden style="background:var(--ama)"><p id="cartaText" class="hand"></p><p style="font-weight:800"><span class="es">Amén.</span><span class="en">Amen.</span></p></div>
+  </div>
+  <div class="panel" id="p-familia" hidden style="display:flex;flex-direction:column;gap:10px">
+   <p class="lead"><span class="es"><b>En familia.</b> Para hacer en casa esta semana:</span><span class="en"><b>With the family.</b> To do at home this week:</span></p>
+   <div class="check" id="fam"></div>
+  </div>
+ </div>
+</section>
+
+<div class="notes" id="notes" hidden></div>
+<div class="notes" id="score" hidden></div>
+</main>
+
+<style>
+.nav{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2.4vw,28px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);position:relative;z-index:6}
+.navbtn{width:58px;height:58px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none;font-size:1.6rem;font-weight:800}
+.navbtn.next{background:var(--accent);color:var(--accent-ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.track{flex:1;display:flex;flex-direction:column;gap:4px}
+.where{font-family:var(--f-disp);font-weight:700;font-size:var(--t-small);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;gap:3px}
+.bar{flex:1;height:10px;border-radius:5px;border:0;padding:0;background:var(--tint);opacity:.65}
+.bar.past{opacity:1}.bar.on{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.tool{border:0;background:var(--bg);border-radius:999px;padding:.45em .9em;font-weight:700;font-size:var(--t-small);min-height:44px}
+.tool.on{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:620px){.hide-sm{display:none!important}}
+.notes{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;width:min(460px,calc(100% - 24px));max-height:78%;overflow:auto;background:var(--surface);border-radius:var(--r);box-shadow:0 12px 40px var(--shadow);padding:20px 22px;font-size:var(--t-small);z-index:5;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.notes h3{font-size:1.2rem}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;font-weight:800}
+.sc button{border:0;border-radius:999px;background:var(--bg);min-width:44px;min-height:40px;font-weight:800}
+.sc b{font-family:var(--f-disp);font-size:1.2rem;min-width:2ch;text-align:center}
+.slide.on .inner>*{animation:rise .55s both}
+.slide.on .inner>*:nth-child(2){animation-delay:.06s}.slide.on .inner>*:nth-child(3){animation-delay:.12s}.slide.on .inner>*:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide.on .inner>.panel{animation:none}
+</style>
+<nav class="nav">
+ <button class="navbtn" id="prev" aria-label="Anterior / Previous">‹</button>
+ <div class="track"><div class="where" id="where"></div><div class="bars" id="bars"></div></div>
+ <button class="tool hide-sm" id="langBtn">ES / EN</button>
+ <button class="tool" id="scoreBtn"><span class="es">Puntos</span><span class="en">Points</span></button>
+ <button class="tool" id="noteBtn"><span class="es">Notas</span><span class="en">Notes</span></button>
+ <button class="navbtn next" id="next" aria-label="Siguiente / Next">›</button>
+</nav>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('igl26-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('igl26-'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','es');
+const L=(es,en)=>lang==='en'?en:es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== Jugadores y puntos ===== */
+let P=store.get('players',null);
+if(!Array.isArray(P)||!P.length)P=Array.from({length:8},()=>({n:'',p:0}));
+let T=0;
+const nm=i=>P[i]&&P[i].n.trim()?P[i].n.trim():L('Jugador '+(i+1),'Player '+(i+1));
+const saveP=()=>store.set('players',P);
+function renderPlayers(){$('#pN').textContent=P.length;
+ $('#pgrid').innerHTML=P.map((p,i)=>`<input data-pi="${i}" value="${esc(p.n)}" placeholder="${esc(L('Jugador '+(i+1),'Player '+(i+1)))}" aria-label="${i+1}" maxlength="20" autocomplete="off">`).join('')}
+function addPts(i,n){if(!P[i])return;P[i].p=Math.max(0,P[i].p+n);saveP();renderScore();renderRankSide()}
+function nextTurn(){T=(T+1)%P.length;renderTurns();if(typeof renderOrals==='function')renderOrals()}
+function renderTurns(){T%=P.length;$$('[data-turn]').forEach(e=>e.textContent=L('Turno: ','Turn: ')+nm(T))}
+function ranking(){return P.map((p,i)=>({i,p:p.p})).sort((a,b)=>b.p-a.p||a.i-b.i)}
+function rankHTML(){const r=ranking(),top=r.length?r[0].p:0;let pos=0,last=null;
+ return r.map((x,k)=>{if(x.p!==last){pos=k+1;last=x.p}return `<div class="rk${x.p===top&&top>0?' w':''}"><span class="pos">${pos}</span><span>${esc(nm(x.i))}</span><span class="pts">${x.p}</span></div>`}).join('')}
+function renderRankSide(){const e=$('#rankSide');if(e)e.innerHTML=`<p class="hint">${L('Marcador de la clase','Class scoreboard')}</p>`+rankHTML()}
+let scoreOn=false;
+function renderScore(){const s=$('#score');s.hidden=!scoreOn;$('#scoreBtn').classList.toggle('on',scoreOn);if(!scoreOn)return;
+ s.innerHTML=`<h3>${L('Puntos','Points')}</h3>`+P.map((p,i)=>`<div class="sc"><span>${esc(nm(i))}</span><button data-sp="${i}" data-d="-1" aria-label="−1">−</button><b>${p.p}</b><button data-sp="${i}" data-d="1" aria-label="+1">+</button></div>`).join('')+`<div class="row" style="margin-top:8px"><button class="btn soft sm" id="zero">${L('Poner todo a cero','Reset all to zero')}</button><button class="btn sm" id="scClose">${L('Cerrar','Close')}</button></div>`}
+
+/* ===== Historias (contenido) ===== */
+const ST={
+ igl:[
+  ['La palabra <b>iglesia</b>, con minúscula, es el <b>edificio</b>: la casa de Dios, el templo donde nos reunimos a rezar. Las parroquias, las catedrales y las ermitas son iglesias.','The word <b>church</b>, with a small "c", is the <b>building</b>: God\'s house, where we gather to pray. Parish churches, cathedrals and chapels are all churches.'],
+  ['Pero <b>Iglesia</b>, con mayúscula, son las <b>personas</b>: la gran familia de todos los bautizados que pertenecen a Cristo.','But <b>Church</b>, with a capital "C", is the <b>people</b>: the big family of all the baptised who belong to Christ.'],
+  ['«Iglesia» viene del griego <b>ekklesía</b>: asamblea, gente convocada, comunidad.','The Spanish word «iglesia» comes from the Greek <b>ekklesía</b>: an assembly, people called together. The English word "church" comes from Greek too: <b>kyriakon</b>, "the Lord\'s house".'],
+  ['<b>Jesús es la Cabeza</b> de la Iglesia, y nosotros somos su cuerpo: su equipo <span class="ref">(Col 1, 18)</span>.','<b>Jesus is the Head</b> of the Church, and we are his body: his team <span class="ref">(Col 1:18)</span>.'],
+  ['Somos un <b>equipo internacional</b>, de todos los países, razas y lenguas. Por eso la Iglesia es <b>católica</b>: universal, para todos.','We are an <b>international team</b>, from every country, race and language. That is why the Church is <b>catholic</b>: universal, for everyone.'],
+  ['Si la iglesia de tu barrio estuviera vacía, ¿seguiría habiendo Iglesia? ¡Sí! <b>La Iglesia somos nosotros, unidos a Jesús.</b>','If the church in your neighbourhood were empty, would there still be a Church? Yes! <b>We are the Church, united with Jesus.</b>',1]],
+ pedro:[
+  ['<b>Los doce:</b> Jesús eligió a 12 amigos, los <b>apóstoles</b>. Uno de ellos era un pescador llamado Simón.','<b>The twelve:</b> Jesus chose 12 friends, the <b>apostles</b>. One of them was a fisherman called Simon.'],
+  ['<b>El testigo:</b> Pedro vio la vida, la muerte y la <b>resurrección</b> de Jesús.','<b>The witness:</b> Peter saw Jesus\' life, death and <b>resurrection</b>.'],
+  ['<b>La piedra:</b> Jesús le cambió el nombre: «Tú eres <b>Pedro</b>, y sobre esta piedra edificaré mi Iglesia» <span class="ref">(Mt 16, 18)</span>. Pedro quiere decir <b>piedra</b>.','<b>The rock:</b> Jesus gave him a new name: "You are <b>Peter</b>, and on this rock I will build my Church" <span class="ref">(Mt 16:18)</span>. Peter means <b>rock</b>.'],
+  ['<b>La cabeza:</b> Jesús confió la Iglesia a los apóstoles, con <b>Pedro como cabeza</b>. Por eso Pedro lleva <b>llaves</b>.','<b>The leader:</b> Jesus entrusted the Church to the apostles, with <b>Peter as their leader</b>. That is why Peter carries <b>keys</b>.'],
+  ['<b>Al mundo entero:</b> Jesús los envió a <b>todos los pueblos</b> <span class="ref">(Mt 28, 18-20)</span>. Pedro guió a la primera comunidad cristiana en <b>Jerusalén</b>.','<b>To the whole world:</b> Jesus sent them to <b>all nations</b> <span class="ref">(Mt 28:18-20)</span>. Peter led the first Christian community in <b>Jerusalem</b>.'],
+  ['<b>Roma:</b> después guió a los cristianos en <b>Roma</b>, donde, según la tradición, dio su vida por Jesús. ¡Fue el <b>primer Papa</b>!','<b>Rome:</b> later he led the Christians in <b>Rome</b>, where, according to tradition, he gave his life for Jesus. He was the <b>first Pope</b>!',1]],
+ tren:[
+  ['Jesús sembró la semilla del Evangelio, y creció como un gran árbol: la <b>Iglesia</b>.','Jesus sowed the seed of the Gospel, and it grew into a big tree: the <b>Church</b>.'],
+  ['La Iglesia existe para que <b>todos conozcan a Jesús</b>.','The Church exists so that <b>everyone can get to know Jesus</b>.'],
+  ['Es como un <b>tren</b> que salió hace casi 2000 años y sigue avanzando… ¡con nosotros dentro! (Mira el tren de abajo.)','It is like a <b>train</b> that set off almost 2000 years ago and is still moving… with us on board! (Look at the train below.)'],
+  ['<b>Jesús es la locomotora</b>: él nos guía. Nos subimos con el <b>bautismo</b>, y seguimos dentro yendo a misa, rezando, aprendiendo y ayudando.','<b>Jesus is the engine</b>: he guides us. We get on through <b>baptism</b>, and we stay on by going to Mass, praying, learning and helping.'],
+  ['Cada vagón es una tarea: <b>anunciar</b> (catequesis), <b>celebrar</b> (Eucaristía) y <b>servir</b> (Cáritas).','Each carriage is a job: to <b>announce</b> (catechesis), to <b>celebrate</b> (Eucharist) and to <b>serve</b> (Caritas).'],
+  ['En el Credo decimos que la Iglesia es <b>una, santa, católica y apostólica</b>. Toca cada palabra.','In the Creed we say the Church is <b>one, holy, catholic and apostolic</b>. Tap each word.',1]],
+ papa:[
+  ['Pedro fue el primer Papa. Cada Papa es el <b>sucesor de san Pedro</b>: hace el trabajo que Jesús le confió a Pedro.','Peter was the first Pope. Each Pope is <b>Saint Peter\'s successor</b>: he does the job Jesus gave to Peter.'],
+  ['El Papa vive en <b>Roma</b>, en el Vaticano, y guía a toda la Iglesia como <b>pastor principal</b>.','The Pope lives in <b>Rome</b>, in the Vatican, and guides the whole Church as its <b>chief shepherd</b>.'],
+  ['Lo ayudan los <b>obispos</b>, que son los sucesores de los apóstoles, y los <b>sacerdotes y diáconos</b>.','He is helped by the <b>bishops</b>, who are the successors of the apostles, and by <b>priests and deacons</b>.'],
+  ['El Papa no es un jefe que manda: es un <b>pastor que sirve</b>. ¡Todos valemos lo mismo!','The Pope is not a boss who gives orders: he is a <b>shepherd who serves</b>. We are all equally valuable!',1]],
+ angl:[
+  ['Aquí en Inglaterra hay muchos cristianos <b>anglicanos</b>. Su Iglesia se llama <b>Church of England</b>: muchos colegios son «C of E».','Here in England there are many <b>Anglican</b> Christians. Their Church is the <b>Church of England</b>: many schools are "C of E".'],
+  ['Ellos también creen en Jesús y están bautizados: son nuestros <b>hermanos cristianos</b>.','They also believe in Jesus and are baptised: they are our <b>Christian brothers and sisters</b>.'],
+  ['En <b>1534</b> el rey <b>Enrique VIII</b> quería anular su matrimonio. El Papa no lo aceptó, y el rey separó a la Iglesia de Inglaterra del Papa.','In <b>1534</b> King <b>Henry VIII</b> wanted his marriage annulled. The Pope did not agree, so the King separated the Church of England from the Pope.'],
+  ['Desde entonces hay algunas <b>diferencias</b> entre católicos y anglicanos. Toca cada pregunta de la tabla.','Since then there have been some <b>differences</b> between Catholics and Anglicans. Tap each question in the table.'],
+  ['No es una competencia: rezamos por la <b>unidad</b> de todos los cristianos, como pidió Jesús: «Que todos sean uno» <span class="ref">(Jn 17, 21)</span>.','It is not a competition: we pray for the <b>unity</b> of all Christians, as Jesus asked: "That they may all be one" <span class="ref">(Jn 17:21)</span>.',1]],
+ dentro:[
+  ['Al entrar, mojamos los dedos en el <b>agua bendita</b> y hacemos la <b>señal de la cruz</b>: nos recuerda nuestro bautismo.','As we come in, we dip our fingers in <b>holy water</b> and make the <b>sign of the cross</b>: it reminds us of our baptism.'],
+  ['En la <b>pila bautismal</b> nos bautizaron: ahí entramos en la familia de Jesús.','We were baptised at the <b>font</b>: that is where we joined Jesus\' family.'],
+  ['Hay dos mesas: el <b>ambón</b>, desde donde se lee la Palabra de Dios, y el <b>altar</b>, la mesa donde se celebra la misa.','There are two tables: the <b>ambo</b>, where God\'s Word is read, and the <b>altar</b>, the table where Mass is celebrated.'],
+  ['En el <b>sagrario</b> se guarda la Eucaristía. Si la <b>lámpara</b> está encendida, Jesús está ahí: por eso hacemos una <b>genuflexión</b>.','The Eucharist is kept in the <b>tabernacle</b>. If the <b>lamp</b> is lit, Jesus is there: that is why we <b>genuflect</b>.',1]],
+ porque:[
+  ['Dios está <b>en todas partes</b>: en tu casa, en el colegio, en el parque. Jesús vivió en Nazaret hace 2000 años; hoy lo encontramos en la iglesia.','God is <b>everywhere</b>: at home, at school, in the park. Jesus lived in Nazareth 2000 years ago; today we meet him in church.'],
+  ['Puedo hablar con mi abuela por <b>videollamada</b>… pero ir a visitarla y comer con ella ¡no es lo mismo!','I can talk to my grandma on a <b>video call</b>… but visiting her and eating with her is not the same!'],
+  ['Así es la misa: el domingo nos sentamos a la <b>mesa de Jesús</b> con toda la familia de la Iglesia.','Mass is like that: on Sunday we sit at <b>Jesus\' table</b> with the whole family of the Church.'],
+  ['¿Y los niños pueden entrar? ¡Claro que sí! Jesús dijo: <b>«Dejen que los niños vengan a mí»</b> <span class="ref">(Mc 10, 14)</span>.','And can children come in? Of course! Jesus said: <b>"Let the little children come to me"</b> <span class="ref">(Mk 10:14)</span>.',1]],
+ disc:[
+  ['Los <b>discípulos</b> de Jesús somos los cristianos de ayer, de hoy y de mañana. ¡Tú también!','Jesus\' <b>disciples</b> are the Christians of yesterday, today and tomorrow. You too!'],
+  ['Muchas personas siguen hoy a Jesús: catequistas, misioneros, personas que ayudan… (toca las tarjetas).','Many people follow Jesus today: catechists, missionaries, people who help… (tap the cards).'],
+  ['Somos un <b>equipo</b>. Al Papa Francisco le gustaba el fútbol porque los jugadores forman una unidad: si uno juega solo para él, pierde.','We are a <b>team</b>. Pope Francis liked football because the players form one unit: if someone plays only for himself, the team loses.'],
+  ['Se atribuye a santa Teresa de Calcuta: «Tú puedes hacer cosas que yo no puedo; yo puedo hacer cosas que tú no puedes. <b>Juntos podemos hacer grandes cosas</b>».','This is attributed to Saint Teresa of Calcutta: "You can do things I cannot do; I can do things you cannot do. <b>Together we can do great things</b>."'],
+  ['En la parroquia puedo ser <b>monaguillo</b>, cantar en el <b>coro</b> o ser <b>catequista</b> de mayor. ¡Y hablar dos idiomas es un talento para ayudar!','In the parish I can be an <b>altar server</b>, sing in the <b>choir</b> or be a <b>catechist</b> when I\'m older. And speaking two languages is a talent for helping!',1]]};
+const stN={};Object.keys(ST).forEach(k=>stN[k]=1);
+function renderStory(k){const box=$(`[data-story="${k}"]`);if(!box)return;
+ box.innerHTML=ST[k].map((x,i)=>`<p class="stp${x[2]?' key':''}"${i<stN[k]?'':' hidden'}><i>${i+1}</i><span>${L(x[0],x[1])}</span></p>`).join('');
+ const m=$(`[data-more="${k}"]`);if(m){m.disabled=stN[k]>=ST[k].length;m.style.opacity=m.disabled?.4:1}}
+function renderStories(){Object.keys(ST).forEach(renderStory)}
+
+/* ===== Pedro = piedra ===== */
+const MORPH=[[['Pedro','?'],['Peter','?']],[['Petros','griego'],['Petros','Greek']],[['Piedra','¡Roca!'],['Rock','A rock!']]];
+let mi=0;
+function renderMorph(){const p=MORPH[mi][lang==='en'?1:0];$('#morph').textContent=p[0];$('#morph2').textContent=p[1]}
+
+/* ===== Tren ===== */
+const WAG=[[['Catequesis · Anunciar','Contamos a todos quién es Jesús. ¡Este es tu vagón de hoy!'],['Catechesis · Announce','We tell everyone who Jesus is. This is your carriage today!']],
+ [['Eucaristía · Celebrar','Celebramos la misa y los sacramentos, como en la Última Cena.'],['Eucharist · Celebrate','We celebrate Mass and the sacraments, as at the Last Supper.']],
+ [['Cáritas · Servir','Ayudamos a quien lo necesita: comida, ropa, compañía.'],['Caritas · Serve','We help people in need: food, clothes, company.']],
+ [['Jesús · La locomotora','Él guía el tren. Nos subimos con el bautismo y seguimos dentro rezando, aprendiendo y ayudando.'],['Jesus · The engine','He guides the train. We get on through baptism and stay on by praying, learning and helping.']]];
+let wSel=-1;
+function renderTrain(){$$('#train .wagon').forEach(w=>w.classList.toggle('sel',+w.dataset.w===wSel));
+ const d=wSel<0?[L('Toca un vagón','Tap a carriage'),L('Cada vagón es una tarea de la Iglesia.','Each carriage is one of the Church\'s jobs.')]:WAG[wSel][lang==='en'?1:0];
+ $('#trainInfo').innerHTML=`<b>${esc(d[0])}</b><span>${esc(d[1])}</span>`}
+
+/* ===== Objetos de la iglesia ===== */
+const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const OBJ=[
+ [['Altar','La mesa donde el sacerdote celebra la misa.','¿Sobre qué mesa se celebra la misa?'],['Altar','The table where the priest celebrates Mass.','On which table is Mass celebrated?'],'<path d="M8 30h48M12 30v22M52 30v22M16 52h32"/><path d="M20 30V18M44 30V18"/><path d="M20 12c-2 2-2 4 0 6 2-2 2-4 0-6zM44 12c-2 2-2 4 0 6 2-2 2-4 0-6z"/>'],
+ [['Ambón','Desde aquí se lee la Palabra de Dios.','¿Desde dónde se lee la Biblia en misa?'],['Ambo','God\'s Word is read from here.','Where is the Bible read from at Mass?'],'<path d="M14 14l36 6v8L14 22z"/><path d="M32 26v22M20 54h24M24 48h16"/>'],
+ [['Sagrario','Aquí se guarda la Eucaristía: Jesús está presente.','¿Dónde se guarda la Eucaristía?'],['Tabernacle','The Eucharist is kept here: Jesus is present.','Where is the Eucharist kept?'],'<path d="M16 26h32v28H16zM16 26l16-12 16 12"/><path d="M32 4v8M28 8h8"/><path d="M26 36h12v18H26"/>'],
+ [['Lámpara del sagrario','Si está encendida, nos dice que Jesús está en el sagrario.','¿Qué luz nos avisa que Jesús está en el sagrario?'],['Sanctuary lamp','When it is lit, it tells us that Jesus is in the tabernacle.','Which light tells us that Jesus is in the tabernacle?'],'<path d="M20 30h24l-4 16H24z"/><path d="M28 46v6h8v-6"/><path d="M32 14c-5 6-5 10 0 14 5-4 5-8 0-14z"/>'],
+ [['Pila bautismal','Aquí nos bautizan y entramos en la familia de Jesús.','¿Dónde nos bautizan?'],['Font','This is where we are baptised and join Jesus\' family.','Where are we baptised?'],'<path d="M12 18h40c0 10-8 16-20 16S12 28 12 18z"/><path d="M24 34v18M40 34v18M20 54h24"/><path d="M20 24c4 2 8 2 12 0s8-2 12 0"/>'],
+ [['Agua bendita','Al entrar, mojamos los dedos y hacemos la señal de la cruz.','¿Con qué hacemos la señal de la cruz al entrar?'],['Holy water','As we come in, we dip our fingers and make the sign of the cross.','What do we use to make the sign of the cross as we come in?'],'<path d="M18 28h28c0 10-6 16-14 16s-14-6-14-16z"/><path d="M32 44v10M24 54h16"/><path d="M32 6c-4 6-6 10-6 13a6 6 0 0012 0c0-3-2-7-6-13z"/>'],
+ [['Crucifijo','La cruz con Jesús: nos recuerda cuánto nos ama.','¿Qué nos recuerda cuánto nos ama Jesús?'],['Crucifix','The cross with Jesus on it: it reminds us how much he loves us.','What reminds us how much Jesus loves us?'],'<path d="M32 6v52M18 20h28"/><path d="M32 20v18M28 26l4-4 4 4"/>'],
+ [['Velas y cirio pascual','Las velas dan luz en la misa; el cirio pascual, la vela grande, celebra que Jesús resucitó.','¿Qué vela grande nos recuerda que Jesús resucitó?'],['Candles and Paschal candle','Candles give light at Mass; the Paschal candle, the big one, celebrates that Jesus rose again.','Which big candle reminds us that Jesus rose again?'],'<path d="M24 20h16v36H24z"/><path d="M32 4c-4 5-4 9 0 12 4-3 4-7 0-12z"/><path d="M32 28v12M27 33h10"/>'],
+ [['Confesionario','Aquí pedimos perdón a Dios y Él nos perdona.','¿Dónde pedimos perdón a Dios?'],['Confessional','Here we ask God for forgiveness and he forgives us.','Where do we ask God for forgiveness?'],'<path d="M10 20h44v36H10zM10 20l6-10h32l6 10"/><path d="M32 20v36"/><path d="M16 26c2 8 2 16 0 24M48 26c-2 8-2 16 0 24"/>'],
+ [['Cáliz y patena','El cáliz para el vino y la patena para el pan de la misa.','¿En qué se ponen el vino y el pan de la misa?'],['Chalice and paten','The chalice for the wine and the paten for the bread at Mass.','What do the wine and the bread for Mass go in?'],'<path d="M18 8h20c0 12-4 18-10 18S18 20 18 8z"/><path d="M28 26v14M20 42h16"/><path d="M38 50h22c-2 4-6 6-11 6s-9-2-11-6z"/>'],
+ [['Campanas','Suenan para invitarnos a la misa.','¿Qué suena para invitarnos a la misa?'],['Bells','They ring to invite us to Mass.','What rings to invite us to Mass?'],'<path d="M32 8a14 14 0 0114 14v14l6 8H12l6-8V22A14 14 0 0132 8z"/><path d="M28 50a4 4 0 008 0"/>'],
+ [['Vidriera','Ventana de colores que cuenta historias de la Biblia.','¿Qué ventana de colores cuenta historias de la Biblia?'],['Stained-glass window','A coloured window that tells stories from the Bible.','Which coloured window tells stories from the Bible?'],'<path d="M16 58V24a16 16 0 0132 0v34z"/><path d="M32 8v50M16 30h32M16 44h32"/>'],
+ [['Misal','El libro con las oraciones de la misa que lee el sacerdote.','¿Qué libro usa el sacerdote para las oraciones de la misa?'],['Missal','The book with the prayers of Mass that the priest reads.','Which book does the priest use for the prayers of Mass?'],'<path d="M16 10h30a4 4 0 014 4v40H20a4 4 0 01-4-4z"/><path d="M33 20v20M25 28h16"/>'],
+ [['Campanillas','Suenan en el momento más importante de la misa.','¿Qué suena «tilín tilín» en el momento más importante de la misa?'],['Altar bells','They ring at the most important moment of Mass.','What goes "ting-ting" at the most important moment of Mass?'],'<path d="M12 44a8 8 0 0116 0v4H12zM36 44a8 8 0 0116 0v4H36z"/><path d="M32 10v20M20 36l12-6 12 6"/><path d="M20 52v2M44 52v2"/>'],
+ [['Órgano, guitarra y percusión','Con la música y los instrumentos alabamos a Dios cantando.','¿Con qué hacemos música para alabar a Dios?'],['Organ, guitar and drums','With music and instruments we praise God by singing.','What do we use to make music to praise God?'],'<path d="M14 54V24M22 54V14M30 54V20M38 54V10M46 54V18M54 54V26"/><path d="M10 56h48"/>'],
+ [['Cantoral','El libro con los cantos de la misa.','¿En qué libro están los cantos?'],['Hymn book','The book with the songs for Mass.','Which book has the songs in it?'],'<path d="M14 10h32a4 4 0 014 4v42H18a4 4 0 01-4-4z"/><circle cx="29" cy="40" r="4"/><path d="M33 40V22l8 3"/>'],
+ [['Biblias y libros infantiles','Para conocer a Jesús leyendo su historia.','¿Qué libros nos cuentan la historia de Jesús?'],['Bibles and children\'s books','To get to know Jesus by reading his story.','Which books tell us the story of Jesus?'],'<path d="M10 46h44v10H10zM14 34h36v12H14zM18 22h28v12H18z"/>'],
+ [['Banco con reclinatorio','Para sentarnos y para arrodillarnos a rezar.','¿Dónde nos sentamos y nos arrodillamos a rezar?'],['Pew with kneeler','For sitting and for kneeling to pray.','Where do we sit and kneel to pray?'],'<path d="M10 20h36M10 20v34M46 20v16M10 36h36v18"/><path d="M46 46h10v8"/>'],
+ [['Imágenes de santos','Los santos son amigos de Jesús que nos dan ejemplo.','¿Quiénes son amigos de Jesús que nos dan ejemplo?'],['Statues of saints','The saints are friends of Jesus who set us an example.','Who are the friends of Jesus who set us an example?'],'<circle cx="32" cy="18" r="6"/><circle cx="32" cy="18" r="11"/><path d="M24 50l3-22h10l3 22z"/><path d="M22 50h20v8H22z"/>'],
+ [['Custodia','Muestra la Eucaristía para adorar a Jesús.','¿Qué objeto con forma de sol muestra la Eucaristía?'],['Monstrance','It shows the Eucharist so that we can adore Jesus.','Which sun-shaped object shows the Eucharist?'],'<circle cx="32" cy="24" r="7"/><path d="M32 6v6M32 36v6M14 24h6M44 24h6M19 11l4 4M41 33l4 4M45 11l-4 4M23 33l-4 4"/><path d="M32 42v10M24 58h16l-4-6h-8z"/>'],
+ [['Incienso','Su humo sube al cielo como nuestras oraciones.','¿Qué humo sube al cielo como nuestras oraciones?'],['Incense','Its smoke rises to heaven like our prayers.','Which smoke rises to heaven like our prayers?'],'<path d="M22 34h20l-3 14H25z"/><path d="M20 34l12-14 12 14M32 20V8"/><path d="M26 12c0-3 3-3 3-6M38 14c0-3 3-3 3-6"/><path d="M32 48v8"/>'],
+ [['Vino y agua','Se usan en la misa: el vino se convierte en la Sangre de Cristo.','¿Qué dos líquidos se usan en la misa?'],['Wine and water','They are used at Mass: the wine becomes the Blood of Christ.','Which two liquids are used at Mass?'],'<path d="M10 22h14l-2 32H12z"/><path d="M24 26c4 0 4 10 0 10"/><path d="M38 22h14l-2 32H40z"/><path d="M52 26c4 0 4 10 0 10"/>'],
+ [['Bolsa para la colecta','Para compartir lo que tenemos con la Iglesia y los pobres.','¿Dónde ponemos lo que compartimos en la misa?'],['Collection bag','To share what we have with the Church and the poor.','Where do we put what we share at Mass?'],'<path d="M6 20h52"/><path d="M20 20v18a12 12 0 0024 0V20"/>'],
+ [['Sacerdote','Celebra la misa y nos acompaña como pastor.','¿Quién celebra la misa?'],['Priest','He celebrates Mass and looks after us as a shepherd.','Who celebrates Mass?'],'<circle cx="32" cy="14" r="7"/><path d="M20 58l4-30h16l4 30z"/><path d="M32 28v30"/>'],
+ [['Monaguillos','Niños y niñas que ayudan al sacerdote en el altar. ¿Te animas a serlo?','¿Quiénes son los niños que ayudan en el altar?'],['Altar servers','Boys and girls who help the priest at the altar. Would you like to be one?','Who are the children who help at the altar?'],'<circle cx="22" cy="20" r="6"/><circle cx="42" cy="20" r="6"/><path d="M14 56l3-26h10l3 26zM34 56l3-26h10l3 26z"/>'],
+ [['Fieles','¡Todos nosotros! La familia que viene a rezar.','¿Cómo se llama a todas las personas que vienen a misa?'],['The faithful','All of us! The family that comes to pray.','What do we call all the people who come to Mass?'],'<circle cx="16" cy="22" r="5"/><circle cx="32" cy="16" r="6"/><circle cx="48" cy="30" r="4"/><path d="M10 56l2-26h8l2 26zM25 56l2-32h10l2 32zM44 56l1-18h6l1 18z"/>'],
+ [['¡Algún ratón!','El libro dice que a veces hay alguno… ¡shhh!','¿Qué visitante pequeñito a veces vive en la iglesia?'],['A mouse!','The book says there is sometimes one… shhh!','What tiny visitor sometimes lives in the church?'],'<ellipse cx="30" cy="40" rx="16" ry="10"/><circle cx="17" cy="29" r="5"/><path d="M46 42c8 0 10 8 4 12"/>']];
+const ob=i=>OBJ[i][lang==='en'?1:0];
+const objBtn=(i,cls)=>`<button class="obj${cls||''}" data-oi="${i}"><svg viewBox="0 0 64 64" ${S} aria-hidden="true">${OBJ[i][2]}</svg><span>${esc(ob(i)[0])}</span></button>`;
+let exSel=-1;
+function renderExplore(){$('#objects').innerHTML=OBJ.map((_,i)=>objBtn(i,i===exSel?' sel':'')).join('');
+ const d=exSel<0?[L('Toca un objeto','Tap an object'),L('Descubre para qué sirve.','Find out what it is for.')]:ob(exSel);
+ $('#objInfo').innerHTML=`<b>${esc(d[0])}</b><span>${esc(d[1])}</span>`}
+/* Adivina el objeto (con puntos) */
+let gOrder=[],gT=-1,gPts=0,gLock=false,gMark={},gMsg=null,gTimer=null;
+function gNew(){if(!gOrder.length)gOrder=shuffle(OBJ.map((_,i)=>i));gT=gOrder.pop();gLock=false;gMark={};gMsg=null;renderGuess()}
+function gStart(){clearTimeout(gTimer);gOrder=[];gPts=0;gNew()}
+function renderGuess(){$('#gScore').textContent=gPts+' '+L(gPts===1?'acierto':'aciertos',gPts===1?'right':'right');
+ const head=gMsg?gMsg():`<b>${L('Pista','Clue')} · ${esc(nm(T))}</b><span>${esc(ob(gT)[2])}</span>`;
+ $('#gInfo').innerHTML=head;
+ $('#gObjects').innerHTML=OBJ.map((_,i)=>objBtn(i,gMark[i]?' '+gMark[i]:'')).join('')}
+function pickGuess(i){if(gLock)return;gLock=true;const who=nm(T);
+ if(i===gT){gMark[i]='right';gPts++;addPts(T,1);gMsg=()=>`<b>${L('¡Sí! ','Yes! ')}${esc(ob(i)[0])} · +1 ${esc(who)}</b><span>${esc(ob(i)[1])}</span>`}
+ else{gMark[i]='wrong';gMark[gT]='right';const t=gT;gMsg=()=>`<b>${L('Era: ','It was: ')}${esc(ob(t)[0])}</b><span>${esc(ob(t)[1])}</span>`}
+ nextTurn();renderGuess();clearTimeout(gTimer);gTimer=setTimeout(gNew,2200)}
+
+/* ===== Elige y completa ===== */
+const FILL={es:['Los cristianos se reúnen en la ',0,' para ',1,' y celebrar la ',2,'.'],en:['Christians gather in the ',0,' to ',1,' and celebrate the ',2,'.'],
+ b:[{o:[['sinagoga','synagogue'],['iglesia','church']],a:1,w:['La sinagoga es donde rezan los judíos.','A synagogue is where Jewish people pray.']},
+    {o:[['comer','eat'],['rezar','pray']],a:1,w:['Comer está muy bien, ¡pero a la iglesia vamos a rezar!','Eating is great, but we go to church to pray!']},
+    {o:[['eucaristía','Eucharist'],['nochevieja','New Year\'s Eve']],a:0,w:['Nochevieja es la fiesta del 31 de diciembre.','New Year\'s Eve is the party on 31 December.']}]};
+let fDone=[],fWrong={},fMsg=null;
+function fStart(){fDone=[];fWrong={};fMsg=null;renderFill()}
+function renderFill(){const li=lang==='en'?1:0;
+ $('#fill').innerHTML=FILL[lang].map(x=>{if(typeof x==='string')return esc(x);const b=FILL.b[x];
+  if(fDone[x])return `<b class="filled">${esc(b.o[b.a][li])}</b>`;
+  return `<span class="blank">${b.o.map((o,k)=>`<button class="opt${fWrong[x+'-'+k]?' wrong':''}" data-fb="${x}" data-fo="${k}">${esc(o[li])}</button>`).join('')}</span>`}).join('');
+ const fb=$('#fillFb');fb.hidden=!fMsg;if(fMsg){fb.className='fb'+(fMsg[0]?' ok':'');fb.textContent=fMsg[1]()}}
+function pickFill(x,k){if(fDone[x]||fWrong[x+'-'+k])return;const b=FILL.b[x],who=nm(T);
+ if(k===b.a){fDone[x]=true;addPts(T,1);const all=FILL.b.every((_,i)=>fDone[i]);
+  fMsg=[1,()=>(all?L('¡Perfecto! Los cristianos se reúnen en la iglesia para rezar y celebrar la eucaristía. ','Perfect! Christians gather in the church to pray and celebrate the Eucharist. '):L('¡Bien! ','Well done! '))+'+1 '+who]}
+ else{fWrong[x+'-'+k]=true;fMsg=[0,()=>L(b.w[0],b.w[1])]}
+ nextTurn();renderFill()}
+
+/* ===== Verdadero o falso ===== */
+const VF=[
+ [['El edificio de la iglesia es la casa de Dios.','The church building is God\'s house.'],true,['Sí: es el templo donde nos reunimos y donde está Jesús en el sagrario.','Yes: it is where we gather and where Jesus is in the tabernacle.']],
+ [['Dios solo está en la iglesia.','God is only in church.'],false,['Dios está en todas partes: en tu casa, en el colegio, en el parque.','God is everywhere: at home, at school, in the park.']],
+ [['Los niños no pueden entrar en la iglesia.','Children can\'t go into church.'],false,['¡Claro que pueden! Jesús dijo: «Dejen que los niños vengan a mí».','Of course they can! Jesus said: "Let the little children come to me".']],
+ [['Las catedrales y las ermitas son iglesias.','Cathedrals and chapels are churches.'],true,['Sí: grandes o pequeñas, todas son iglesias.','Yes: big or small, they are all churches.']],
+ [['La iglesia es el templo de los cristianos.','A church is where Christians gather to worship.'],true,['Sí: es donde los cristianos nos reunimos a rezar y celebrar.','Yes: it is where we Christians gather to pray and celebrate.']],
+ [['La iglesia es el lugar donde vivió Jesús.','The church is the place where Jesus lived.'],false,['Jesús vivió en Nazaret hace 2000 años. La iglesia es donde lo encontramos hoy.','Jesus lived in Nazareth 2000 years ago. Church is where we meet him today.']],
+ [['La Iglesia es la familia de los cristianos.','The Church is the family of Christians.'],true,['Sí: todos los bautizados formamos la gran familia de Jesús.','Yes: all the baptised make up Jesus\' big family.']],
+ [['El Papa es el sucesor de san Pedro.','The Pope is Saint Peter\'s successor.'],true,['Sí: hoy es el Papa León XIV.','Yes: today it is Pope Leo XIV.']],
+ [['Los anglicanos siguen al Papa.','Anglicans follow the Pope.'],false,['Son hermanos cristianos, pero no siguen al Papa.','They are fellow Christians, but they don\'t follow the Pope.']]];
+let vfRes=[],vfWho=[];
+function vfStart(){vfRes=[];vfWho=[];renderVF()}
+function renderVF(){const li=lang==='en'?1:0,ok=vfRes.filter(x=>x===1).length,done=vfRes.filter(x=>x!==undefined).length;
+ $('#vfScore').textContent=`${ok} ${L('de','out of')} ${VF.length}`+(done===VF.length?(ok===VF.length?L(' · ¡Perfecto!',' · Perfect!'):L(' · ¡Muy bien!',' · Well done!')):'');
+ $('#vf').innerHTML=VF.map((q,i)=>{const r=vfRes[i];
+  return `<div class="vfrow${r===1?' ok':r===0?' no':''}"><p>${i+1}. ${esc(q[0][li])}</p>${r===undefined?`<button class="vbtn" data-vf="${i}" data-a="1" aria-label="${L('Verdadero','True')}">${L('V','T')}</button><button class="vbtn" data-vf="${i}" data-a="0" aria-label="${L('Falso','False')}">F</button>`:''}${r!==undefined?`<span class="vwhy">${r?L('¡Correcto! +1 '+esc(vfWho[i])+'. ','Correct! +1 '+esc(vfWho[i])+'. '):L('Era '+(q[1]?'verdadero':'falso')+'. ','It was '+(q[1]?'true':'false')+'. ')}${esc(q[2][li])}</span>`:''}</div>`}).join('')}
+function pickVF(i,a){if(vfRes[i]!==undefined)return;const ok=(a===1)===VF[i][1];vfRes[i]=ok?1:0;vfWho[i]=nm(T);if(ok)addPts(T,1);nextTurn();renderVF()}
+
+/* ===== Ordena las letras ===== */
+const WORDS={es:['IGLESIA',['G','L','I','A','E','S','I']],en:['CHURCH',['R','C','H','U','H','C']]};
+let typed=[],lMsg=null,lWon=false;
+function lStart(){typed=[];lMsg=null;lWon=false;renderLetras()}
+function renderLetras(){const [W,LET]=WORDS[lang];const sl=$('#slots');sl.className='slots'+(lWon?' won':'');
+ sl.innerHTML=W.split('').map((_,i)=>`<div class="slot">${typed[i]!==undefined?LET[typed[i]]:''}</div>`).join('');
+ $('#tiles').innerHTML=LET.map((l,i)=>`<button class="tile${typed.includes(i)?' used':''}" data-tile="${i}">${l}</button>`).join('');
+ const fb=$('#letrasFb');fb.hidden=!lMsg;if(lMsg){fb.className='fb'+(lWon?' ok':'');fb.textContent=lMsg()}}
+function pickTile(i){const [W,LET]=WORDS[lang];if(lWon||typed.includes(i)||typed.length>=W.length)return;typed.push(i);
+ if(typed.length===W.length){const who=nm(T);
+  if(typed.map(k=>LET[k]).join('')===W){lWon=true;addPts(T,1);lMsg=()=>L('¡IGLESIA! La familia de los cristianos y la casa de Dios. +1 ','CHURCH! The family of Christians and God\'s house. +1 ')+who}
+  else{lMsg=()=>L('Casi… pasa el turno. ¡Prueba otra vez!','Nearly… the turn passes. Try again!');setTimeout(()=>{if(!lWon){typed=[];renderLetras()}},1400);const s=$('#slots');s.classList.add('bad')}
+  nextTurn()}
+ renderLetras();if(!lWon&&typed.length===W.length)$('#slots').classList.add('bad')}
+
+/* ===== Crucigrama DISCÍPULOS ===== */
+const CW=[[['Confesamos la fe recibida de los apóstoles en el…','We profess the faith we received from the apostles in the…'],'CREDO',3,[0],'the Creed'],
+ [['Llamamos Madre de Dios a la Virgen…','We call the Virgin … the Mother of God'],'MARIA',3,[],'Mary'],
+ [['Celebramos la Última Cena en la…','We celebrate the Last Supper in the…'],'EUCARISTIA',6,[],'the Eucharist'],
+ [['Celebramos la fe y la amistad de Jesús en los…','We celebrate our faith and Jesus\' friendship in the…'],'SACRAMENTOS',2,[0],'the sacraments'],
+ [['Formamos parte de la familia de Jesús en la…','We are part of Jesus\' family in the…'],'IGLESIA',0,[],'the Church'],
+ [['Intentamos amarnos y ayudarnos con los…','We try to love and help our…'],'COMPAÑEROS',3,[0],'classmates'],
+ [['Rezamos la oración que Jesús enseñó: el…','We pray the prayer Jesus taught us: the…'],'PADRENUESTRO',6,[],'Our Father'],
+ [['Vivimos la fe en Jesús con…','We live our faith in Jesus with…'],'ALEGRIA',1,[],'joy'],
+ [['Somos enviados al mundo como…','We are sent into the world as…'],'HERMANOS',6,[0],'brothers and sisters'],
+ [['Confiamos y queremos a…','We trust and love…'],'JESUS',2,[],'Jesus']];
+const maxK=Math.max(...CW.map(r=>r[2])),cols=maxK+1+Math.max(...CW.map(r=>r[1].length-r[2]-1));
+let cwSolved=new Set(),cwSel=-1,cwMsg=null;
+function buildCW(){const g=$('#cw');g.style.gridTemplateColumns='repeat('+cols+',auto)';let h='';
+ CW.forEach((r,ri)=>{const off=maxK-r[2];for(let c=0;c<cols;c++){const k=c-off;
+  if(k>=0&&k<r[1].length)h+=`<div class="cell box${k===r[2]?' key':''}" data-r="${ri}" data-k="${k}">${k===r[2]||r[3].includes(k)?r[1][k]:''}</div>`;else h+='<div class="cell"></div>'}});
+ g.innerHTML=h}
+function cwStart(){cwSolved=new Set();cwSel=-1;cwMsg=null;buildCW();renderCW()}
+function renderCW(){const li=lang==='en'?1:0;
+ $('#clues').innerHTML=CW.map((r,ri)=>`<button class="cl${ri===cwSel?' on':''}${cwSolved.has(ri)?' solved':''}" data-cl="${ri}"><span class="n">${ri+1}</span><span>${esc(r[0][li])}${cwSolved.has(ri)?` <b>${r[1]}</b>${lang==='en'?' ('+esc(r[4])+')':''}`:''}</span></button>`).join('')+`<p class="hint">${L('Toca una pista. Las casillas amarillas forman: DISCÍPULOS.','Tap a clue. The yellow squares spell DISCÍPULOS (disciples). The words are in Spanish!')}</p>`;
+ $$('#cw .cell[data-r]').forEach(c=>c.classList.toggle('hot',+c.dataset.r===cwSel));
+ const a=$('#cwAct');
+ if(cwSel>=0&&!cwSolved.has(cwSel))a.innerHTML=`<div class="qcard" style="gap:10px"><span class="num">${L('Pista','Clue')} ${cwSel+1} · ${esc(nm(T))}</span><p style="font-weight:800">${esc(CW[cwSel][0][li])}</p><div class="row"><button class="btn yes sm" data-cw="1">${L('✓ Acertó · +1','✓ Right · +1')}</button><button class="btn no sm" data-cw="0">${L('✗ No acertó','✗ Not this time')}</button></div></div>`;
+ else a.innerHTML=cwMsg?`<p class="fb${cwMsg[0]?' ok':''}">${esc(cwMsg[1]())}</p>`:'';
+ if(cwSolved.size===CW.length)a.innerHTML=`<p class="fb ok">${L('¡Crucigrama completo! DISCÍPULOS de Jesús.','Crossword complete! DISCÍPULOS: disciples of Jesus.')}</p>`}
+function solveRow(ri,anim){if(cwSolved.has(ri))return;cwSolved.add(ri);$$(`#cw .cell[data-r="${ri}"]`).forEach((c,j)=>setTimeout(()=>{c.textContent=CW[ri][1][+c.dataset.k];if(anim)c.classList.add('pop')},anim?j*60:0))}
+function cwAnswer(v){if(cwSel<0||cwSolved.has(cwSel))return;const ri=cwSel,who=nm(T);if(v)addPts(T,1);solveRow(ri,true);
+ cwMsg=[v,()=>(v?L('¡Bien! +1 ','Well done! +1 ')+who+'. ':'')+CW[ri][1]+(lang==='en'?' = '+CW[ri][4]:'')];cwSel=-1;nextTurn();renderCW()}
+
+/* ===== Preguntas orales ===== */
+const OR={
+ A:[['¿Qué es la iglesia con minúscula?','What is a church with a small "c"?','El edificio: la casa de Dios, donde nos reunimos a rezar.','The building: God\'s house, where we gather to pray.'],
+  ['¿Y la Iglesia con mayúscula?','And the Church with a capital "C"?','Las personas: la gran familia de todos los bautizados, unidos a Jesús.','The people: the big family of all the baptised, united with Jesus.'],
+  ['¿De qué palabra griega viene «iglesia» y qué quiere decir?','Which Greek word does the Spanish «iglesia» come from, and what does it mean?','De «ekklesía»: asamblea, gente convocada.','From "ekklesía": an assembly, people called together.'],
+  ['¿Quién es la Cabeza de la Iglesia?','Who is the Head of the Church?','Jesús.','Jesus.'],
+  ['¿Qué significa «católica»?','What does "catholic" mean?','Universal: para todos, de todos los países.','Universal: for everyone, from every country.'],
+  ['¿A cuántos apóstoles eligió Jesús?','How many apostles did Jesus choose?','A doce.','Twelve.'],
+  ['¿Qué quiere decir el nombre «Pedro»?','What does the name "Peter" mean?','Piedra, roca.','Rock, stone.'],
+  ['¿Qué le dijo Jesús a Pedro?','What did Jesus say to Peter?','«Tú eres Pedro, y sobre esta piedra edificaré mi Iglesia» (Mt 16, 18).','"You are Peter, and on this rock I will build my Church" (Mt 16:18).'],
+  ['¿En qué ciudad guió Pedro a los cristianos al final de su vida?','In which city did Peter lead the Christians at the end of his life?','En Roma. Fue el primer Papa.','In Rome. He was the first Pope.']],
+ B:[['¿Para qué existe la Iglesia?','What is the Church for?','Para que todos conozcan a Jesús.','So that everyone can get to know Jesus.'],
+  ['En el tren de la Iglesia, ¿quién es la locomotora?','On the Church train, who is the engine?','Jesús: él nos guía.','Jesus: he guides us.'],
+  ['¿Cómo nos subimos al tren?','How do we get on the train?','Con el bautismo.','Through baptism.'],
+  ['¿Cómo seguimos dentro del tren?','How do we stay on the train?','Yendo a misa, rezando, aprendiendo y ayudando.','By going to Mass, praying, learning and helping.'],
+  ['Di un vagón y su tarea.','Name a carriage and its job.','Catequesis = anunciar · Eucaristía = celebrar · Cáritas = servir.','Catechesis = announce · Eucharist = celebrate · Caritas = serve.'],
+  ['¿Cuáles son las cuatro palabras del Credo sobre la Iglesia?','What are the four words in the Creed about the Church?','Una, santa, católica y apostólica.','One, holy, catholic and apostolic.'],
+  ['¿Cómo se llama el Papa hoy?','What is the Pope called today?','León XIV.','Leo XIV.'],
+  ['¿De quién es sucesor el Papa?','Whose successor is the Pope?','De san Pedro.','Saint Peter\'s.'],
+  ['¿Quiénes son los sucesores de los apóstoles?','Who are the successors of the apostles?','Los obispos.','The bishops.'],
+  ['¿El Papa es un jefe que manda?','Is the Pope a boss who gives orders?','No: es un pastor que sirve.','No: he is a shepherd who serves.']],
+ C:[['¿Los anglicanos creen en Jesús?','Do Anglicans believe in Jesus?','Sí, y están bautizados: son nuestros hermanos cristianos.','Yes, and they are baptised: they are our Christian brothers and sisters.'],
+  ['¿Cómo se llama la Iglesia anglicana aquí en Inglaterra?','What is the Anglican Church here in England called?','Church of England (Iglesia de Inglaterra).','The Church of England.'],
+  ['¿Los anglicanos siguen al Papa?','Do Anglicans follow the Pope?','No. En Inglaterra, su gobernador supremo es el rey Carlos III.','No. In England, their Supreme Governor is King Charles III.'],
+  ['¿Quién es la obispa principal de la Iglesia de Inglaterra?','Who is the senior bishop of the Church of England?','La arzobispa de Canterbury, Sarah Mullally.','The Archbishop of Canterbury, Sarah Mullally.'],
+  ['¿Por qué se separaron en 1534?','Why did they separate in 1534?','El rey Enrique VIII quería anular su matrimonio; el Papa no lo aceptó y el rey separó a la Iglesia de Inglaterra del Papa.','King Henry VIII wanted his marriage annulled; the Pope did not agree, so the King separated the Church of England from the Pope.'],
+  ['¿Cómo sé si una iglesia de Londres es católica?','How can I tell if a church in London is Catholic?','Miro el cartel de la puerta: «Catholic» o «Roman Catholic».','I look at the sign on the door: "Catholic" or "Roman Catholic".'],
+  ['¿Qué pedimos a Dios para todos los cristianos?','What do we ask God for all Christians?','La unidad: «Que todos sean uno».','Unity: "That they may all be one".']],
+ D:[['¿Qué hacemos al entrar en la iglesia?','What do we do as we come into church?','Mojamos los dedos en agua bendita y hacemos la señal de la cruz.','We dip our fingers in holy water and make the sign of the cross.'],
+  ['¿Para qué sirve el altar?','What is the altar for?','Es la mesa donde el sacerdote celebra la misa.','It is the table where the priest celebrates Mass.'],
+  ['¿Desde dónde se lee la Palabra de Dios?','Where is God\'s Word read from?','Desde el ambón.','From the ambo.'],
+  ['¿Qué se guarda en el sagrario?','What is kept in the tabernacle?','La Eucaristía: Jesús está presente.','The Eucharist: Jesus is present.'],
+  ['¿Qué nos dice la lámpara encendida junto al sagrario?','What does the lit lamp by the tabernacle tell us?','Que Jesús está en el sagrario. Por eso hacemos una genuflexión.','That Jesus is in the tabernacle. That is why we genuflect.'],
+  ['Si Dios está en todas partes, ¿por qué vamos a la iglesia?','If God is everywhere, why do we go to church?','Para encontrarnos con Jesús, escuchar su Palabra, rezar juntos y celebrar el domingo.','To meet Jesus, hear his Word, pray together and celebrate Sunday.'],
+  ['¿Por qué el domingo es especial?','Why is Sunday special?','Es el día del Señor: el día en que Jesús resucitó.','It is the Lord\'s Day: the day Jesus rose from the dead.'],
+  ['¿Los niños pueden entrar en la iglesia?','Can children go into church?','¡Claro! Jesús dijo: «Dejen que los niños vengan a mí» (Mc 10, 14).','Of course! Jesus said: "Let the little children come to me" (Mk 10:14).']],
+ E:[['¿Quiénes son los discípulos de Jesús?','Who are Jesus\' disciples?','Los cristianos de ayer, de hoy y de mañana: ¡nosotros también!','The Christians of yesterday, today and tomorrow: us too!'],
+  ['Di un discípulo de hoy y qué hace.','Name a disciple today and what they do.','Catequistas, misioneros, personas que ayudan, los que hacen bien su trabajo…','Catechists, missionaries, people who help, people who do their job well…'],
+  ['¿Qué misionero de hoy vivió muchos años en Perú?','Which missionary of today lived in Peru for many years?','El Papa León XIV.','Pope Leo XIV.'],
+  ['¿Por qué le gustaba el fútbol al Papa Francisco?','Why did Pope Francis like football?','Porque es un equipo: si uno juega solo para él, pierde.','Because it\'s a team: if someone plays only for himself, the team loses.'],
+  ['¿Qué puedes hacer tú en la parroquia?','What can you do in the parish?','Ser monaguillo, cantar en el coro, ayudar a un niño nuevo…','Be an altar server, sing in the choir, help a new child…'],
+  ['¿Qué talento tienes tú para ayudar?','What talent do you have for helping?','Toda respuesta sincera vale: cantar, dibujar, hablar dos idiomas…','Any honest answer counts: singing, drawing, speaking two languages…']]};
+const OS2={};Object.keys(OR).forEach(k=>OS2[k]={i:0,show:false,res:[]});
+function renderOral(k){const box=$(`[data-oral="${k}"]`);if(!box)return;const o=OS2[k],Q=OR[k];
+ const bar=`<div class="qbar">${Q.map((q,i)=>`<i class="${o.res[i]===1?'ok':o.res[i]===0?'no':''}${i===o.i?' now':''}"></i>`).join('')}</div>`;
+ if(o.i>=Q.length){const ok=o.res.filter(x=>x===1).length;box.innerHTML=`<div class="qcard"><p class="txt">${L(`¡Ronda terminada! ${ok} de ${Q.length} aciertos.`,`Round finished! ${ok} out of ${Q.length} right.`)}</p><div class="row"><button class="btn" data-oagain="${k}">${L('Repetir la ronda','Play the round again')}</button></div></div>${bar}`;return}
+ const q=Q[o.i];
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${o.i+1} / ${Q.length} · ${esc(nm(T))}</span><p class="txt">${esc(L(q[0],q[1]))}</p>${o.show?`<p class="ans">${esc(L(q[2],q[3]))}</p>`:''}</div><div class="row">${o.show?`<button class="btn yes" data-ok="${k}" data-v="1">${L('✓ Acertó · +1','✓ Right · +1')}</button><button class="btn no" data-ok="${k}" data-v="0">${L('✗ No acertó','✗ Not this time')}</button>`:`<button class="btn" data-show="${k}">${L('Ver respuesta','See answer')}</button>`}</div>${bar}`}
+function renderOrals(){Object.keys(OR).forEach(renderOral)}
+
+/* ===== Gran concurso ===== */
+const QZ=[
+ [['¿Qué es la Iglesia con mayúscula?','What is the Church with a capital "C"?'],[['La familia de los bautizados, unidos a Jesús','The family of the baptised, united with Jesus'],['Solo el edificio','Only the building'],['Un club de fútbol','A football club']]],
+ [['¿Qué quiere decir el nombre «Pedro»?','What does the name "Peter" mean?'],[['Piedra','Rock'],['Pastor','Shepherd'],['Rey','King']]],
+ [['¿Qué significa «católica»?','What does "catholic" mean?'],[['Universal: para todos','Universal: for everyone'],['Solo para un país','Only for one country'],['Muy antigua','Very old']]],
+ [['¿Quién es la locomotora del tren de la Iglesia?','Who is the engine of the Church train?'],[['Jesús','Jesus'],['Los catequistas','The catechists'],['El tren no tiene locomotora','The train has no engine']]],
+ [['¿Cómo nos subimos al tren de la Iglesia?','How do we get on the Church train?'],[['Con el bautismo','Through baptism'],['Comprando un billete','By buying a ticket'],['Al cumplir 10 años','By turning 10']]],
+ [['¿Qué decimos de la Iglesia en el Credo?','What do we say about the Church in the Creed?'],[['Que es una, santa, católica y apostólica','That it is one, holy, catholic and apostolic'],['Que es grande, rica y famosa','That it is big, rich and famous'],['Que es solo para los mayores','That it is only for grown-ups']]],
+ [['¿Cómo se llama el Papa hoy?','What is the Pope called today?'],[['León XIV','Leo XIV'],['Pedro II','Peter II'],['Juan XXIV','John XXIV']]],
+ [['¿Quién es el Papa?','Who is the Pope?'],[['El sucesor de san Pedro, un pastor que sirve','Saint Peter\'s successor, a shepherd who serves'],['Un rey que manda en todos los países','A king who rules every country'],['El alcalde de Roma','The mayor of Rome']]],
+ [['¿Por qué se separó la Iglesia de Inglaterra del Papa en 1534?','Why did the Church of England separate from the Pope in 1534?'],[['El rey Enrique VIII quería anular su matrimonio y el Papa no lo aceptó','King Henry VIII wanted his marriage annulled and the Pope did not agree'],['Porque el Papa se mudó a Londres','Because the Pope moved to London'],['Por un partido de fútbol','Because of a football match']]],
+ [['¿Qué nos avisa que Jesús está en el sagrario?','What tells us that Jesus is in the tabernacle?'],[['La lámpara encendida','The lit lamp'],['Las campanas','The bells'],['La vidriera','The stained-glass window']]],
+ [['¿Dónde nos bautizan?','Where are we baptised?'],[['En la pila bautismal','At the font'],['En el confesionario','In the confessional'],['En el ambón','At the ambo']]],
+ [['¿Por qué es especial el domingo?','Why is Sunday special?'],[['Es el día del Señor: Jesús resucitó','It is the Lord\'s Day: Jesus rose again'],['Porque no hay colegio','Because there\'s no school'],['Porque es el último día de la semana','Because it is the last day of the week']]]];
+let QO=[],qi=0,qph='ask',qres=[];
+function qStart(){QO=QZ.map(()=>shuffle([0,1,2]));qi=0;qph='ask';qres=[];renderQuiz()}
+function renderQuiz(){renderTurns();renderRankSide();renderQbar();
+ const box=$('#quiz');
+ if(qi>=QZ.length){const r=ranking(),top=r[0].p,w=r.filter(x=>x.p===top).map(x=>nm(x.i));
+  box.innerHTML=`<div class="qcard" data-fam="g"><p class="win">${top>0?(w.length>1?L('¡Empate! Ganan ','It\'s a tie! The winners are ')+esc(w.join(L(' y ',' and '))):L('¡Gana ','The winner is ')+esc(w[0])+'!'):L('¡Terminamos!','We\'re done!')}</p><p class="hint">${L('Verde = a la primera · Amarillo = de rebote','Green = first try · Yellow = rebound')}</p><div class="row"><button class="btn" id="qAgain">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const q=QZ[qi];
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${qi+1} / ${QZ.length} · ${esc(nm(T))}</span><p class="txt">${esc(L(q[0][0],q[0][1]))}</p></div><div class="opts">${QO[qi].map(o=>`<button class="op" data-op="${o}">${esc(L(q[1][o][0],q[1][o][1]))}</button>`).join('')}</div><div id="qfb"></div>`;qph='ask'}
+function renderQbar(){$('#qbar').innerHTML=QZ.map((q,i)=>`<i class="${qres[i]===1?'ok':qres[i]===2?'half':''}${i===qi?' now':''}"></i>`).join('')}
+function pickQ(b){if(qph!=='ask')return;const o=+b.dataset.op;$$('.op').forEach(x=>x.disabled=true);
+ if(o===0){b.classList.add('ok');qres[qi]=1;addPts(T,1);qph='done';$('#qfb').innerHTML=`<p class="fb ok">${L('¡Correcto! +1 punto para ','Correct! +1 point for ')}${esc(nm(T))}.</p>${nextBtn()}`}
+ else{b.classList.add('bad');qph='steal';
+  $('#qfb').innerHTML=`<p class="fb">${L('¡Casi! ¿Alguien más lo sabe? Toca su nombre:','Nearly! Does anyone else know? Tap their name:')}</p><div class="chips" style="margin-top:8px">${P.map((p,i)=>i===T?'':`<button class="chip" data-st="${i}">${esc(nm(i))}</button>`).join('')}<button class="chip none" data-st="-1">${L('Nadie','Nobody')}</button></div>`}
+ renderQbar()}
+function steal(i){if(qph!=='steal')return;qph='done';$('.op[data-op="0"]').classList.add('ok');
+ if(i>=0){qres[qi]=2;addPts(i,1)}
+ $('#qfb').innerHTML=`<p class="fb ok">${i>=0?L('¡Punto de rebote para ','Rebound point for ')+esc(nm(i))+'!':L('La respuesta correcta está en verde.','The right answer is in green.')}</p>${nextBtn()}`;renderQbar()}
+const nextBtn=()=>`<div class="row" style="margin-top:10px"><button class="btn" id="qNext">${qi<QZ.length-1?L('Siguiente →','Next →'):L('Ver quién gana →','See who wins →')}</button></div>`;
+
+/* ===== Compromiso ===== */
+const FAM=[['Explica a tus papás qué significa el tren de la Iglesia.','Explain to your parents what the Church train means.'],['Piensen juntos qué hacen en familia que los muestra como discípulos de Jesús.','Think together about what you do as a family that shows you are disciples of Jesus.'],['Lean juntos tu carta a Jesús como una oración.','Read your letter to Jesus together as a prayer.'],['Pregunta en tu parroquia qué actividades hacen como discípulos de Jesús y escríbelo en tu cuaderno.','Ask in your parish what activities they do as disciples of Jesus and write it in your exercise book.']];
+const famOn=new Set(store.get('fam',[]));
+function renderFam(){$('#fam').innerHTML=FAM.map((c,i)=>`<button class="ck${famOn.has(i)?' on':''}" data-ck="${i}"><span class="bx"></span>${esc(L(c[0],c[1]))}</button>`).join('')}
+let commitTxt=store.get('commit','');
+function renderCommit(){const i=$('#commitIn');i.placeholder=L('ayudar a un compañero nuevo','help a new classmate');if(!i.value&&commitTxt)i.value=commitTxt;$('#commitOut').textContent=commitTxt?L('Mi compromiso: ','My commitment: ')+commitTxt:''}
+function renderCarta(){const t=$('#cartaIn'),d=[L('Querido Jesús: gracias porque…','Dear Jesus, thank you because…')];if(!t.value||t.value==='Querido Jesús: gracias porque…'||t.value==='Dear Jesus, thank you because…')t.value=d[0]}
+
+/* ===== Navegación ===== */
+const slides=$$('.slide'),stage=$('#stage');let cur=0,notesOn=false;
+$('#bars').innerHTML=slides.map((s,i)=>`<button class="bar" data-fam="${s.dataset.fam}" data-go="${i}" aria-label="${i+1}"></button>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));stage.dataset.fam=slides[cur].dataset.fam;
+ $$('.bar').forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('past',k<cur)});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
+ $('#where').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset[lang==='en'?'tEn':'tEs']}`;renderNote();
+ slides[cur].scrollTop=0;renderTurns();renderOrals();try{history.replaceState(null,'','#s'+cur)}catch(e){}}
+function renderNote(){const n=$('#notes');n.hidden=!notesOn;$('#noteBtn').classList.toggle('on',notesOn);
+ if(notesOn){n.innerHTML=`<h3>${L('Notas para la catequista','Notes for the catechist')}</h3><p></p>`;n.querySelector('p').textContent=slides[cur].dataset[lang==='en'?'noteEn':'noteEs']}}
+function renderAll(){renderPlayers();renderTurns();renderStories();renderMorph();renderTrain();renderExplore();renderGuess();renderFill();renderVF();renderLetras();renderCW();renderOrals();renderQuiz();renderFam();renderCommit();renderCarta();renderScore()}
+function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;store.set('lang',l);$$('[data-setlang]').forEach(b=>b.classList.toggle('on',b.dataset.setlang===l));typed=[];lMsg=null;lWon=false;renderAll();go(cur)}
+
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const sl=t.closest('[data-setlang]');if(sl){setLang(sl.dataset.setlang);return}
+ const fl=t.closest('.flip');if(fl){fl.classList.toggle('open');return}
+ const idea=t.closest('.idea');if(idea){idea.classList.toggle('on');return}
+ const mk=t.closest('.mark,.rung');if(mk){mk.classList.toggle('open');return}
+ const cq=t.closest('.cq');if(cq){cq.parentElement.classList.toggle('open');return}
+ const tb=t.closest('[data-tab]');if(tb){const s=tb.closest('.slide');$$('[data-tab]',s).forEach(x=>{x.classList.toggle('on',x===tb);$('#p-'+x.dataset.tab).hidden=x!==tb});renderTurns();if(tb.dataset.tab==='adivina')renderGuess();return}
+ const mo=t.closest('[data-more]');if(mo){const k=mo.dataset.more;stN[k]=Math.min(ST[k].length,stN[k]+1);renderStory(k);return}
+ const al=t.closest('[data-all]');if(al){const k=al.dataset.all;stN[k]=ST[k].length;renderStory(k);return}
+ const rs=t.closest('[data-rst]');if(rs){const k=rs.dataset.rst;stN[k]=1;renderStory(k);return}
+ const sh=t.closest('[data-show]');if(sh){OS2[sh.dataset.show].show=true;renderOral(sh.dataset.show);return}
+ const okb=t.closest('[data-ok]');if(okb){const k=okb.dataset.ok,o=OS2[k],v=+okb.dataset.v;o.res[o.i]=v;if(v)addPts(T,1);o.i++;o.show=false;nextTurn();renderOrals();return}
+ const oa=t.closest('[data-oagain]');if(oa){OS2[oa.dataset.oagain]={i:0,show:false,res:[]};renderOral(oa.dataset.oagain);return}
+ if(t.closest('#morph')){mi=(mi+1)%MORPH.length;renderMorph();return}
+ const wg=t.closest('#train .wagon');if(wg){wSel=+wg.dataset.w;renderTrain();return}
+ if(t.closest('#popeBtn')){$('#popeHidden').hidden=true;$('#popeShown').hidden=false;return}
+ const oi=t.closest('.obj');if(oi){const i=+oi.dataset.oi;if(oi.closest('#objects')){exSel=i;renderExplore()}else pickGuess(i);return}
+ if(t.closest('#gReset')){gStart();return}
+ const fo=t.closest('[data-fb]');if(fo){pickFill(+fo.dataset.fb,+fo.dataset.fo);return}
+ if(t.closest('#fillReset')){fStart();return}
+ const vb=t.closest('[data-vf]');if(vb){pickVF(+vb.dataset.vf,+vb.dataset.a);return}
+ if(t.closest('#vfReset')){vfStart();return}
+ const ti=t.closest('[data-tile]');if(ti){pickTile(+ti.dataset.tile);return}
+ if(t.closest('#letrasReset')){lStart();return}
+ const cl=t.closest('[data-cl]');if(cl){const ri=+cl.dataset.cl;if(!cwSolved.has(ri)){cwSel=ri;cwMsg=null;renderCW()}return}
+ const ce=t.closest('#cw .cell[data-r]');if(ce){const ri=+ce.dataset.r;if(!cwSolved.has(ri)){cwSel=ri;cwMsg=null;renderCW()}return}
+ const cwb=t.closest('[data-cw]');if(cwb){cwAnswer(+cwb.dataset.cw);return}
+ if(t.closest('#cwAll')){CW.forEach((_,i)=>solveRow(i,true));cwSel=-1;renderCW();return}
+ if(t.closest('#cwReset')){cwStart();return}
+ const op=t.closest('.op');if(op){pickQ(op);return}
+ const st=t.closest('[data-st]');if(st){steal(+st.dataset.st);return}
+ if(t.closest('#qNext')){qi++;qph='ask';nextTurn();renderQuiz();return}
+ if(t.closest('#qAgain')){qStart();return}
+ const ck=t.closest('[data-ck]');if(ck){const i=+ck.dataset.ck;famOn.has(i)?famOn.delete(i):famOn.add(i);store.set('fam',[...famOn]);renderFam();return}
+ if(t.closest('#cartaBtn')){$('#cartaText').textContent=$('#cartaIn').value.trim()||L('Querido Jesús: gracias porque…','Dear Jesus, thank you because…');$('#cartaOut').hidden=false;return}
+ const sp=t.closest('[data-sp]');if(sp){addPts(+sp.dataset.sp,+sp.dataset.d);return}
+ if(t.closest('#zero')){P.forEach(p=>p.p=0);saveP();renderScore();renderRankSide();return}
+ if(t.closest('#scClose')){scoreOn=false;renderScore();return}
+});
+$('#commitForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#commitIn').value.trim();if(!v){$('#commitOut').textContent=L('Escribe tu compromiso primero.','Write your commitment first.');return}commitTxt=v;store.set('commit',v);renderCommit()});
+$('#pgrid').addEventListener('input',e=>{const i=+e.target.dataset.pi;if(P[i]){P[i].n=e.target.value;saveP();renderTurns();renderRankSide();if(scoreOn)renderScore()}});
+$('#pgrid').addEventListener('change',()=>{renderOrals();renderQuiz();renderGuess();renderCW()});
+$('#pM').addEventListener('click',()=>{if(P.length>1){P.pop();saveP();T%=P.length;renderPlayers();renderTurns();renderRankSide();renderScore()}});
+$('#pP').addEventListener('click',()=>{if(P.length<20){P.push({n:'',p:0});saveP();renderPlayers();renderTurns();renderRankSide();renderScore()}});
+$('#qReset').addEventListener('click',qStart);
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#noteBtn').addEventListener('click',()=>{notesOn=!notesOn;if(notesOn){scoreOn=false;renderScore()}renderNote()});
+$('#scoreBtn').addEventListener('click',()=>{scoreOn=!scoreOn;if(scoreOn){notesOn=false;renderNote()}renderScore()});
+$('#langBtn').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.target.closest('input,textarea,.train-wrap,.cw-wrap')?null:e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+for(const tm of $$('.timer')){let left=+tm.dataset.sec,tid=null;const tt=$('.tt',tm);
+ const show=()=>{tt.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+ tm.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const v=b.dataset.tm;
+  if(v==='go'){if(tid){clearInterval(tid);tid=null;tm.classList.remove('run')}else{tm.classList.remove('done');tid=setInterval(()=>{left--;show();if(left<=0){clearInterval(tid);tid=null;tm.classList.remove('run');tm.classList.add('done');left=0;show()}},1000);tm.classList.add('run')}}
+  else{left=Math.max(60,left+ +v);show()}});show()}
+stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}});
+gStart();fStart();vfStart();lStart();cwStart();qStart();
+const h=parseInt((location.hash||'').replace('#s',''),10);cur=isNaN(h)?0:h;
+setLang(lang);
+}
+</script>
+</body>
+</html>
