@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Navidad: Dios se hace niño</title>
+<meta name="claude:search" content="Clase bilingüe de catequesis (español e inglés) sobre la Navidad para niños de 8 a 10 años, para proyectar desde un iPad. Recorre a María, la Anunciación, a José, el viaje a Belén y la noche de Navidad con juegos por turnos, un belén que se arma tocando y un gran concurso con marcador y nombres editables. Termina con ideas para dibujar una tarjeta navideña.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Mismo sistema que «Adviento» y «Repaso: los 10 mandamientos».
+   amarillo = Navidad / estrella · azul = María · verde = José y Belén · violeta = juegos · melocotón = ángeles */
+:root{
+  --bg:#EDF1EC; --surface:#FCFCF8; --ink:#22323B; --soft:#56656D; --line:#D4DCD2;
+  --ama:#F4E1A1; --ama-d:#7A5C0C; --azu:#CBDEEB; --azu-d:#2F5F80; --ver:#CDE2C3; --ver-d:#33693D;
+  --vio:#DCD5EC; --vio-d:#5B3F8C; --peach:#F4D4C3; --peach-d:#9A4A2E; --gold:#F2C94C;
+  --accent:#2F5F80; --accent-ink:#FFFFFF; --good:#2D7A4C; --shadow:rgba(34,50,59,.10);
+  --f-disp:'Baloo 2','Trebuchet MS',Verdana,sans-serif; --f-body:'Nunito',Verdana,'Segoe UI',sans-serif; --f-hand:'Caveat','Comic Sans MS',cursive;
+  --t-h2:clamp(1.9rem,4vw,3.3rem); --t-h3:clamp(1.2rem,2vw,1.7rem);
+  --t-body:clamp(1.05rem,1.55vw,1.38rem); --t-small:clamp(.92rem,1.12vw,1.06rem); --t-hand:clamp(1.5rem,2.6vw,2.2rem); --r:24px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#9CC3DE; --accent-ink:#10202A; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --ama:#5A4C1F; --ama-d:#EBD48A; --azu:#29465A; --azu-d:#A9CBE3; --ver:#2E4B33; --ver-d:#A8D4A0; --vio:#413B58; --vio-d:#CDBFF0; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#9CC3DE; --accent-ink:#10202A; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+html[data-lang="es"] .en,html[data-lang="en"] .es{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(18px,3.4vw,52px) clamp(16px,5vw,84px) clamp(22px,3vw,40px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.stage::before{content:"";position:absolute;width:min(46vw,620px);aspect-ratio:1;right:-12vw;top:-16vw;border-radius:58% 42% 52% 48%/46% 54% 46% 54%;background:var(--tint,var(--ama));opacity:.55;pointer-events:none;transition:background .6s}
+.stage::after{content:"";position:absolute;width:min(30vw,380px);aspect-ratio:1.2;left:-10vw;bottom:-14vw;border-radius:42% 58% 46% 54%/56% 44% 56% 44%;background:var(--tint,var(--ama));opacity:.35;pointer-events:none;transition:background .6s}
+[data-fam="n"]{--tint:var(--ama);--famd:var(--ama-d)}
+[data-fam="m"]{--tint:var(--azu);--famd:var(--azu-d)}
+[data-fam="j"]{--tint:var(--ver);--famd:var(--ver-d)}
+[data-fam="g"]{--tint:var(--vio);--famd:var(--vio-d)}
+[data-fam="a"]{--tint:var(--peach);--famd:var(--peach-d)}
+.inner{position:relative;z-index:1;width:100%;max-width:1360px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(12px,2vw,24px);flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--surface);box-shadow:0 2px 8px var(--shadow)}
+.pill.fam{background:var(--tint);color:var(--famd);box-shadow:none}
+.pill.time{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+.h2{font-size:var(--t-h2)}
+.lead{color:var(--soft);max-width:62ch}
+.hint{font-size:var(--t-small);color:var(--soft);font-weight:700}
+.card{background:var(--surface);border-radius:var(--r);padding:clamp(16px,2.2vw,26px);box-shadow:0 6px 22px var(--shadow);display:flex;flex-direction:column;gap:8px}
+.quote{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15;color:var(--famd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.6em 1.25em;font-weight:800;background:var(--accent);color:var(--accent-ink);min-height:50px}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px var(--shadow)}
+.btn.sm{min-height:44px;padding:.3em 1em;font-size:var(--t-small)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.split.sw{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media (max-width:820px){.split,.split.sw{grid-template-columns:minmax(0,1fr)}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tarjetas que se abren */
+.flip{border:0;border-radius:var(--r);padding:clamp(14px,2vw,22px);min-height:clamp(150px,17vw,210px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--surface);box-shadow:0 6px 22px var(--shadow);transition:background .3s,transform .2s}
+.flip:active{transform:scale(.97)}
+.flip .k{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--soft)}
+.flip h3{font-size:var(--t-h3);color:var(--famd)}
+.flip .b{display:none;font-weight:700;font-size:var(--t-small);line-height:1.3}
+.flip.open{background:var(--tint)}.flip.open .b{display:block}.flip.open .k{display:none}
+/* turno */
+.turnb{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.3em 1em;font-weight:800;font-size:var(--t-small);background:var(--accent);color:var(--accent-ink)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mode{border:0;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px;background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.mode.on{background:var(--accent);color:var(--accent-ink)}
+</style>
+
+<div class="app">
+<main class="stage" id="stage">
+
+<!-- 0 PORTADA -->
+<style>
+.hero{font-size:clamp(2.4rem,5.4vw,5rem);max-width:14ch}
+.hero em{font-style:normal;color:var(--accent);display:block}
+.seg{display:inline-flex;background:var(--surface);box-shadow:0 3px 12px var(--shadow);border-radius:999px;padding:3px;gap:2px}
+.segb{border:0;background:transparent;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px}
+.segb.on{background:var(--accent);color:var(--accent-ink)}
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stone{border:0;border-radius:52% 48% 46% 54%/56% 46% 54% 44%;aspect-ratio:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;box-shadow:0 6px 18px var(--shadow);text-align:center;transition:transform .25s;background:var(--tint);color:var(--famd)}
+.stone:hover{transform:translateY(-4px) rotate(-2deg)}
+.stone b{font-family:var(--f-disp);font-size:clamp(.85rem,1.3vw,1.12rem);line-height:1.05}
+.stone small{font-weight:800;font-size:clamp(.72rem,.95vw,.88rem);opacity:.8}
+.players{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:10px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid input{width:100%;border:2px solid var(--line);border-radius:14px;padding:.45em .7em;font-size:16px;font-weight:700;background:var(--bg);min-height:46px}
+.cnt{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
+.cnt button{border:0;border-radius:999px;background:var(--surface);min-width:46px;min-height:42px;font-weight:800;font-size:1.2rem}
+.cnt b{font-family:var(--f-disp);font-size:1.3rem;min-width:2ch;text-align:center}
+.starbig{width:clamp(110px,15vw,200px);height:auto;filter:drop-shadow(0 10px 18px var(--shadow))}
+</style>
+<section class="slide" data-fam="n" data-t-es="Inicio" data-t-en="Start" data-note-es="Clase de 1 hora sobre la Navidad, antes de que dibujen y pinten su tarjeta. Viene del libro grande, Parte 1 · Hecho 3 del Credo («concebido por obra y gracia del Espíritu Santo, nació de santa María Virgen»), preguntas 28 a 31 (pp. 48-54) y Lucas 2, 1-20. Antes de empezar: escribe los nombres de los niños aquí abajo (cambia el número con − y +). La clase tiene tres bloques (A: María, B: José y Belén, C: la Navidad). En cada bloque primero hay pantallas de «Contenido», donde tú explicas, y luego una de «Preguntas» con puntos. Al final, el Gran concurso; el botón «Puntos» de la barra de abajo te deja sumar o quitar puntos a mano (por ejemplo, por la tarjeta más bonita)." data-note-en="A 1-hour lesson on Christmas, before they draw and colour their card. Based on the big book, Part 1 · Fact 3 of the Creed ('conceived by the Holy Spirit, born of the Virgin Mary'), questions 28 to 31 (pp. 48-54) and Luke 2:1-20. Before you start: type the children's names below (change the number with − and +). The lesson has three blocks (A: Mary, B: Joseph and Bethlehem, C: Christmas). Each block first has 'Lesson' screens where you explain, then a 'Questions' screen with points. At the end, the Big quiz; the 'Points' button in the bottom bar lets you add or remove points by hand (for example, for the nicest card).">
+ <div class="inner" style="justify-content:center">
+  <div class="row" style="justify-content:space-between">
+   <span class="pill"><span class="es">Catequesis · Navidad</span><span class="en">Catechesis · Christmas</span></span>
+   <div class="seg" role="group" aria-label="Idioma / Language"><button class="segb" data-setlang="es">Español</button><button class="segb" data-setlang="en">English</button></div>
+  </div>
+  <div class="split">
+   <h1 class="hero"><span class="es">La Navidad <em>Dios se hace niño</em></span><span class="en">Christmas <em>God becomes a child</em></span></h1>
+   <div style="display:flex;justify-content:center"><svg class="starbig" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8 L118 82 L192 100 L118 118 L100 192 L82 118 L8 100 L82 82 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="100" r="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/></svg></div>
+  </div>
+  <div class="players">
+   <div class="row" style="justify-content:space-between"><b class="es">¿Quiénes juegan hoy?</b><b class="en">Who is playing today?</b>
+    <span class="cnt"><button id="pM" aria-label="−">−</button><b id="pN">8</b><button id="pP" aria-label="+">+</button></span></div>
+   <div class="pgrid" id="pgrid"></div>
+  </div>
+  <div class="stones">
+   <button class="stone" data-fam="n" data-go="1"><b><span class="es">Un mensaje del cielo</span><span class="en">A message from heaven</span></b><small><span class="es">Inicio</span><span class="en">Start</span> · 3 min</small></button>
+   <button class="stone" data-fam="m" data-go="2"><b><span class="es">¿Quién es María?</span><span class="en">Who is Mary?</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="m" data-go="3"><b><span class="es">La Anunciación</span><span class="en">The Annunciation</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="g" data-go="4"><b><span class="es">Preguntas A</span><span class="en">Questions A</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 4 min</small></button>
+   <button class="stone" data-fam="j" data-go="5"><b><span class="es">José</span><span class="en">Joseph</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="j" data-go="6"><b><span class="es">Camino a Belén</span><span class="en">To Bethlehem</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 5 min</small></button>
+   <button class="stone" data-fam="g" data-go="7"><b><span class="es">Preguntas B</span><span class="en">Questions B</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 5 min</small></button>
+   <button class="stone" data-fam="a" data-go="8"><b><span class="es">La noche de Navidad</span><span class="en">Christmas night</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 6 min</small></button>
+   <button class="stone" data-fam="n" data-go="9"><b><span class="es">¿Por qué celebramos?</span><span class="en">Why celebrate?</span></b><small><span class="es">Contenido</span><span class="en">Lesson</span> · 4 min</small></button>
+   <button class="stone" data-fam="g" data-go="10"><b><span class="es">Preguntas C</span><span class="en">Questions C</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 5 min</small></button>
+   <button class="stone" data-fam="g" data-go="11"><b><span class="es">Gran concurso</span><span class="en">Big quiz</span></b><small><span class="es">Puntos</span><span class="en">Points</span> · 10 min</small></button>
+   <button class="stone" data-fam="n" data-go="12"><b><span class="es">¡Mi tarjeta!</span><span class="en">My card!</span></b><small><span class="es">Después</span><span class="en">After</span></small></button>
+  </div>
+ </div>
+</section>
+
+<!-- 1 UN MENSAJE DEL CIELO -->
+<style>
+.msg{background:var(--surface);border-radius:28px 28px 28px 8px;border:2px solid var(--ink);padding:clamp(18px,2.6vw,30px);box-shadow:0 8px 26px var(--shadow);display:flex;flex-direction:column;gap:10px}
+.msg .from{font-weight:800;color:var(--soft);font-size:var(--t-small)}
+.msg .txt{font-family:var(--f-hand);font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.15}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.idea{border:0;border-radius:999px;padding:.45em 1em;font-weight:800;background:var(--surface);box-shadow:0 3px 12px var(--shadow);min-height:44px}
+.idea.on{background:var(--tint);color:var(--famd)}
+.creed{border-radius:var(--r);padding:clamp(14px,2vw,22px);background:var(--gold);color:#3B2A00;font-family:var(--f-disp);font-weight:700;font-size:clamp(1.2rem,2.2vw,1.8rem);line-height:1.2;border:3px dotted #FCFCF8;outline:3px solid var(--gold)}
+.creed small{display:block;font-family:var(--f-body);font-size:var(--t-small);font-weight:800;opacity:.8}
+</style>
+<section class="slide" data-fam="n" data-t-es="Un mensaje del cielo" data-t-en="A message from heaven" data-note-es="Para abrir (libro, recuadro de la p. 49). Lee el mensaje en voz alta como si acabara de llegar al celular. Este año el 24 de diciembre cae en jueves (el libro dice viernes). Pregunta: «¿Qué harían?». Deja que propongan y luego toca las ideas. Cierra con la frase del Credo de los Apóstoles: lo que pasó en Navidad es tan importante que lo rezamos en el Credo." data-note-en="Opening (book, box on p. 49). Read the message aloud as if it had just arrived on your phone. This year 24 December is a Thursday (the book says Friday). Ask: 'What would you do?'. Let them suggest, then tap the ideas. Close with the line from the Apostles' Creed: what happened at Christmas is so important that we pray it in the Creed.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">1 · Un mensaje del cielo</span><span class="en">1 · A message from heaven</span></span><span class="pill time">3 min</span></div>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="msg"><span class="from"><span class="es">Mensaje nuevo · de: Jesús</span><span class="en">New message · from: Jesus</span></span>
+     <p class="txt"><span class="es">«Llego el jueves 24 de diciembre a medianoche. ¿Puede alguien recogerme? Saludos, Jesús»</span><span class="en">"I arrive on Thursday 24 December at midnight. Can someone pick me up? Love, Jesus"</span></p></div>
+    <h2 class="h2" style="font-size:var(--t-h3)"><span class="es">¿Qué harías tú? Dilo primero y luego toca.</span><span class="en">What would you do? Say it first, then tap.</span></h2>
+    <div class="ideas" id="ideas"></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <p class="lead"><span class="es">Eso pasó de verdad hace más de 2000 años: Dios vino a vivir con nosotros. Lo rezamos en el Credo de los Apóstoles:</span><span class="en">That really happened more than 2000 years ago: God came to live with us. We pray it in the Apostles' Creed:</span></p>
+    <div class="creed"><span class="es">«…concebido por obra y gracia del Espíritu Santo, nació de santa María Virgen»</span><span class="en">"…who was conceived by the Holy Spirit, born of the Virgin Mary"</span><small><span class="es">El Credo · Hecho 3</span><span class="en">The Creed · Fact 3</span></small></div>
+    <p class="quote"><span class="es">Dios se hizo ser humano: un bebé de verdad, en Belén.</span><span class="en">God became human: a real baby, in Bethlehem.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTENIDO Y PREGUNTAS: estilos compartidos -->
+<style>
+.kind{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--ink);color:var(--surface)}
+.kind.q{background:var(--vio-d);color:#fff}
+.story{display:flex;flex-direction:column;gap:10px;counter-reset:stp}
+.stp{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border-radius:20px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:clamp(1.1rem,1.75vw,1.45rem);font-weight:600;line-height:1.35;animation:pop .35s both}
+.stp i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--famd);font-size:.9em}
+.stp b{color:var(--famd)}
+.stp.key{background:var(--tint)}
+.stp.key i{background:var(--surface)}
+.stp[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ref{font-size:.7em;font-weight:800;color:var(--soft);white-space:nowrap}
+.fact{background:var(--surface);border-radius:18px;padding:12px 16px;box-shadow:0 4px 14px var(--shadow);font-size:var(--t-small);font-weight:700}
+.fact b{color:var(--famd)}
+.side{display:flex;flex-direction:column;gap:12px}
+.pic{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);overflow:hidden}
+.pic svg{width:100%;height:auto;display:block}
+.pic .fig *,.pic .fig{stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+/* preguntas orales */
+.oral{display:flex;flex-direction:column;gap:14px}
+.qcard{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:8px}
+.qcard .num{font-family:var(--f-disp);font-weight:800;color:var(--soft);font-size:var(--t-small)}
+.qcard .txt{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15}
+.qcard .ans{font-weight:800;font-size:clamp(1.15rem,2vw,1.6rem);background:var(--ver);border-radius:16px;padding:10px 16px;animation:pop .35s both}
+.fb{font-weight:700;font-size:var(--t-small);border-radius:14px;padding:10px 14px;background:var(--surface)}
+.fb.ok{background:var(--ver)}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--good)}.qbar i.no{background:var(--peach-d);opacity:.6}.qbar i.now{outline:2px solid var(--accent);outline-offset:1px}
+.btn.yes{background:var(--good);color:#fff}.btn.no{background:var(--peach);color:var(--peach-d)}
+</style>
+
+<!-- 2 CONTENIDO · ¿QUIÉN ES MARÍA? -->
+<section class="slide" data-fam="m" data-t-es="Contenido · ¿Quién es María?" data-t-en="Lesson · Who is Mary?" data-note-es="Libro, pregunta 28 (p. 48) y recuadro «¿Adorar a María?» (pregunta 149). Cuenta la historia paso a paso con «Seguir contando». Puedes pedir a un niño distinto que lea cada paso en voz alta. Idea clave: María dijo «sí» a Dios. Es la Madre de Dios porque Jesús, su Hijo, es Dios. Jesús nos la dio también como Madre (Juan 19, 27)." data-note-en="Book, question 28 (p. 48) and the box 'Worship Mary?' (question 149). Tell the story step by step with 'Keep telling'. You can ask a different child to read each step aloud. Key idea: Mary said 'yes' to God. She is the Mother of God because Jesus, her Son, is God. Jesus also gave her to us as our Mother (John 19:27).">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">A · María</span><span class="en">A · Mary</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">¿Quién es María?</span><span class="en">Who is Mary?</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="maria"></div>
+   <div class="side">
+    <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="var(--azu)"/><rect y="230" width="400" height="70" fill="var(--ama)"/><g class="fig"><circle cx="200" cy="96" r="54" fill="none" stroke="var(--ama-d)" stroke-dasharray="3 7" stroke-width="3"/><circle cx="200" cy="100" r="30" fill="var(--surface)"/><path d="M164 132 Q160 64 200 64 Q240 64 236 132" fill="var(--azu-d)" opacity=".85"/><circle cx="200" cy="104" r="24" fill="var(--surface)"/><path d="M150 250 L176 134 L224 134 L250 250 Z" fill="var(--surface)"/><path d="M176 134 L150 250 M224 134 L250 250" fill="none"/><path d="M182 180 Q200 196 218 180" fill="none"/></g></svg></div>
+    <div class="row"><button class="btn" data-more="maria"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="maria"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="maria"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 CONTENIDO · LA ANUNCIACIÓN -->
+<style>
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:86%;border-radius:22px;padding:.55em 1em;font-weight:700;box-shadow:0 4px 14px var(--shadow);animation:pop .35s both}
+.bub small{display:block;font-size:.72em;font-weight:800;opacity:.75}
+.bub.g{background:var(--peach);color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.m{background:var(--azu);align-self:flex-end;border-bottom-right-radius:6px}
+.bub.x{background:transparent;box-shadow:none;align-self:center;font-style:italic;color:var(--soft)}
+.bub.big{font-family:var(--f-disp);font-size:1.4em}
+</style>
+<section class="slide" data-fam="m" data-t-es="Contenido · La Anunciación" data-t-en="Lesson · The Annunciation" data-note-es="Libro, pregunta 29 (p. 49) y Lucas 1, 26-38. Elige a dos niños para que lean: uno es el ángel Gabriel y otro es María. Toca «Siguiente frase» para que aparezca cada una. «¡Cuenta conmigo!» es como lo dice el libro; en la Biblia María responde: «Aquí está la servidora del Señor» (Lc 1, 38). Los datos de Nazaret vienen del recuadro del libro." data-note-en="Book, question 29 (p. 49) and Luke 1:26-38. Pick two children to read: one is the angel Gabriel and the other is Mary. Tap 'Next line' to show each one. 'Count on me!' is how the book puts it; in the Bible Mary answers: 'Here I am, the servant of the Lord' (Lk 1:38). The Nazareth facts come from the book's box.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">A · La Anunciación</span><span class="en">A · The Annunciation</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">Un mensaje que cambió el mundo entero</span><span class="en">A message that changed the whole world</span></h2>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="chatNext"><span class="es">Siguiente frase</span><span class="en">Next line</span></button><button class="btn soft sm" id="chatReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="side">
+    <p class="fact"><b><span class="es">Anunciación</span><span class="en">Annunciation</span></b> <span class="es">viene de «anunciar»: dar una noticia. El ángel Gabriel le trajo a María la noticia más importante. La celebramos el 25 de marzo, nueve meses antes de Navidad.</span><span class="en">comes from "to announce": to give news. The angel Gabriel brought Mary the most important news. We celebrate it on 25 March, nine months before Christmas.</span></p>
+    <p class="fact"><b><span class="es">El Espíritu Santo</span><span class="en">The Holy Spirit</span></b> <span class="es">llenó a María de su gracia y ella quedó embarazada sin un esposo: por eso decimos que Jesús fue «concebido por obra y gracia del Espíritu Santo».</span><span class="en">filled Mary with his grace and she became pregnant without a husband: that is why we say Jesus was "conceived by the Holy Spirit".</span></p>
+    <p class="fact"><b>Nazaret · Nazareth</b> <span class="es">era un pueblo muy pequeño de Galilea: entre 200 y 500 personas. Las excavaciones encontraron casas sencillas y una cisterna para el agua.</span><span class="en">was a very small village in Galilee: between 200 and 500 people. Digs found simple houses and a cistern for water.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 PREGUNTAS · BLOQUE A -->
+<section class="slide" data-fam="g" data-t-es="Preguntas · María" data-t-en="Questions · Mary" data-note-es="Preguntas orales sobre lo que acabamos de ver. Responde el niño que tiene el turno. Toca «Ver respuesta» y luego marca si acertó (+1 punto) o no. En los dos casos pasa el turno al siguiente." data-note-en="Oral questions about what we have just seen. The child whose turn it is answers. Tap 'See answer', then mark whether they got it right (+1 point) or not. Either way the turn passes to the next child.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">A · María y la Anunciación</span><span class="en">A · Mary and the Annunciation</span></span><span class="pill time">4 min</span><span class="turnb" data-turn></span></div>
+  <div class="oral" data-oral="A"></div>
+ </div>
+</section>
+
+<!-- 5 CONTENIDO · JOSÉ -->
+<section class="slide" data-fam="j" data-t-es="Contenido · José" data-t-en="Lesson · Joseph" data-note-es="Libro, pregunta 30 (p. 50) y Mateo 1, 18-25. Idea clave: José no lo entendía todo, pero confió en Dios y cuidó de María y de Jesús. Pregunta al final: «¿Qué habrías sentido tú si fueras José?». Cita del Papa Francisco del libro: cada familia puede acoger a Jesús como María y José: escucharlo, hablar con él y cuidarlo." data-note-en="Book, question 30 (p. 50) and Matthew 1:18-25. Key idea: Joseph didn't understand everything, but he trusted God and looked after Mary and Jesus. Ask at the end: 'How would you have felt if you were Joseph?'. Pope Francis quote in the book: every family can welcome Jesus like Mary and Joseph did: listen to him, talk with him and look after him.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">B · José</span><span class="en">B · Joseph</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">¿Quién era José?</span><span class="en">Who was Joseph?</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="story" data-story="jose"></div>
+   <div class="side">
+    <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="var(--ver)"/><rect y="230" width="400" height="70" fill="var(--ama)"/><g class="fig"><circle cx="150" cy="96" r="44" fill="none" stroke="var(--ama-d)" stroke-dasharray="3 7" stroke-width="3"/><circle cx="150" cy="100" r="26" fill="var(--surface)"/><path d="M112 250 L132 130 L168 130 L188 250 Z" fill="var(--ver-d)" opacity=".8"/><path d="M200 250 V96 q0 -20 -16 -18" fill="none"/><path d="M250 180 h90 v20 h-90 z" fill="var(--ama)"/><path d="M260 200 v50 M330 200 v50" fill="none"/><path d="M270 168 l30 -14 l6 12 l-30 14 z" fill="var(--surface)"/></g></svg></div>
+    <div class="row"><button class="btn" data-more="jose"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="jose"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="jose"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 CONTENIDO · CAMINO A BELÉN -->
+<style>
+.speech{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.15rem,2.1vw,1.65rem);background:var(--surface);border:2px solid var(--ink);border-radius:26px;padding:.5em 1em;text-align:center;box-shadow:0 6px 22px var(--shadow)}
+.speech b{color:var(--peach-d)}
+.mapw{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);padding:10px}
+.mapw svg{width:100%;height:auto;display:block;max-height:52vh}
+.mapw text{font-family:var(--f-disp);font-weight:700;fill:var(--ink)}
+</style>
+<section class="slide" data-fam="j" data-t-es="Contenido · Camino a Belén" data-t-en="Lesson · On the way to Bethlehem" data-note-es="Libro, pregunta 31 (p. 51) y Lucas 2, 1-7. Lee la frase del emperador con voz de enfado y mucha prisa: «pronto» quiere decir cuanto antes, ¡para ayer! Cuenta los pasos y, en el paso del viaje, toca «¡En camino!» para que el burrito haga el recorrido. Distancia: unos 150 km por el camino, varios días a pie." data-note-en="Book, question 31 (p. 51) and Luke 2:1-7. Read the emperor's line in a cross, hurried voice: 'pronto' means right now, as soon as possible! Tell the steps and, at the journey step, tap 'On our way!' so the donkey makes the trip. Distance: about 150 km by road, several days on foot.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">B · Camino a Belén</span><span class="en">B · On the way to Bethlehem</span></span><span class="pill time">5 min</span></div>
+  <p class="speech"><span class="es">El emperador romano Augusto: «¡Quiero saber cuánta gente hay en mi imperio, <b>PRONTO</b>!»</span><span class="en">The Roman emperor Augustus: "I want to know how many people there are in my empire, <b>PRONTO</b>!"</span></p>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="viaje"></div>
+    <div class="row"><button class="btn" data-more="viaje"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="viaje"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="viaje"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+   <div class="mapw">
+    <svg id="map" viewBox="0 0 400 420" role="img" aria-label="Nazaret → Belén">
+     <rect x="0" y="0" width="400" height="420" rx="18" fill="var(--ama)" opacity=".55"/>
+     <path d="M300 10 C 330 120 330 240 310 410" fill="none" stroke="var(--azu-d)" stroke-width="10" opacity=".35" stroke-linecap="round"/>
+     <text x="318" y="200" font-size="14" fill="var(--azu-d)" transform="rotate(84 318 200)">Jordán · Jordan</text>
+     <path id="route" d="M150 70 C 120 140 210 170 180 230 C 150 290 230 300 190 360" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+     <circle cx="150" cy="70" r="12" fill="var(--azu)" stroke="var(--ink)" stroke-width="4"/><text x="172" y="66" font-size="22">Nazaret · Nazareth</text>
+     <circle cx="190" cy="360" r="12" fill="var(--gold)" stroke="var(--ink)" stroke-width="4"/><text x="58" y="398" font-size="22">Belén · Bethlehem</text>
+     <circle cx="205" cy="300" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><text x="218" y="305" font-size="15">Jerusalén · Jerusalem</text>
+     <g id="donkey"><ellipse cx="0" cy="0" rx="20" ry="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle cx="-2" cy="-20" r="7" fill="var(--azu)" stroke="var(--ink)" stroke-width="3"/><path d="M18 -4 l10 -12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
+    </svg>
+    <div class="row" style="justify-content:space-between;padding:6px 6px 2px"><button class="btn sm" id="go"><span class="es">¡En camino!</span><span class="en">On our way!</span></button><span class="hint"><span class="es">≈ 150 km · varios días a pie</span><span class="en">≈ 150 km · several days on foot</span></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 PREGUNTAS · BLOQUE B -->
+<style>
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wb{border:0;border-radius:20px;min-height:96px;padding:10px;font-weight:800;background:var(--surface);box-shadow:0 4px 14px var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.wb.ok{background:var(--ver)}.wb.bad{background:var(--peach);animation:shake .4s}
+</style>
+<section class="slide" data-fam="g" data-t-es="Preguntas · José y Belén" data-t-en="Questions · Joseph and Bethlehem" data-note-es="Dos rondas con puntos. Primero «Preguntas»: responde el niño que tiene el turno; toca «Ver respuesta» y marca si acertó. Después «¿Quién lo dijo?»: sale una frase y quien tiene el turno elige si la dijo el ángel, María o el emperador." data-note-en="Two rounds with points. First 'Questions': the child whose turn it is answers; tap 'See answer' and mark whether they got it right. Then 'Who said it?': a line appears and the child whose turn it is chooses whether the angel, Mary or the emperor said it.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">B · José y Belén</span><span class="en">B · Joseph and Bethlehem</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralB"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="quien"><span class="es">¿Quién lo dijo?</span><span class="en">Who said it?</span></button></div></div>
+  <div class="panel" id="p-oralB"><div class="oral" data-oral="B"></div></div>
+  <div class="panel" id="p-quien" hidden>
+   <div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn soft sm" id="wReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   <div id="wgame" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 CONTENIDO · LA NOCHE DE NAVIDAD -->
+<style>
+.scene{background:var(--surface);border-radius:var(--r);box-shadow:0 6px 22px var(--shadow);overflow:hidden}
+.scene svg{width:100%;height:auto;display:block}
+.scene .pc{opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s;transform-box:fill-box}
+.scene .pc.on{opacity:1;transform:none}
+.scene .fig *{stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="slide" data-fam="a" data-t-es="Contenido · La noche de Navidad" data-t-en="Lesson · Christmas night" data-note-es="Libro, pp. 52-54, y Lucas 2, 6-20. Cada vez que tocas «Seguir contando» aparece un paso de la historia y el nacimiento se va armando solo. Antes de cada paso puedes preguntar: «¿Qué creen que pasó después?». Así preparan también la tarjeta que van a dibujar. Los dos últimos pasos son los Reyes Magos (Mateo 2, 1-11): llegaron más tarde, siguiendo la estrella. La Biblia no dice cuántos eran ni sus nombres; «Melchor, Gaspar y Baltasar» y que eran tres (por los tres regalos) vienen de la tradición. Los regalos: oro = Rey, incienso = Dios, mirra = hombre." data-note-en="Book, pp. 52-54, and Luke 2:6-20. Each time you tap 'Keep telling' a step of the story appears and the nativity scene builds itself. Before each step you can ask: 'What do you think happened next?'. This also prepares the card they will draw. The last two steps are the Wise Men (Matthew 2:1-11): they arrived later, following the star. The Bible doesn't say how many there were or their names; 'Melchior, Caspar and Balthasar', and that there were three (because of the three gifts), come from tradition. The gifts: gold = King, frankincense = God, myrrh = man.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">C · La noche de Navidad</span><span class="en">C · Christmas night</span></span><span class="pill time">6 min</span></div>
+  <h2 class="h2" style="font-size:clamp(1.6rem,3.2vw,2.6rem)"><span class="es">La primera Navidad, en Belén</span><span class="en">The first Christmas, in Bethlehem</span></h2>
+  <div class="split sw" style="align-items:start">
+   <div class="scene"><svg id="scene" viewBox="0 0 800 440" aria-label="Nacimiento / Nativity"></svg></div>
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="story" data-story="noche"></div>
+    <div class="row"><button class="btn" data-more="noche"><span class="es">Seguir contando</span><span class="en">Keep telling</span></button><button class="btn soft sm" data-all="noche"><span class="es">Mostrar todo</span><span class="en">Show all</span></button><button class="btn soft sm" data-rst="noche"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 CONTENIDO · ¿POR QUÉ CELEBRAMOS? -->
+<style>
+.whys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{background:var(--tint);border-radius:var(--r);padding:clamp(14px,2vw,20px);display:flex;flex-direction:column;gap:6px;font-weight:600;line-height:1.3}
+.why h3{font-size:var(--t-h3);color:var(--famd)}
+.par{display:flex;flex-direction:column;gap:8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pr span{border-radius:16px;padding:10px 14px;font-weight:700;font-size:var(--t-small);background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.pr span+span{background:var(--ama)}
+</style>
+<section class="slide" data-fam="n" data-t-es="Contenido · ¿Por qué celebramos?" data-t-en="Lesson · Why do we celebrate?" data-note-es="Pregunta abierta primero: «¿Por qué celebramos la Navidad?». Luego lee las cuatro razones. «Jesús» quiere decir «Dios salva» (Mateo 1, 21); «Emmanuel», «Dios con nosotros» (Mateo 1, 23). Abajo, la cita de san Agustín del libro (p. 51) con palabras sencillas: Jesús es pequeño y, a la vez, es Dios." data-note-en="Open question first: 'Why do we celebrate Christmas?'. Then read the four reasons. 'Jesus' means 'God saves' (Matthew 1:21); 'Emmanuel' means 'God with us' (Matthew 1:23). Below, Saint Augustine's quote from the book (p. 51) in simple words: Jesus is small and, at the same time, he is God.">
+ <div class="inner">
+  <div class="top"><span class="kind"><span class="es">Contenido</span><span class="en">Lesson</span></span><span class="pill fam"><span class="es">C · ¿Por qué celebramos?</span><span class="en">C · Why do we celebrate?</span></span><span class="pill time">4 min</span></div>
+  <h2 class="h2"><span class="es">La Navidad es el cumpleaños de Jesús</span><span class="en">Christmas is Jesus' birthday</span></h2>
+  <div class="whys">
+   <div class="why" data-fam="n"><h3><span class="es">Dios nos ama</span><span class="en">God loves us</span></h3><span class="es">Nos quiere tanto que vino a vivir con nosotros como un bebé de verdad.</span><span class="en">He loves us so much that he came to live with us as a real baby.</span></div>
+   <div class="why" data-fam="m"><h3>Emmanuel</h3><span class="es">Quiere decir «Dios con nosotros». Nunca estamos solos.</span><span class="en">It means "God with us". We are never alone.</span></div>
+   <div class="why" data-fam="j"><h3><span class="es">Jesús</span><span class="en">Jesus</span></h3><span class="es">Su nombre quiere decir «Dios salva». Él es el Salvador que todos esperaban.</span><span class="en">His name means "God saves". He is the Saviour everyone was waiting for.</span></div>
+   <div class="why" data-fam="a"><h3><span class="es">Regalos</span><span class="en">Presents</span></h3><span class="es">Nos hacemos regalos porque Dios nos regaló lo mejor: a su Hijo.</span><span class="en">We give presents because God gave us the best present: his Son.</span></div>
+  </div>
+  <div class="par">
+   <p class="hint"><span class="es">San Agustín se maravillaba: Jesús es muy pequeño y, a la vez, es Dios.</span><span class="en">Saint Augustine was amazed: Jesus is very small and, at the same time, he is God.</span></p>
+   <p class="pr"><span><span class="es">Está acostado en un pesebre…</span><span class="en">He lies in a manger…</span></span><span><span class="es">…y es el Señor del mundo.</span><span class="en">…and he is the Lord of the world.</span></span></p>
+   <p class="pr"><span><span class="es">Su mamá lo alimenta…</span><span class="en">His mother feeds him…</span></span><span><span class="es">…y él alimenta hasta a los ángeles.</span><span class="en">…and he feeds even the angels.</span></span></p>
+   <p class="pr"><span><span class="es">Está envuelto en pañales…</span><span class="en">He is wrapped in swaddling clothes…</span></span><span><span class="es">…y nos regala la vida para siempre.</span><span class="en">…and he gives us life for ever.</span></span></p>
+  </div>
+ </div>
+</section>
+
+<!-- 10 PREGUNTAS · BLOQUE C -->
+<style>
+.ord{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.ord{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.oc{border:0;border-radius:18px;padding:12px;min-height:100px;font-weight:700;font-size:var(--t-small);line-height:1.25;background:var(--surface);box-shadow:0 4px 14px var(--shadow);text-align:left}
+.oc.bad{background:var(--peach);animation:shake .4s}
+.line{display:flex;flex-direction:column;gap:6px}
+.st{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:center;background:var(--tint);border-radius:14px;padding:6px 12px;font-weight:700;font-size:var(--t-small);animation:pop .35s both}
+.st i{font-style:normal;font-family:var(--f-disp);font-weight:800;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--famd)}
+.verse{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.3rem,2.6vw,2.1rem);text-align:center;background:var(--gold);color:#3B2A00;border-radius:var(--r);padding:.5em 1em}
+</style>
+<section class="slide" data-fam="g" data-t-es="Preguntas · La Navidad" data-t-en="Questions · Christmas" data-note-es="Dos rondas con puntos. «Preguntas»: igual que antes, por turnos. «Ordena la historia» (Lucas 2, 1-20): quien tiene el turno toca la tarjeta que va después; acierto = 1 punto. Si falla, no hay punto. En los dos casos pasa el turno." data-note-en="Two rounds with points. 'Questions': as before, taking turns. 'Put the story in order' (Luke 2:1-20): the child whose turn it is taps the card that comes next; right = 1 point. A miss = no point. Either way the turn passes.">
+ <div class="inner">
+  <div class="top"><span class="kind q"><span class="es">Preguntas</span><span class="en">Questions</span></span><span class="pill fam"><span class="es">C · La Navidad</span><span class="en">C · Christmas</span></span><span class="pill time">5 min</span><span class="turnb" data-turn></span>
+   <div class="tabs"><button class="mode on" data-tab="oralC"><span class="es">Preguntas</span><span class="en">Questions</span></button><button class="mode" data-tab="ordena"><span class="es">Ordena la historia</span><span class="en">Put the story in order</span></button></div></div>
+  <div class="panel" id="p-oralC"><div class="oral" data-oral="C"></div></div>
+  <div class="panel" id="p-ordena" hidden style="display:flex;flex-direction:column;gap:14px">
+   <div class="row" style="justify-content:space-between"><b class="hint"><span class="es">¿Qué pasó después? Toca la tarjeta que sigue (Lc 2, 1-20)</span><span class="en">What happened next? Tap the card that comes next (Lk 2:1-20)</span></b><button class="btn soft sm" id="oReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+   <div class="split" style="align-items:start">
+    <div class="ord" id="ord"></div>
+    <div class="line" id="line"></div>
+   </div>
+   <p class="verse" id="gloria" hidden><span class="es">«¡Gloria a Dios en las alturas, y en la tierra paz a los hombres amados por él!»</span><span class="en">"Glory to God in the highest, and on earth peace to people he loves!"</span></p>
+  </div>
+ </div>
+</section>
+
+<!-- 11 GRAN CONCURSO -->
+<style>
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.op{border:0;border-radius:18px;padding:14px 18px;min-height:60px;font-weight:800;text-align:left;background:var(--surface);box-shadow:0 4px 14px var(--shadow);font-size:var(--t-body)}
+.op.ok{background:var(--ver)}.op.bad{background:var(--peach);animation:shake .4s}
+.op:disabled{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;padding:.4em 1em;font-weight:800;background:var(--vio);color:var(--vio-d);min-height:44px}
+.chip.none{background:var(--surface);color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--good)}.qbar i.half{background:var(--ama-d)}.qbar i.now{outline:2px solid var(--accent);outline-offset:1px}
+.rank{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border-radius:16px;padding:8px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:800}
+.rk .pos{font-family:var(--f-disp);font-size:1.4rem;color:var(--soft);text-align:center}
+.rk.w{background:var(--gold);color:#3B2A00}.rk.w .pos{color:#3B2A00}
+.rk .pts{font-family:var(--f-disp);font-size:1.4rem}
+.win{font-family:var(--f-disp);font-weight:800;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;color:var(--famd)}
+</style>
+<section class="slide" data-fam="g" data-t-es="Gran concurso" data-t-en="Big quiz" data-note-es="12 preguntas por turnos, con los nombres de la portada. Responde el niño que tiene el turno: si acierta, 1 punto. Si falla, toca el nombre de otro niño que lo sepa (se lleva el punto de rebote) o «Nadie». Verde en la barra = a la primera; amarillo = de rebote. Al final se anuncia quién gana; el marcador incluye los puntos de los otros juegos. Las opciones cambian de orden cada vez." data-note-en="12 turn-based questions, using the names from the cover. The child whose turn it is answers: right = 1 point. If wrong, tap the name of another child who knows it (they get the rebound point) or 'Nobody'. Green in the bar = first try; yellow = rebound. At the end the winner is announced; the scoreboard includes points from the other games. The options change order each time.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">9 · Gran concurso</span><span class="en">9 · Big quiz</span></span><span class="pill time">10 min</span><span class="turnb" data-turn></span><button class="btn soft sm" id="qReset"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+  <div class="split sw" style="align-items:start">
+   <div id="quiz" aria-live="polite" style="display:flex;flex-direction:column;gap:14px"></div>
+   <div class="rank" id="rankSide"></div>
+  </div>
+  <div class="qbar" id="qbar"></div>
+ </div>
+</section>
+
+<!-- 12 MI TARJETA -->
+<style>
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.check{grid-template-columns:minmax(0,1fr)}}
+.ck{border:0;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border-radius:16px;padding:10px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:700;min-height:52px}
+.ck .bx{width:28px;height:28px;border-radius:8px;border:3px solid var(--ink);flex:none;display:grid;place-items:center;font-weight:800}
+.ck.on{background:var(--ama)}.ck.on .bx::after{content:"✓"}
+.phr{display:flex;flex-direction:column;gap:8px}
+.ph{font-family:var(--f-hand);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1;background:var(--surface);border-radius:16px;padding:8px 16px;box-shadow:0 3px 12px var(--shadow)}
+.ph small{font-family:var(--f-body);font-size:.5em;font-weight:800;color:var(--soft);display:block}
+.timer{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 3px 12px var(--shadow)}
+.timer button{border:0;border-radius:999px;background:var(--bg);font-weight:800;min-height:44px;padding:0 .9em;font-size:var(--t-small)}
+.timer .tt{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums;padding:0 .4em}
+.timer.run .tt{color:var(--accent)}
+.timer.done{animation:ring 1s 3}
+@keyframes ring{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.prayer{border-radius:var(--r);padding:clamp(14px,2vw,22px);background:var(--azu);font-weight:700}
+</style>
+<section class="slide" data-fam="n" data-t-es="¡Mi tarjeta!" data-t-en="My card!" data-note-es="Ahora la actividad: cada niño dibuja y pinta su tarjeta con el nacimiento de Jesús. Pon el temporizador al tiempo que tengas. Pueden marcar la lista mientras dibujan y elegir una frase para escribir dentro (en español, en inglés o en los dos). Si quieres, usa el botón «Puntos» para dar puntos extra. Terminen rezando juntos la oración." data-note-en="Now the activity: each child draws and colours a card showing the birth of Jesus. Set the timer to the time you have. They can tick the list while they draw and choose a sentence to write inside (in Spanish, in English or both). If you like, use the 'Points' button to give extra points. Finish by praying the prayer together.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">10 · ¡Mi tarjeta de Navidad!</span><span class="en">10 · My Christmas card!</span></span>
+   <div class="timer" data-sec="1800"><button data-tm="-300">−5</button><span class="tt">30:00</span><button data-tm="300">+5</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div></div>
+  <h2 class="h2"><span class="es">Dibuja el nacimiento de Jesús</span><span class="en">Draw the birth of Jesus</span></h2>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:10px">
+    <p class="hint"><span class="es">¿Qué no puede faltar en tu tarjeta? Toca lo que ya dibujaste:</span><span class="en">What must be on your card? Tap what you've already drawn:</span></p>
+    <div class="check" id="check"></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:10px">
+    <p class="hint"><span class="es">Elige una frase para escribir dentro:</span><span class="en">Choose a sentence to write inside:</span></p>
+    <div class="phr">
+     <p class="ph">¡Feliz Navidad! · Merry Christmas!<small><span class="es">en los dos idiomas</span><span class="en">in both languages</span></small></p>
+     <p class="ph"><span class="es">¡Gloria a Dios en las alturas!</span><span class="en">Glory to God in the highest!</span></p>
+     <p class="ph"><span class="es">Jesús nació por amor a ti.</span><span class="en">Jesus was born because he loves you.</span></p>
+     <p class="ph"><span class="es">Dios está con nosotros.</span><span class="en">God is with us.</span></p>
+    </div>
+    <p class="prayer"><span class="es">Niño Jesús, gracias por venir a vivir con nosotros. Ayúdame a decir «sí» a Dios como María, a confiar como José y a contar la buena noticia como los pastores. Amén.</span><span class="en">Baby Jesus, thank you for coming to live with us. Help me to say "yes" to God like Mary, to trust like Joseph and to share the good news like the shepherds. Amen.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="notes" id="notes" hidden></div>
+<div class="notes" id="score" hidden></div>
+</main>
+
+<style>
+.nav{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2.4vw,28px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);position:relative;z-index:6}
+.navbtn{width:58px;height:58px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none;font-size:1.6rem;font-weight:800}
+.navbtn.next{background:var(--accent);color:var(--accent-ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.track{flex:1;display:flex;flex-direction:column;gap:4px}
+.where{font-family:var(--f-disp);font-weight:700;font-size:var(--t-small);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;gap:3px}
+.bar{flex:1;height:10px;border-radius:5px;border:0;padding:0;background:var(--tint);opacity:.65}
+.bar.past{opacity:1}.bar.on{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.tool{border:0;background:var(--bg);border-radius:999px;padding:.45em .9em;font-weight:700;font-size:var(--t-small);min-height:44px}
+.tool.on{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:620px){.hide-sm{display:none!important}}
+.notes{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;width:min(460px,calc(100% - 24px));max-height:78%;overflow:auto;background:var(--surface);border-radius:var(--r);box-shadow:0 12px 40px var(--shadow);padding:20px 22px;font-size:var(--t-small);z-index:5;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.notes h3{font-size:1.2rem}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;font-weight:800}
+.sc button{border:0;border-radius:999px;background:var(--bg);min-width:44px;min-height:40px;font-weight:800}
+.sc b{font-family:var(--f-disp);font-size:1.2rem;min-width:2ch;text-align:center}
+.slide.on .inner>*{animation:rise .55s both}
+.slide.on .inner>*:nth-child(2){animation-delay:.06s}.slide.on .inner>*:nth-child(3){animation-delay:.12s}.slide.on .inner>*:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide.on .inner>.panel{animation:none}
+</style>
+<nav class="nav">
+ <button class="navbtn" id="prev" aria-label="Anterior / Previous">‹</button>
+ <div class="track"><div class="where" id="where"></div><div class="bars" id="bars"></div></div>
+ <button class="tool hide-sm" id="langBtn">ES / EN</button>
+ <button class="tool" id="scoreBtn"><span class="es">Puntos</span><span class="en">Points</span></button>
+ <button class="tool" id="noteBtn"><span class="es">Notas</span><span class="en">Notes</span></button>
+ <button class="navbtn next" id="next" aria-label="Siguiente / Next">›</button>
+</nav>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('nav26-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('nav26-'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','es');
+const L=(es,en)=>lang==='en'?en:es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== Jugadores y puntos ===== */
+let P=store.get('players',null);
+if(!Array.isArray(P)||!P.length)P=Array.from({length:8},()=>({n:'',p:0}));
+let T=0;
+const nm=i=>P[i]&&P[i].n.trim()?P[i].n.trim():L('Jugador '+(i+1),'Player '+(i+1));
+const saveP=()=>store.set('players',P);
+function renderPlayers(){$('#pN').textContent=P.length;
+ $('#pgrid').innerHTML=P.map((p,i)=>`<input data-pi="${i}" value="${esc(p.n)}" placeholder="${esc(L('Jugador '+(i+1),'Player '+(i+1)))}" aria-label="${i+1}" maxlength="20" autocomplete="off">`).join('')}
+function addPts(i,n){if(!P[i])return;P[i].p=Math.max(0,P[i].p+n);saveP();renderScore();renderRankSide()}
+function nextTurn(){T=(T+1)%P.length;renderTurns();if(typeof renderOrals==='function')renderOrals()}
+function renderTurns(){T%=P.length;$$('[data-turn]').forEach(e=>e.textContent=L('Turno: ','Turn: ')+nm(T))}
+function ranking(){return P.map((p,i)=>({i,p:p.p})).sort((a,b)=>b.p-a.p||a.i-b.i)}
+function rankHTML(){const r=ranking(),top=r.length?r[0].p:0;let pos=0,last=null;
+ return r.map((x,k)=>{if(x.p!==last){pos=k+1;last=x.p}return `<div class="rk${x.p===top&&top>0?' w':''}"><span class="pos">${pos}</span><span>${esc(nm(x.i))}</span><span class="pts">${x.p}</span></div>`}).join('')}
+function renderRankSide(){const e=$('#rankSide');if(e)e.innerHTML=`<p class="hint">${L('Marcador de la clase','Class scoreboard')}</p>`+rankHTML()}
+let scoreOn=false;
+function renderScore(){const s=$('#score');s.hidden=!scoreOn;$('#scoreBtn').classList.toggle('on',scoreOn);if(!scoreOn)return;
+ s.innerHTML=`<h3>${L('Puntos','Points')}</h3>`+P.map((p,i)=>`<div class="sc"><span>${esc(nm(i))}</span><button data-sp="${i}" data-d="-1" aria-label="−1">−</button><b>${p.p}</b><button data-sp="${i}" data-d="1" aria-label="+1">+</button></div>`).join('')+`<div class="row" style="margin-top:8px"><button class="btn soft sm" id="zero">${L('Poner todo a cero','Reset all to zero')}</button><button class="btn sm" id="scClose">${L('Cerrar','Close')}</button></div>`}
+
+/* ===== 1 Ideas ===== */
+const IDEAS=[['¡Iría a recogerlo!','I would go and pick him up!'],['Prepararía mi casa','I would get my home ready'],['Le haría un regalo','I would give him a present'],['Se lo contaría a mi familia','I would tell my family'],['Le dejaría mi cama','I would give him my bed'],['Rezaría para darle las gracias','I would pray to thank him']];
+const ideaOn=new Set();
+function renderIdeas(){$('#ideas').innerHTML=IDEAS.map((x,i)=>`<button class="idea${ideaOn.has(i)?' on':''}" data-idea="${i}">${ideaOn.has(i)?L(x[0],x[1]):'?'}</button>`).join('')}
+
+/* ===== 3 Anunciación ===== */
+const CHAT=[
+ ['x','El ángel Gabriel llegó hasta María.','The angel Gabriel came to Mary.'],
+ ['g','«Dios te ha elegido a ti. Tiene un plan y te necesita.»','"God has chosen you. He has a plan and he needs you."'],
+ ['x','María se llevó un buen susto.','Mary got quite a fright.'],
+ ['g','«No temas, María: Dios te ama mucho y te ha elegido. Tendrás un hijo muy especial. Lo llamarás Jesús.»','"Do not be afraid, Mary: God loves you very much and has chosen you. You will have a very special son. You will call him Jesus."'],
+ ['m','«¿Cómo puede ser, si soy virgen?»','"How can this be, since I am a virgin?"'],
+ ['g','«Ese niño es el Hijo de Dios. El Espíritu Santo lo hará posible.»','"That child is the Son of God. The Holy Spirit will make it possible."'],
+ ['m','«¡Cuenta conmigo!»','"Count on me!"']];
+let ci=0;
+function renderChat(){$('#chat').innerHTML=CHAT.slice(0,ci).map((c,k)=>`<p class="bub ${c[0]}${k===CHAT.length-1?' big':''}">${c[0]==='g'?`<small>${L('Ángel Gabriel','Angel Gabriel')}</small>`:c[0]==='m'?`<small>${L('María','Mary')}</small>`:''}${esc(L(c[1],c[2]))}</p>`).join('');
+ const b=$('#chatNext');b.disabled=ci>=CHAT.length;b.style.opacity=ci>=CHAT.length?.4:1}
+
+/* ===== 5 Viaje + ¿Quién lo dijo? ===== */
+let dAnim=null;
+function placeDonkey(t){const p=$('#route'),len=p.getTotalLength(),pt=p.getPointAtLength(len*t);$('#donkey').setAttribute('transform',`translate(${pt.x} ${pt.y-6})`)}
+function travel(){if(dAnim)cancelAnimationFrame(dAnim);const t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:4200;
+ const step=now=>{const t=Math.min(1,(now-t0)/D);placeDonkey(t);if(t<1)dAnim=requestAnimationFrame(step)};dAnim=requestAnimationFrame(step)}
+const WHO={a:['El ángel','The angel'],m:['María','Mary'],e:['El emperador','The emperor']};
+const WQ=[
+ ['a','«No temas, María.»','"Do not be afraid, Mary."'],
+ ['m','«¡Cuenta conmigo!»','"Count on me!"'],
+ ['e','«¡Quiero saber cuánta gente hay en mi imperio, pronto!»','"I want to know how many people there are in my empire, pronto!"'],
+ ['a','«Lo llamarás Jesús.»','"You will call him Jesus."'],
+ ['a','«José, no temas recibir a María, tu esposa.»','"Joseph, do not be afraid to take Mary as your wife."'],
+ ['m','«¿Cómo puede ser?»','"How can that be?"'],
+ ['e','«¡Que todos vayan a inscribirse a su ciudad!»','"Everyone must go and register in their own town!"'],
+ ['a','«El Espíritu Santo lo hará posible.»','"The Holy Spirit will make it possible."']];
+let WS=[],wi=0,wdone=false;
+function wStart(){WS=shuffle([...WQ.keys()]);wi=0;wdone=false;renderWho()}
+function renderWho(){const box=$('#wgame');renderTurns();
+ if(wi>=WS.length){box.innerHTML=`<div class="qcard"><p class="txt">${L('¡Terminado! Mira el marcador con el botón «Puntos».','Finished! Check the scoreboard with the "Points" button.')}</p><div class="row"><button class="btn" id="wAgain">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const q=WQ[WS[wi]];
+ box.innerHTML=`<div class="qcard"><span class="num">${wi+1} / ${WS.length}</span><p class="txt">${esc(L(q[1],q[2]))}</p></div><div class="who">${['a','m','e'].map(k=>`<button class="wb" data-w="${k}">${L(WHO[k][0],WHO[k][1])}</button>`).join('')}</div><div id="wfb"></div>`;wdone=false}
+function pickWho(b){if(wdone)return;wdone=true;const q=WQ[WS[wi]];$$('.wb').forEach(x=>x.disabled=true);
+ if(b.dataset.w===q[0]){b.classList.add('ok');addPts(T,1);$('#wfb').innerHTML=`<p class="fb ok">${L('¡Correcto! +1 punto para ','Correct! +1 point for ')}${esc(nm(T))}.</p>`}
+ else{b.classList.add('bad');$(`.wb[data-w="${q[0]}"]`).classList.add('ok');$('#wfb').innerHTML=`<p class="fb">${L('¡Casi! Lo dijo: ','Nearly! It was: ')}<b>${L(WHO[q[0]][0],WHO[q[0]][1])}</b>.</p>`}
+ $('#wfb').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px"><button class="btn" id="wNext">${L('Siguiente →','Next →')}</button></div>`)}
+
+/* ===== 6 Belén ===== */
+const halo=(x,y,r=16)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ama-d)" stroke-width="2.5" stroke-dasharray="2 5"/>`;
+const person=(x,y,{h=1,robe='var(--surface)',veil=null,staff=false,crown=false,kneel=false,hl=false}={})=>{const s=h;const top=y-110*s;
+ return `<g class="fig">${hl?halo(x,top-2,22*s):''}<circle cx="${x}" cy="${top}" r="${14*s}" fill="var(--surface)"/>${veil?`<path d="M${x-17*s} ${top+16*s} Q${x-19*s} ${top-20*s} ${x} ${top-18*s} Q${x+19*s} ${top-20*s} ${x+17*s} ${top+16*s}" fill="${veil}"/>`:''}${crown?`<path d="M${x-12*s} ${top-12*s} l4 -12 l8 8 l8 -8 l4 12 z" fill="var(--gold)"/>`:''}<path d="M${x-16*s} ${y-(kneel?20:0)} L${x-8*s} ${top+18*s} L${x+8*s} ${top+18*s} L${x+16*s} ${y-(kneel?20:0)} Z" fill="${robe}"/>${staff?`<path d="M${x+26*s} ${y} L${x+26*s} ${top-6*s} q0 -14 -12 -12" fill="none"/>`:''}</g>`};
+const sheep=(x,y)=>`<g class="fig"><ellipse cx="${x}" cy="${y}" rx="24" ry="15" fill="var(--surface)"/><circle cx="${x+24}" cy="${y-8}" r="8" fill="var(--soft)"/><path d="M${x-12} ${y+14} v10 M${x+10} ${y+14} v10" /></g>`;
+const angel=(x,y)=>`<g class="fig">${halo(x,y-30,18)}<path d="M${x-8} ${y-10} q-40 -30 -50 0 q30 10 50 10 z M${x+8} ${y-10} q40 -30 50 0 q-30 10 -50 10 z" fill="var(--surface)"/><circle cx="${x}" cy="${y-30}" r="12" fill="var(--surface)"/><path d="M${x-14} ${y+30} L${x-6} ${y-16} L${x+6} ${y-16} L${x+14} ${y+30} Z" fill="var(--peach)"/></g>`;
+const PCS=[
+ {k:'est',es:'La estrella',en:'The star',t:['Una estrella brilla sobre el lugar donde está Jesús.','A star shines over the place where Jesus is.'],
+  svg:`<g class="fig"><path d="M560 30 L568 58 L596 66 L568 74 L560 102 L552 74 L524 66 L552 58 Z" fill="var(--gold)"/><path d="M560 104 L500 260" stroke="var(--gold)" stroke-width="10" opacity=".5"/></g>`},
+ {k:'cue',es:'El establo',en:'The stable',t:['Solo había un establo, un lugar para los animales.','There was only a stable, a place for animals.'],
+  svg:`<g class="fig"><path d="M380 170 L540 120 L700 170 Z" fill="var(--ama)"/><path d="M400 170 V360 M680 170 V360" fill="none"/><path d="M400 360 H680" fill="none"/></g>`},
+ {k:'nin',es:'El Niño Jesús',en:'Baby Jesus',t:['Durante la noche nació Jesús. María no tenía cuna y lo puso en un pesebre.','During the night Jesus was born. Mary had no cradle so she laid him in a manger.'],
+  svg:`<g class="fig">${halo(540,300,24)}<path d="M500 320 L580 320 L566 352 L514 352 Z" fill="var(--ama)"/><path d="M510 352 L500 372 M570 352 L580 372" fill="none"/><ellipse cx="540" cy="312" rx="24" ry="11" fill="var(--surface)"/><circle cx="528" cy="304" r="9" fill="var(--surface)"/></g>`},
+ {k:'mar',es:'María',en:'Mary',t:['María, la Madre de Jesús, lo cuida con todo su amor.','Mary, the Mother of Jesus, looks after him with all her love.'],svg:person(470,372,{veil:'var(--azu)',robe:'var(--azu)',kneel:true,hl:true,h:.95})},
+ {k:'jos',es:'José',en:'Joseph',t:['José protege a María y al Niño.','Joseph protects Mary and the Baby.'],svg:person(630,372,{robe:'var(--ver)',staff:true,hl:true})},
+ {k:'ang',es:'Los ángeles',en:'The angels',t:['Los ángeles cantan: «¡Gloria a Dios en las alturas!».','The angels sing: "Glory to God in the highest!".'],svg:angel(260,90)+angel(380,60)+angel(700,70)},
+ {k:'pas',es:'Los pastores',en:'The shepherds',t:['Unos sencillos pastores fueron los primeros en ir a visitar al Salvador.','Some simple shepherds were the first visitors to see the Saviour.'],svg:person(250,380,{robe:'var(--peach)',staff:true})+person(320,385,{robe:'var(--surface)',h:.9})},
+ {k:'ove',es:'Las ovejas',en:'The sheep',t:['Los pastores cuidaban sus rebaños en el campo.','The shepherds were looking after their flocks in the fields.'],svg:sheep(120,380)+sheep(180,400)+sheep(90,415)},
+ {k:'rey',es:'Los Reyes Magos',en:'The Wise Men',t:['Melchor, Gaspar y Baltasar siguieron la estrella para adorar al Rey recién nacido.','Melchior, Caspar and Balthasar followed the star to worship the newborn King.'],svg:person(40,330,{robe:'var(--vio)',crown:true,h:.75})+person(85,330,{robe:'var(--peach)',crown:true,h:.75})+person(130,330,{robe:'var(--ama)',crown:true,h:.75})}];
+const sOn=new Set();
+function buildScene(){$('#scene').innerHTML=`<rect width="800" height="440" fill="#3E4A57"/><rect y="300" width="800" height="140" fill="var(--ama)"/><path d="M0 300 Q200 260 400 300 T800 290 V320 H0 Z" fill="var(--ama)"/>`+PCS.map(p=>`<g class="pc" id="pc-${p.k}">${p.svg}</g>`).join('');syncScene()}
+function syncScene(){PCS.forEach(p=>{const g=$('#pc-'+p.k);if(g)g.classList.toggle('on',sOn.has(p.k))})}
+
+/* ===== Historias (contenido) ===== */
+const ST={
+ maria:[
+  ['María era una chica joven de <b>Nazaret</b>, un pueblo pequeño de Galilea (hoy, en Israel).','Mary was a young girl from <b>Nazareth</b>, a small village in Galilee (in today\'s Israel).'],
+  ['Dios le envió un ángel con algo único: le pidió ser la <b>madre de su Hijo</b>. María dijo: «¡Sí!».','God sent her an angel with something unique: he asked her to be the <b>mother of his Son</b>. Mary said: "Yes!".'],
+  ['Así el Hijo de Dios se hizo ser humano: un bebé de verdad. Por eso llamamos a María <b>Madre de Dios</b>: porque Jesús, su Hijo, es Dios.','So the Son of God became human: a real baby. That is why we call Mary the <b>Mother of God</b>: because Jesus, her Son, is God.'],
+  ['María cuidó y alimentó a Jesús como a cualquier niño. Lo acompañó siempre, también cuando sufrió en la cruz, y <b>nunca dejó de confiar en Dios</b>.','Mary looked after and fed Jesus like any child. She was always with him, even when he suffered on the cross, and she <b>never stopped trusting God</b>.'],
+  ['Jesús nos la dio como <b>Madre</b> a todos <span class="ref">(Jn 19, 27)</span>. Cuando le pedimos ayuda, ella <b>pide por nosotros</b> a Jesús.','Jesus gave her to all of us as our <b>Mother</b> <span class="ref">(Jn 19:27)</span>. When we ask her for help, she <b>prays for us</b> to Jesus.'],
+  ['¿Adoramos a María? <b>No</b>: solo adoramos a Dios. A María la <b>veneramos</b>: la queremos y la honramos. Ella dijo: «Todas las generaciones me llamarán feliz» <span class="ref">(Lc 1, 48)</span>.','Do we worship Mary? <b>No</b>: we worship only God. We <b>venerate</b> Mary: we love and honour her. She said: "All generations will call me blessed" <span class="ref">(Lk 1:48)</span>.',1]],
+ jose:[
+  ['José era el <b>prometido</b> de María: iban a casarse.','Joseph was Mary\'s <b>fiancé</b>: they were going to get married.'],
+  ['Era un <b>hombre justo</b>, que escuchaba a Dios.','He was a <b>just man</b> who listened to God.'],
+  ['Cuando supo que María esperaba un bebé que venía de Dios, no sabía qué hacer. Entonces un ángel le habló <b>en sueños</b>: «José, no temas recibir a María, tu esposa» <span class="ref">(Mt 1, 20)</span>.','When he found out Mary was expecting a baby who came from God, he didn\'t know what to do. Then an angel spoke to him <b>in a dream</b>: "Joseph, do not be afraid to take Mary as your wife" <span class="ref">(Mt 1:20)</span>.'],
+  ['José <b>confió en Dios</b>: se casó con María y cuidó de ella y de Jesús.','Joseph <b>trusted God</b>: he married Mary and looked after her and Jesus.'],
+  ['Era <b>artesano, carpintero</b>: trabajaba con sus manos. Jesús aprendió el oficio de él y trabajaron juntos.','He was a <b>craftsman, a carpenter</b>: he worked with his hands. Jesus learned the trade from him and they worked together.'],
+  ['San José es un <b>gran santo</b>. Si necesitas ayuda, pídele que rece por ti ante Dios.','Saint Joseph is a <b>great saint</b>. If you need help, ask him to pray for you to God.',1]],
+ viaje:[
+  ['El emperador quería <b>contar</b> a toda la gente de su imperio: un <b>censo</b>. Cada uno tenía que inscribirse en la ciudad de su familia.','The emperor wanted to <b>count</b> all the people in his empire: a <b>census</b>. Everyone had to register in their family\'s town.'],
+  ['José era de la familia del <b>rey David</b>, y <b>Belén</b> era «la ciudad de David». Allí tenía que ir.','Joseph belonged to the family of <b>King David</b>, and <b>Bethlehem</b> was "the city of David". That is where he had to go.'],
+  ['María ya esperaba a su bebé, pero viajó con José desde <b>Nazaret</b>: unos 150 km, <b>varios días</b> de camino. ¡Toca «En camino»!','Mary was already expecting her baby, but she travelled with Joseph from <b>Nazareth</b>: about 150 km, <b>several days</b> on the road. Tap "On our way"!'],
+  ['«Belén» quiere decir <b>«casa del pan»</b>. ¡Allí iba a nacer Jesús, el Pan de vida!','"Bethlehem" means <b>"house of bread"</b>. That is where Jesus, the Bread of Life, would be born!'],
+  ['Pero Belén estaba tan llena de gente que <b>no encontraron ninguna habitación libre</b>.','But Bethlehem was so full of people that <b>they couldn\'t find a single free room</b>.',1]],
+ noche:[
+  ['Solo encontraron un <b>establo</b>, un lugar para los animales.','They only found a <b>stable</b>, a place for animals.',0,['cue']],
+  ['Durante la noche <b>nació Jesús</b>. María no tenía cuna: lo envolvió en pañales y lo acostó en un <b>pesebre</b>, donde comen los animales.','During the night <b>Jesus was born</b>. Mary had no cradle: she wrapped him in swaddling clothes and laid him in a <b>manger</b>, where animals eat.',0,['mar','jos','nin']],
+  ['Cerca de allí, unos <b>pastores</b> cuidaban sus ovejas en el campo, de noche.','Nearby, some <b>shepherds</b> were looking after their sheep in the fields at night.',0,['ove','pas']],
+  ['De pronto apareció un <b>ángel</b> y se asustaron. Les dijo: «¡No tengan miedo! Hoy les ha nacido el <b>Salvador</b>». Y muchos ángeles cantaron: «¡Gloria a Dios en las alturas!».','Suddenly an <b>angel</b> appeared and they were frightened. He said: "Do not be afraid! Today the <b>Saviour</b> has been born for you". And many angels sang: "Glory to God in the highest!".',0,['ang']],
+  ['Los pastores fueron corriendo y encontraron a María, a José y al Niño en el pesebre. Fueron los <b>primeros visitantes</b> y volvieron alabando a Dios. María guardaba todo en su corazón.','The shepherds hurried and found Mary, Joseph and the Baby in the manger. They were the <b>first visitors</b>, and they went back praising God. Mary kept all these things in her heart.',1,[]],
+  ['Más tarde llegaron unos <b>Magos de Oriente</b>. ¿Por qué vinieron? Vieron en el cielo una <b>estrella</b> nueva y entendieron que había nacido un <b>rey</b> muy especial. La siguieron desde muy lejos para <b>adorarlo</b> <span class="ref">(Mt 2, 1-2)</span>.','Later some <b>Wise Men from the East</b> arrived. Why did they come? They saw a new <b>star</b> in the sky and understood that a very special <b>king</b> had been born. They followed it from far away to <b>worship</b> him <span class="ref">(Mt 2:1-2)</span>.',0,['est','rey']],
+  ['La tradición los llama <b>Melchor, Gaspar y Baltasar</b>. Le regalaron <b>oro</b> (porque Jesús es Rey), <b>incienso</b> (porque es Dios) y <b>mirra</b> (porque es también hombre) <span class="ref">(Mt 2, 11)</span>. Los celebramos en la <b>Epifanía</b>.','Tradition calls them <b>Melchior, Caspar and Balthasar</b>. They gave him <b>gold</b> (because Jesus is King), <b>frankincense</b> (because he is God) and <b>myrrh</b> (because he is also a man) <span class="ref">(Mt 2:11)</span>. We celebrate them at the <b>Epiphany</b>.',1,[]]]};
+const stN={maria:1,jose:1,viaje:1,noche:1};
+function renderStory(k){const box=$(`[data-story="${k}"]`);if(!box)return;
+ box.innerHTML=ST[k].map((x,i)=>`<p class="stp${x[2]?' key':''}"${i<stN[k]?'':' hidden'}><i>${i+1}</i><span>${L(x[0],x[1])}</span></p>`).join('');
+ const m=$(`[data-more="${k}"]`);if(m){m.disabled=stN[k]>=ST[k].length;m.style.opacity=m.disabled?.4:1}
+ if(k==='noche'){sOn.clear();ST.noche.slice(0,stN.noche).forEach(x=>(x[3]||[]).forEach(p=>sOn.add(p)));syncScene()}}
+function renderStories(){Object.keys(ST).forEach(renderStory)}
+
+/* ===== Preguntas orales ===== */
+const OR={
+ A:[['¿De qué pueblo era María?','Which village was Mary from?','De Nazaret, en Galilea.','From Nazareth, in Galilee.'],
+  ['¿Qué le pidió Dios a María?','What did God ask Mary?','Ser la madre de su Hijo.','To be the mother of his Son.'],
+  ['¿Qué ángel visitó a María?','Which angel visited Mary?','El ángel Gabriel.','The angel Gabriel.'],
+  ['¿Qué respondió María?','What did Mary answer?','¡Sí! «¡Cuenta conmigo!»','Yes! "Count on me!"'],
+  ['¿Cómo se iba a llamar el niño?','What was the baby going to be called?','Jesús.','Jesus.'],
+  ['¿Quién hizo posible que María esperara a Jesús?','Who made it possible for Mary to be expecting Jesus?','El Espíritu Santo.','The Holy Spirit.'],
+  ['¿Por qué llamamos a María «Madre de Dios»?','Why do we call Mary "Mother of God"?','Porque Jesús, su Hijo, es Dios.','Because Jesus, her Son, is God.'],
+  ['¿Adoramos a María?','Do we worship Mary?','No: solo adoramos a Dios. A María la queremos y la honramos (la veneramos).','No: we worship only God. We love and honour (venerate) Mary.']],
+ B:[['¿Quién era José?','Who was Joseph?','El prometido de María; después, su esposo.','Mary\'s fiancé; later, her husband.'],
+  ['¿Cómo le habló Dios a José?','How did God speak to Joseph?','Por un ángel, en sueños.','Through an angel, in a dream.'],
+  ['¿Qué hizo José cuando el ángel le habló?','What did Joseph do when the angel spoke to him?','Confió en Dios, se casó con María y los cuidó.','He trusted God, married Mary and looked after them.'],
+  ['¿En qué trabajaba José?','What was Joseph\'s job?','Era artesano, carpintero.','He was a craftsman, a carpenter.'],
+  ['¿Por qué tuvieron que viajar a Belén?','Why did they have to travel to Bethlehem?','El emperador mandó contar a toda la gente (un censo).','The emperor ordered everyone to be counted (a census).'],
+  ['¿De dónde a dónde viajaron?','Where did they travel from and to?','De Nazaret a Belén.','From Nazareth to Bethlehem.'],
+  ['¿Qué quiere decir «Belén»?','What does "Bethlehem" mean?','«Casa del pan».','"House of bread".'],
+  ['¿Qué pasó al llegar a Belén?','What happened when they arrived in Bethlehem?','Estaba llena y no encontraron habitación.','It was full and they found no room.']],
+ C:[['¿Dónde nació Jesús?','Where was Jesus born?','En un establo, en Belén.','In a stable, in Bethlehem.'],
+  ['¿Dónde lo acostó María?','Where did Mary lay him?','En un pesebre.','In a manger.'],
+  ['¿Quiénes fueron los primeros visitantes?','Who were the first visitors?','Unos pastores.','Some shepherds.'],
+  ['¿Qué les dijo el ángel a los pastores?','What did the angel say to the shepherds?','«¡No tengan miedo! Hoy les ha nacido el Salvador.»','"Do not be afraid! Today the Saviour has been born for you."'],
+  ['¿Qué cantaron los ángeles?','What did the angels sing?','«¡Gloria a Dios en las alturas!»','"Glory to God in the highest!"'],
+  ['¿Qué quiere decir «Jesús»?','What does "Jesus" mean?','«Dios salva».','"God saves".'],
+  ['¿Qué quiere decir «Emmanuel»?','What does "Emmanuel" mean?','«Dios con nosotros».','"God with us".'],
+  ['¿Por qué vinieron los Reyes Magos?','Why did the Wise Men come?','Vieron una estrella y la siguieron para adorar al Rey que había nacido.','They saw a star and followed it to worship the King who had been born.'],
+  ['¿Cómo se llaman los Reyes Magos y qué regalaron?','What are the Wise Men called and what did they give?','Melchor, Gaspar y Baltasar: oro, incienso y mirra.','Melchior, Caspar and Balthasar: gold, frankincense and myrrh.'],
+  ['¿Por qué celebramos la Navidad?','Why do we celebrate Christmas?','Porque Dios nos ama tanto que se hizo niño: nació Jesús.','Because God loves us so much that he became a child: Jesus was born.']]};
+const OS2={};Object.keys(OR).forEach(k=>OS2[k]={i:0,show:false,res:[]});
+function renderOral(k){const box=$(`[data-oral="${k}"]`);if(!box)return;const o=OS2[k],Q=OR[k];
+ const bar=`<div class="qbar">${Q.map((q,i)=>`<i class="${o.res[i]===1?'ok':o.res[i]===0?'no':''}${i===o.i?' now':''}"></i>`).join('')}</div>`;
+ if(o.i>=Q.length){const ok=o.res.filter(x=>x===1).length;box.innerHTML=`<div class="qcard"><p class="txt">${L(`¡Ronda terminada! ${ok} de ${Q.length} aciertos.`,`Round finished! ${ok} out of ${Q.length} right.`)}</p><div class="row"><button class="btn" data-oagain="${k}">${L('Repetir la ronda','Play the round again')}</button></div></div>${bar}`;return}
+ const q=Q[o.i];
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${o.i+1} / ${Q.length} · ${esc(nm(T))}</span><p class="txt">${esc(L(q[0],q[1]))}</p>${o.show?`<p class="ans">${esc(L(q[2],q[3]))}</p>`:''}</div><div class="row">${o.show?`<button class="btn yes" data-ok="${k}" data-v="1">${L('✓ Acertó · +1','✓ Right · +1')}</button><button class="btn no" data-ok="${k}" data-v="0">${L('✗ No acertó','✗ Not this time')}</button>`:`<button class="btn" data-show="${k}">${L('Ver respuesta','See answer')}</button>`}</div>${bar}`}
+function renderOrals(){Object.keys(OR).forEach(renderOral)}
+
+/* ===== 7 Ordena ===== */
+const ORD=[
+ ['El emperador Augusto ordena contar a toda la gente.','Emperor Augustus orders everyone to be counted.'],
+ ['José y María viajan de Nazaret a Belén.','Joseph and Mary travel from Nazareth to Bethlehem.'],
+ ['Llegan a Belén, que está llena de gente.','They arrive in Bethlehem, which is full of people.'],
+ ['Nace Jesús; como no hay sitio en el albergue, María lo acuesta en un pesebre.','Jesus is born; there is no room at the inn, so Mary lays him in a manger.'],
+ ['Un ángel dice a los pastores: «¡No teman!»','An angel says to the shepherds: "Do not be afraid!"'],
+ ['Muchos ángeles cantan: «¡Gloria a Dios!»','Many angels sing: "Glory to God!"'],
+ ['Los pastores corren a Belén y encuentran al Niño.','The shepherds hurry to Bethlehem and find the Baby.'],
+ ['Los pastores vuelven alabando a Dios. María lo guarda todo en su corazón.','The shepherds go back praising God. Mary keeps it all in her heart.']];
+let OS=[],oi=0;
+function oStart(){OS=shuffle([...ORD.keys()]);oi=0;renderOrd()}
+function renderOrd(){renderTurns();
+ $('#ord').innerHTML=OS.filter(k=>k>=oi).map(k=>`<button class="oc" data-o="${k}">${esc(L(ORD[k][0],ORD[k][1]))}</button>`).join('');
+ $('#line').innerHTML=ORD.slice(0,oi).map((x,k)=>`<p class="st"><i>${k+1}</i><span>${esc(L(x[0],x[1]))}</span></p>`).join('')||`<p class="hint">${L('Aquí se va formando la historia…','The story builds up here…')}</p>`;
+ $('#gloria').hidden=oi<ORD.length}
+function pickOrd(b){const k=+b.dataset.o;
+ if(k===oi){oi++;addPts(T,1);nextTurn();renderOrd()}
+ else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');nextTurn()}}
+
+/* ===== 9 Concurso ===== */
+const QZ=[
+ [['¿De qué pueblo era María?','Which village was Mary from?'],[['Nazaret','Nazareth'],['Belén','Bethlehem'],['Roma','Rome']]],
+ [['¿Qué ángel visitó a María?','Which angel visited Mary?'],[['Gabriel','Gabriel'],['Miguel','Michael'],['Rafael','Raphael']]],
+ [['¿Qué respondió María al ángel?','What did Mary answer the angel?'],[['«¡Cuenta conmigo!»','"Count on me!"'],['«Déjame pensarlo»','"Let me think about it"'],['«No puedo»','"I can\'t"']]],
+ [['¿Quién hizo posible que María esperara a Jesús?','Who made it possible for Mary to be expecting Jesus?'],[['El Espíritu Santo','The Holy Spirit'],['El emperador','The emperor'],['Los pastores','The shepherds']]],
+ [['¿Cómo le habló Dios a José?','How did God speak to Joseph?'],[['Por un ángel, en sueños','Through an angel, in a dream'],['Con una carta','With a letter'],['Desde el Templo','From the Temple']]],
+ [['¿En qué trabajaba José?','What was Joseph\'s job?'],[['Artesano, carpintero','Craftsman, carpenter'],['Pescador','Fisherman'],['Soldado','Soldier']]],
+ [['¿Por qué viajaron María y José a Belén?','Why did Mary and Joseph travel to Bethlehem?'],[['El emperador quería contar a toda la gente','The emperor wanted to count everyone'],['Se iban de vacaciones','They were going on holiday'],['Buscaban trabajo','They were looking for work']]],
+ [['¿Dónde puso María al Niño Jesús?','Where did Mary lay Baby Jesus?'],[['En un pesebre','In a manger'],['En una cuna de oro','In a golden cradle'],['En la cama de un hotel','In a hotel bed']]],
+ [['¿Quiénes fueron los primeros en ir a visitar al Niño?','Who were the first visitors to see Baby Jesus?'],[['Unos pastores','Some shepherds'],['Los soldados del emperador','The emperor\'s soldiers'],['Los sacerdotes del Templo','The priests of the Temple']]],
+ [['¿Qué cantaron los ángeles?','What did the angels sing?'],[['«¡Gloria a Dios en las alturas!»','"Glory to God in the highest!"'],['«¡Cumpleaños feliz!»','"Happy birthday!"'],['«¡Buenas noches!»','"Good night!"']]],
+ [['¿Los católicos adoramos a María?','Do Catholics worship Mary?'],[['No: solo adoramos a Dios; a María la queremos y honramos','No: we worship only God; we love and honour Mary'],['Sí, igual que a Dios','Yes, just like God'],['No, nunca hablamos de ella','No, we never talk about her']]],
+ [['¿Por qué celebramos la Navidad?','Why do we celebrate Christmas?'],[['Porque Dios se hizo niño por amor: nació Jesús','Because God became a child out of love: Jesus was born'],['Por los regalos','For the presents'],['Porque empieza el invierno','Because winter starts']]]];
+let QO=[],qi=0,qph='ask',qres=[];
+function qStart(){QO=QZ.map(()=>shuffle([0,1,2]));qi=0;qph='ask';qres=[];renderQuiz()}
+function renderQuiz(){renderTurns();renderRankSide();
+ $('#qbar').innerHTML=QZ.map((q,i)=>`<i class="${qres[i]===1?'ok':qres[i]===2?'half':''}${i===qi?' now':''}"></i>`).join('');
+ const box=$('#quiz');
+ if(qi>=QZ.length){const r=ranking(),top=r[0].p,w=r.filter(x=>x.p===top).map(x=>nm(x.i));
+  box.innerHTML=`<div class="qcard" data-fam="g"><p class="win">${top>0?(w.length>1?L('¡Empate! Ganan ','It\'s a tie! The winners are ')+esc(w.join(' y ')):L('¡Gana ','The winner is ')+esc(w[0])+L('!','!')):L('¡Terminamos!','We\'re done!')}</p><p class="hint">${L('Verde = a la primera · Amarillo = de rebote','Green = first try · Yellow = rebound')}</p><div class="row"><button class="btn" id="qAgain">${L('Jugar otra vez','Play again')}</button></div></div>`;return}
+ const q=QZ[qi];
+ box.innerHTML=`<div class="qcard"><span class="num">${L('Pregunta','Question')} ${qi+1} / ${QZ.length}</span><p class="txt">${esc(L(q[0][0],q[0][1]))}</p></div><div class="opts">${QO[qi].map(o=>`<button class="op" data-op="${o}">${esc(L(q[1][o][0],q[1][o][1]))}</button>`).join('')}</div><div id="qfb"></div>`}
+function pickQ(b){if(qph!=='ask')return;const o=+b.dataset.op;$$('.op').forEach(x=>x.disabled=true);
+ if(o===0){b.classList.add('ok');qres[qi]=1;addPts(T,1);qph='done';$('#qfb').innerHTML=`<p class="fb ok">${L('¡Correcto! +1 punto para ','Correct! +1 point for ')}${esc(nm(T))}.</p>${nextBtn()}`}
+ else{b.classList.add('bad');qph='steal';
+  $('#qfb').innerHTML=`<p class="fb">${L('¡Casi! ¿Alguien más lo sabe? Toca su nombre:','Nearly! Does anyone else know? Tap their name:')}</p><div class="chips" style="margin-top:8px">${P.map((p,i)=>i===T?'':`<button class="chip" data-st="${i}">${esc(nm(i))}</button>`).join('')}<button class="chip none" data-st="-1">${L('Nadie','Nobody')}</button></div>`}
+ $('#qbar i.now')&&renderQbar()}
+function renderQbar(){$('#qbar').innerHTML=QZ.map((q,i)=>`<i class="${qres[i]===1?'ok':qres[i]===2?'half':''}${i===qi?' now':''}"></i>`).join('')}
+function steal(i){if(qph!=='steal')return;qph='done';$('.op[data-op="0"]').classList.add('ok');
+ if(i>=0){qres[qi]=2;addPts(i,1)}
+ $('#qfb').innerHTML=`<p class="fb ok">${i>=0?L('¡Punto de rebote para ','Rebound point for ')+esc(nm(i))+'!':L('La respuesta correcta está en verde.','The right answer is in green.')}</p>${nextBtn()}`;renderQbar()}
+const nextBtn=()=>`<div class="row" style="margin-top:10px"><button class="btn" id="qNext">${qi<QZ.length-1?L('Siguiente →','Next →'):L('Ver quién gana →','See who wins →')}</button></div>`;
+
+/* ===== 10 Tarjeta ===== */
+const CK=[['Jesús en el pesebre','Jesus in the manger'],['María','Mary'],['José','Joseph'],['La estrella','The star'],['Los Reyes Magos','The Wise Men'],['Los ángeles','The angels'],['Los pastores y las ovejas','The shepherds and the sheep'],['El establo','The stable'],['Una frase de Navidad','A Christmas sentence']];
+const ckOn=new Set();
+function renderCheck(){$('#check').innerHTML=CK.map((c,i)=>`<button class="ck${ckOn.has(i)?' on':''}" data-ck="${i}"><span class="bx"></span>${L(c[0],c[1])}</button>`).join('')}
+
+/* ===== Navegación ===== */
+const slides=$$('.slide'),stage=$('#stage');let cur=0,notesOn=false;
+$('#bars').innerHTML=slides.map((s,i)=>`<button class="bar" data-fam="${s.dataset.fam}" data-go="${i}" aria-label="${i+1}"></button>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));stage.dataset.fam=slides[cur].dataset.fam;
+ $$('.bar').forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('past',k<cur)});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
+ $('#where').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset[lang==='en'?'tEn':'tEs']}`;renderNote();
+ if(cur===6)placeDonkey(0);renderTurns();renderOrals();try{history.replaceState(null,'','#s'+cur)}catch(e){}}
+function renderNote(){const n=$('#notes');n.hidden=!notesOn;$('#noteBtn').classList.toggle('on',notesOn);
+ if(notesOn){n.innerHTML=`<h3>${L('Notas para la catequista','Notes for the catechist')}</h3><p></p>`;n.querySelector('p').textContent=slides[cur].dataset[lang==='en'?'noteEn':'noteEs']}}
+function renderAll(){renderPlayers();renderTurns();renderIdeas();renderChat();renderWho();renderStories();renderOrals();renderOrd();renderQuiz();renderCheck();renderScore()}
+function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;store.set('lang',l);$$('[data-setlang]').forEach(b=>b.classList.toggle('on',b.dataset.setlang===l));renderAll();go(cur)}
+
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const sl=t.closest('[data-setlang]');if(sl){setLang(sl.dataset.setlang);return}
+ const fl=t.closest('.flip');if(fl){fl.classList.toggle('open');return}
+ const id=t.closest('[data-idea]');if(id){const i=+id.dataset.idea;ideaOn.has(i)?ideaOn.delete(i):ideaOn.add(i);renderIdeas();return}
+ const tb=t.closest('[data-tab]');if(tb){const sl=tb.closest('.slide');$$('[data-tab]',sl).forEach(x=>{x.classList.toggle('on',x===tb);$('#p-'+x.dataset.tab).hidden=x!==tb});renderTurns();return}
+ const mo=t.closest('[data-more]');if(mo){const k=mo.dataset.more;stN[k]=Math.min(ST[k].length,stN[k]+1);renderStory(k);return}
+ const al=t.closest('[data-all]');if(al){const k=al.dataset.all;stN[k]=ST[k].length;renderStory(k);return}
+ const rs=t.closest('[data-rst]');if(rs){const k=rs.dataset.rst;stN[k]=1;renderStory(k);return}
+ const sh=t.closest('[data-show]');if(sh){OS2[sh.dataset.show].show=true;renderOral(sh.dataset.show);return}
+ const okb=t.closest('[data-ok]');if(okb){const k=okb.dataset.ok,o=OS2[k],v=+okb.dataset.v;o.res[o.i]=v;if(v)addPts(T,1);o.i++;o.show=false;nextTurn();renderOrals();return}
+ const oa=t.closest('[data-oagain]');if(oa){OS2[oa.dataset.oagain]={i:0,show:false,res:[]};renderOral(oa.dataset.oagain);return}
+ const wb=t.closest('.wb');if(wb){pickWho(wb);return}
+ if(t.closest('#wNext')){wi++;nextTurn();renderWho();return}
+ if(t.closest('#wAgain')){wStart();return}
+ const oc=t.closest('.oc');if(oc){pickOrd(oc);return}
+ const op=t.closest('.op');if(op){pickQ(op);return}
+ const st=t.closest('[data-st]');if(st){steal(+st.dataset.st);return}
+ if(t.closest('#qNext')){qi++;qph='ask';nextTurn();renderQuiz();return}
+ if(t.closest('#qAgain')){qStart();return}
+ const ck=t.closest('[data-ck]');if(ck){const i=+ck.dataset.ck;ckOn.has(i)?ckOn.delete(i):ckOn.add(i);renderCheck();return}
+ const sp=t.closest('[data-sp]');if(sp){addPts(+sp.dataset.sp,+sp.dataset.d);return}
+ if(t.closest('#zero')){P.forEach(p=>p.p=0);saveP();renderScore();renderRankSide();return}
+ if(t.closest('#scClose')){scoreOn=false;renderScore();return}
+});
+$('#pgrid').addEventListener('input',e=>{const i=+e.target.dataset.pi;if(P[i]){P[i].n=e.target.value;saveP();renderTurns();renderRankSide();if(scoreOn)renderScore()}});
+$('#pgrid').addEventListener('change',()=>{renderWho();renderQuiz()});
+$('#pM').addEventListener('click',()=>{if(P.length>1){P.pop();saveP();T%=P.length;renderPlayers();renderTurns();renderRankSide();renderScore()}});
+$('#pP').addEventListener('click',()=>{if(P.length<20){P.push({n:'',p:0});saveP();renderPlayers();renderTurns();renderRankSide();renderScore()}});
+$('#chatNext').addEventListener('click',()=>{if(ci<CHAT.length){ci++;renderChat()}});
+$('#chatReset').addEventListener('click',()=>{ci=0;renderChat()});
+$('#go').addEventListener('click',travel);
+$('#wReset').addEventListener('click',wStart);
+$('#oReset').addEventListener('click',oStart);
+$('#qReset').addEventListener('click',qStart);
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#noteBtn').addEventListener('click',()=>{notesOn=!notesOn;if(notesOn){scoreOn=false;renderScore()}renderNote()});
+$('#scoreBtn').addEventListener('click',()=>{scoreOn=!scoreOn;if(scoreOn){notesOn=false;renderNote()}renderScore()});
+$('#langBtn').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.target.closest('input,.scene')?null:e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+for(const tm of $$('.timer')){let left=+tm.dataset.sec,tid=null;const tt=$('.tt',tm);
+ const show=()=>{tt.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+ tm.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const v=b.dataset.tm;
+  if(v==='go'){if(tid){clearInterval(tid);tid=null;tm.classList.remove('run')}else{tm.classList.remove('done');tid=setInterval(()=>{left--;show();if(left<=0){clearInterval(tid);tid=null;tm.classList.remove('run');tm.classList.add('done');left=0;show()}},1000);tm.classList.add('run')}}
+  else{left=Math.max(60,left+ +v);show()}});show()}
+stage.addEventListener('scroll',()=>{if(stage.scrollTop||stage.scrollLeft){stage.scrollTop=0;stage.scrollLeft=0}});
+buildScene();wStart();oStart();qStart();
+const h=parseInt((location.hash||'').replace('#s',''),10);cur=isNaN(h)?0:h;
+setLang(lang);
+}
+</script>
+</body>
+</html>
